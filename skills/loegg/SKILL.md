@@ -149,7 +149,7 @@ Routine steps (including plain `"검토해봐"`) run directly in the main agent 
 
 For every file-changing full workflow (Investigation and Pause safely change no reviewable code and are exempt), finish with **implement -> verify -> review -> final report** in both execution modes. After the matched playbook's implementation and verification steps, reread your own diff once and clean it per `## Comments` and `## Writing the reply`: delete narrating or phase comments, dead code, debug leftovers, and AI-slop prose in docs or messages. Then read `action/review/SKILL.md` and review the final changes before delivery. No file changes means no mandatory change review.
 
-Review is read-only, not an automatic fix loop. Carry confirmed findings and verification limits into the final report instead of claiming a clean result. If later edits occur, verify and review the affected changes again before delivery.
+Review is read-only, not an automatic fix loop. Carry confirmed findings and verification limits into the final report's closing sections (`## Writing the reply`) instead of claiming a clean result. If later edits occur, verify and review the affected changes again before delivery.
 
 ## Writing the reply
 
@@ -157,7 +157,10 @@ Review is read-only, not an automatic fix loop. Carry confirmed findings and ver
 - **Frame impact for the consumer and the maintainer.** State who the change affects (end user, caller, or next maintainer) and what changes for them before diving into implementation mechanics.
 - **Every claim carries its evidence or label.** Attach observed proof (`file:line`, command output, or measurement) to each claim; label unverified predictions or unseen causes explicitly as inference/hypothesis. Never hand the user a check you can run yourself.
 - **Never fabricate references.** Cite or link only files, commands, outputs, or transcripts actually read or produced in this session.
-- **Close with what needs the user.** End a full-workflow final report with one `## ⚠️ 확인 필요 (N건)` section (in the user's language), set off by `---` above it. Collect there every item the user must decide or check: open product or scope calls, defaults applied for the user in Agent Mode, risks only the user can verify, and unresolved P0–P2 review findings. Start each item with a bold question or one-line headline, then write plain prose: the context, your recommendation, and what happens if the user does not answer. Do not use blockquotes, and use a table only when the items need side-by-side comparison. Never list a check you can run yourself and never add items to fill the section; when nothing qualifies, write `## ✅ 확인 필요 없음`. A decision log's **Attention** flags go in this section. Skip the section after a fully specified one-line edit.
+- **Close with what to know, then what needs the user.** End every full-workflow final report with this closing block. Write the headings in the user's language (`references/report-headings.md`).
+  1. `---`, then `## 📌 Good to know`: facts the user should keep in mind but need not act on. Collect there verification limits (checks not run, surfaces not exercised), unverified inferences, side effects outside the main goal, out-of-scope fixes made along the way, and P3 review findings. Write one bullet per item: a short headline, then its evidence or label. Omit this section and its `---` when nothing qualifies.
+  2. `---`, then `## ⚠️ Needs your check (N)`: every item the user must decide or check: open product or scope calls, defaults applied for the user in Agent Mode, risks only the user can verify, and unresolved P0–P2 review findings. Start each item with a bold question or one-line headline, then write plain prose: the context, your recommendation, and what happens if the user does not answer. Do not use blockquotes, and use a table only when the items need side-by-side comparison. Never list a check you can run yourself and never add items to fill the section. A decision log's **Attention** flags go in this section. Always include this section; when nothing qualifies, write `## ✅ Nothing to check` in its place.
+  3. A closing `---` below the last section.
 
 ## Comments
 

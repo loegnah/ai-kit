@@ -70,7 +70,7 @@ Spawn one read-only subagent from a model family different from the one that did
 - Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
 - Gaps the user would miss on a casual skim.
 
-Every reply for a run that produced a trail puts an **Attention** block in its closing `⚠️ 확인 필요` section (`../../SKILL.md` `## Writing the reply`): first the reviewer's model on its own line (`reviewed by <model>`), then each flag pointing at specific rows or moments. "No flags" is a valid value. The model name is not optional.
+Every reply for a run that produced a trail puts an **Attention** block in its closing `⚠️ Needs your check` section (`../../SKILL.md` `## Writing the reply`): first the reviewer's model on its own line (`reviewed by <model>`), then each flag pointing at specific rows or moments. "No flags" is a valid value. The model name is not optional.
 
 ## Reading the trail
 
