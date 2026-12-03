@@ -6,13 +6,13 @@ disable-model-invocation: true
 
 # Loegg
 
-Execution modes live at `mode/<name>-mode/SKILL.md`, directly callable actions live at `action/<name>/SKILL.md` (`setup`, `help`, `sharpen`, `reframe`, `grill`, `architect`, `analyze`, `how`, `why`, `teach`, `show-me`, `archify`, `statechart`, `blast-radius`, `interrogate`, `benchmark-checklist`, `recall`, `reflect`, `correct`, `review`, `simplify`, `ui-audit`, `doc`, `doc-doctor`, etc.), shared execution utilities live at `util/<name>/SKILL.md` (`arena`, `decision-log`), and playbooks live at `playbooks/<title>.md`.
+Execution modes live at `mode/<name>-mode/SKILL.md`, directly callable actions live at `action/<name>/SKILL.md` (listed under Dispatch below), shared execution utilities live at `util/<name>/SKILL.md` (`arena`, `decision-log`), and playbooks live at `playbooks/<title>.md`.
 
 ## Dispatch: One-Shot Actions vs. Full Mode
 
 Only `action/` entries can be invoked directly as standalone commands (`mode/` and `util/` are internal helpers applied during a task, never called on their own):
 
-- **One-shot action (`/loegg <action>` — `setup`, `help`, `sharpen`, `reframe`, `grill`, `architect`, `analyze`, `how`, `why`, `teach`, `show-me`, `archify`, `statechart`, `blast-radius`, `interrogate`, `benchmark-checklist`, `recall`, `reflect`, `correct`, `review`, `simplify`, `ui-audit`, `doc`, `doc-doctor`)**: When invoked with an action name, read its mapped file below and execute it directly, loading only dependencies that action explicitly requests, not `mode/*/SKILL.md` or playbooks.
+- **One-shot action (`/loegg <action>`, one of the dispatch lines below)**: When invoked with an action name, read its mapped file below and execute it directly, loading only dependencies that action explicitly requests, not `mode/*/SKILL.md` or playbooks.
   - `setup` -> `action/setup/SKILL.md` (configure general-purpose subagents: `@<role>` routing in OMP and `opus`/`sonnet`/`haiku` subagents in Claude Code).
   - `help` -> `action/help/SKILL.md` (explain loegg usage, recommend workflows, or draft prompts).
   - `sharpen` -> `action/sharpen/SKILL.md` (rewrite a prompt deeper, not bigger, and return it without doing the task).

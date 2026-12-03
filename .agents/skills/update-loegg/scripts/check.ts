@@ -52,16 +52,6 @@ async function checkSelfContainment() {
   }
 }
 
-function inlineActionLists(rootSkill: string): [string, string][] {
-  const lines = rootSkill.split("\n");
-  const intro = lines.find((line) => line.includes("directly callable actions live at")) ?? "";
-  const oneShot = lines.find((line) => line.includes("**One-shot action")) ?? "";
-  return [
-    ["intro action list", intro],
-    ["One-shot action list", oneShot],
-  ];
-}
-
 const portedLeftover =
   /poteto|pstack-models|setup-pstack|show-me-your-work|in-your-own-words|unslop|generalPurpose/;
 
@@ -97,18 +87,8 @@ async function checkRegistration() {
         "registration",
         rootSkillPath,
         `action "${action}" has no dispatch line`,
-        `Add a "${action} -> action/${action}/SKILL.md (...)" line under the one-shot action list and add the name to both inline action lists.`,
+        `Add a "${action} -> action/${action}/SKILL.md (...)" line under the one-shot action bullet.`,
       );
-    }
-    for (const [label, line] of inlineActionLists(rootSkill)) {
-      if (!line.includes("`" + action + "`")) {
-        report(
-          "registration",
-          rootSkillPath,
-          `action "${action}" is missing from the ${label}`,
-          `Add the name in backticks to that list.`,
-        );
-      }
     }
     const helpEntry = new RegExp("`(\\.\\./)?" + action + "/SKILL\\.md`");
     if (!helpEntry.test(help)) {

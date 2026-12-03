@@ -43,7 +43,7 @@ Find your change type and do every step. Read [`references/history.md`](referenc
 ### Add an action
 
 1. Write `action/<name>/SKILL.md`: a one-line purpose, the arguments, numbered steps, and the reply shape. Read-only actions say so in their first lines.
-2. In `SKILL.md`, add the name in backticks to both inline action lists (the intro paragraph and the "One-shot action" bullet), then add a dispatch line under that bullet in this form:
+2. In `SKILL.md`, add one dispatch line under the "One-shot action" bullet. It is the only place the root lists actions:
 
    ```markdown
    - `<name>` -> `action/<name>/SKILL.md` (<one-line purpose>).
@@ -129,7 +129,7 @@ Find the source of an unrecorded file with `git log --diff-filter=A --follow --f
 1. Run `bun run .agents/skills/update-loegg/scripts/check.ts`. It checks:
    - self-containment (the `AGENTS.md` grep);
    - leftover source concepts (`poteto-mode`, `unslop`, `setup-pstack`, and similar);
-   - that every action has a dispatch line and appears in both inline action lists, and that every action, util, mode, and playbook is listed in `SKILL.md` and `action/help/SKILL.md`;
+   - that every action has a dispatch line, and that every action, util, mode, and playbook is listed in `SKILL.md` and `action/help/SKILL.md`;
    - that path-shaped loegg references resolve;
    - that the upstream note covers every action, util, playbook, and `vendor/`, and that every `vendor/` has a license and an upstream line.
 
