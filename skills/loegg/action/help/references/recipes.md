@@ -5,6 +5,7 @@ Swap in the real paths, symptoms, and done checks. Informal Korean or English bo
 ## Understand
 
 - `/loegg sharpen <보내려던 프롬프트>` (deeper, not bigger; returns the prompt and does not run it)
+- `/loegg reframe <만들려는 것 설명>` (expert terms and neighboring fields, then the description rewritten in them)
 - `/loegg how <subsystem>. 그다음 why로 최근에 왜 깨졌는지 찾아줘.`
 - `/loegg why <symptom>. 아는 것, 사용한 근거, 가설을 정리해줘. 코드는 아직 바꾸지 마.`
 - `/loegg analyze <bug or question> 다각도로` (independent read-only runners, main agent fact-checks)

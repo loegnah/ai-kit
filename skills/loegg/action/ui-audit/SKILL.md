@@ -19,19 +19,19 @@ Read-only action: do **not** edit project files, stage changes, install packages
    - **`component`** — single reusable UI element (button, input, field, modal, card, nav, tab, badge): judge tokens, contrast, focus/motion, layout stability, and interactive state coverage; skip page-level composition rules.
    - **`page`** — landing, marketing, or public content page: judge full Floor, AI-slop composition/copy tells, fold hierarchy, copy honesty, and responsive layout.
 
-## Step 2. Run Mechanical Static Pass (When Available)
+## Step 2. Run Mechanical Static Pass
 
-Resolve Hallmark's zero-dependency static checker relative to the real path of this skill file (`../../../dev-lgnh/catalog/hallmark/scripts/sloplint.mjs`, following symlinks).
+Use the bundled Hallmark static checker at [`vendor/sloplint.mjs`](./vendor/sloplint.mjs) next to this file (upstream Hallmark 2.0.0 `scripts/sloplint.mjs` with its `photos.json` data file, copied unmodified; zero dependencies, Node 18+).
 
-- When present and local UI files are in scope, run:
+- When local UI files are in scope, run:
   ```bash
-  node <resolved-sloplint.mjs> <target-files-or-dirs> --scope <page|component|app> --json
+  node <absolute-path-to-vendor/sloplint.mjs> <target-files-or-dirs> --scope <page|component|app> --json
   ```
   `sloplint.mjs` exits `1` when Floor findings exist—parse `stdout` JSON (`summary` and `findings[]`: `gate`, `grade`, `tier`, `file`, `line`, `evidence`, `fix`) regardless of exit status. Never pass `--before`, `--kept`, or `--render`.
 - Filter and verify every mechanical hit against the real file (`file:line`):
   - Drop Gate `20` (missing Hallmark CSS stamp) unless the project actually uses Hallmark stamps.
   - Drop raw-token warnings (`24a`, `48`, `74`) when the project intentionally styles with standard Tailwind/CSS conventions rather than a strict `:root` token-only system.
-- When `sloplint.mjs` is absent or the target is a live external URL only, skip this step and audit directly against Step 3.
+- When `node` is not on `PATH` or the target is a live external URL only, skip this step and audit directly against Step 3.
 
 ## Step 3. Audit Against Two Tiers
 

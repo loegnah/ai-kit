@@ -447,6 +447,12 @@
       "skillPath": "skills/dev-lgnh/catalog/pstack/reflect/SKILL.md",
       "computedHash": ""
     },
+    "reframe": {
+      "source": "backnotprop/pstack",
+      "sourceType": "github",
+      "skillPath": "skills/dev-lgnh/catalog/pstack/reframe/SKILL.md",
+      "computedHash": ""
+    },
     "requesting-code-review": {
       "source": "obra/superpowers",
       "sourceType": "github",

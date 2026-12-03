@@ -1,17 +1,17 @@
 # Statechart
 
-Run pstack's TLA+ model checker and show the Mermaid statechart and rule-violation paths from its report. Use only for `/loegg statechart`; for visualization without model checking, use `/loegg show-me`.
+Run the bundled TLA+ model checker and show the Mermaid statechart and rule-violation paths from its report. Use only for `/loegg statechart`; for visualization without model checking, use `/loegg show-me`.
 
 ## Prepare
 
-1. Resolve `../../../dev-lgnh/catalog/pstack/statechart/` relative to the real path of this action file. If the catalog is absent, say that this action needs the sibling `dev-lgnh` skill and stop.
-2. Reuse existing tools. If `TLA2TOOLS` is set, validate that it is an absolute path to a readable JAR and resolve `JAVA` (or `java` on `PATH`) to an existing executable. Shared paths outside the target repository are valid. Otherwise, take the Java and TLC tool specs from `JAVA_TOOL` and `TLC_TOOL` in pstack's `scripts/run.ts`. Look up the installed tools with `mise which java --tool "$java_tool"` and `mise where "$tlc_tool"`, setting `MISE_OFFLINE=true` and `MISE_AUTO_INSTALL=false` for both lookups. The latter directory must contain a readable `tla2tools.jar`.
+1. Use the bundled checker at [`vendor/`](./vendor/) next to this file (upstream pstack `statechart` 0.15.50 @ `eb55343`, copied unmodified except that `scripts/test/` and Codex `agents/` are dropped). Set `statechart_dir` to its absolute path, following symlinks.
+2. Reuse existing tools. If `TLA2TOOLS` is set, validate that it is an absolute path to a readable JAR and resolve `JAVA` (or `java` on `PATH`) to an existing executable. Shared paths outside the target repository are valid. Otherwise, take the Java and TLC tool specs from `JAVA_TOOL` and `TLC_TOOL` in `vendor/scripts/run.ts`. Look up the installed tools with `mise which java --tool "$java_tool"` and `mise where "$tlc_tool"`, setting `MISE_OFFLINE=true` and `MISE_AUTO_INSTALL=false` for both lookups. The latter directory must contain a readable `tla2tools.jar`.
 3. If anything needs a download or installation, name the missing tools, say where they would be installed, and ask for explicit approval before running any command that can download them. `/loegg statechart` alone is not approval; no or no answer means stop. If `mise` itself is missing, give the [installation instructions](https://mise.jdx.dev/installing-mise.html); do not install it yourself. After approval, only if repository rules allow the shared cache write, run `mise install` with the missing tool specs and repeat the offline lookups. If repository rules prohibit the write, stop and ask the user to prepare the shared tools separately.
-4. Use the supplied `.tla` spec and `.cfg`, or derive a bounded model and config from the code and rules the user wants checked. State which behavior the model omits. Read the upstream `SKILL.md` for its model, view, and report instructions; this action overrides its tool setup, scratch path, and renderer instructions.
+4. Use the supplied `.tla` spec and `.cfg`, or derive a bounded model and config from the code and rules the user wants checked. State which behavior the model omits. Read `vendor/SKILL.md` for its model, view, and report instructions; this action overrides its tool setup, scratch path, and renderer instructions.
 
 ## Run
 
-Resolve paths before running. Keep the spec, config, any generated view, per-run temp directory, and output inside the target repository; do not follow those paths outside it. Create the per-run temp directory and use a new or empty output directory. Always pass the resolved `TLA2TOOLS` and `JAVA` paths so the checker cannot enter pstack's automatic install path. From the repository root on POSIX:
+Resolve paths before running. Keep the spec, config, any generated view, per-run temp directory, and output inside the target repository; do not follow those paths outside it. Create the per-run temp directory and use a new or empty output directory. Always pass the resolved `TLA2TOOLS` and `JAVA` paths so the checker cannot enter its automatic install path. From the repository root on POSIX:
 
 ```sh
 TLA2TOOLS="$jar" JAVA="$java" MISE_OFFLINE=true MISE_AUTO_INSTALL=false \

@@ -21,6 +21,7 @@ Can be invoked one-shot via `/loegg <action>` or triggered during a workflow:
 - **`setup`** (`../setup/SKILL.md`): Configure general-purpose specialist subagents from `setup/agents/{omp,claude}/*.md`—`@<role>` routing in OMP (`~/.omp/agent/`) and `opus`/`sonnet`/`haiku` + `effort` subagents in Claude Code (`~/.claude/agents/`) (`/loegg setup`).
 - **`help`** (`help/SKILL.md`): Explain loegg usage and suggest prompts (`/loegg help`).
 - **`sharpen`** (`sharpen/SKILL.md`): Rewrite a prompt deeper, not bigger (professional's extras, raw material, methods, outside check) and return it without doing the task (`/loegg sharpen <prompt>`).
+- **`reframe`** (`reframe/SKILL.md`): Teach the expert words for what the user is building, with terms borrowed from neighboring fields and every cited source checked, then rewrite their description with them (`/loegg reframe <description>`).
 - **`grill`** (`grill/SKILL.md`): Stress-test plans and resolve open design decisions in frontier rounds before building (`/loegg grill`).
 - **`architect`** (`architect/SKILL.md`): Sketch caller usage, types, signatures, and module boundaries before writing implementation code, comparing candidate shapes via `arena` (`/loegg architect [target]`).
 - **`analyze`** (`analyze/SKILL.md`): Ask multiple read-only subagents the exact same bug-cause or codebase analysis question in parallel, then have the main agent fact-check and synthesize a single answer (`/loegg analyze <question>`).
@@ -29,7 +30,7 @@ Can be invoked one-shot via `/loegg <action>` or triggered during a workflow:
 - **`teach`** (`teach/SKILL.md`): Explain how and why a subsystem works (`/loegg teach <topic>`).
 - **`show-me`** (`show-me/SKILL.md`): Use inline views for quick explanations, or Archify when a detailed diagram needs to preserve important relationships or be shared (`/loegg show-me [topic]`).
 - **`archify`** (`archify/SKILL.md`): Go straight to a reproducible, verified diagram artifact using the bundled Archify (`/loegg archify [topic]`).
-- **`statechart`** (`statechart/SKILL.md`): Model-check state transitions and show rule-violation paths with pstack (`/loegg statechart [spec or behavior]`). Reuses shared tools and asks before downloading anything.
+- **`statechart`** (`statechart/SKILL.md`): Model-check state transitions and show rule-violation paths with the bundled pstack checker (`/loegg statechart [spec or behavior]`). Reuses shared tools and asks before downloading anything.
 - **`blast-radius`** (`blast-radius/SKILL.md`): Investigate downstream breakage (`/loegg blast-radius [target]`).
 - **`interrogate`** (`interrogate/SKILL.md`): Adversarial review (`/loegg interrogate [target]`).
 - **`benchmark-checklist`** (`benchmark-checklist/SKILL.md`): Vet performance measurements (`/loegg benchmark-checklist`).

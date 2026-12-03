@@ -6,16 +6,17 @@ disable-model-invocation: true
 
 # Loegg
 
-Execution modes live at `mode/<name>-mode/SKILL.md`, directly callable actions live at `action/<name>/SKILL.md` (`setup`, `help`, `sharpen`, `grill`, `architect`, `analyze`, `how`, `why`, `teach`, `show-me`, `statechart`, `blast-radius`, `interrogate`, `benchmark-checklist`, `recall`, `reflect`, `correct`, `review`, `simplify`, `ui-audit`, `doc`, etc.), shared execution utilities live at `util/<name>/SKILL.md` (`arena`, `decision-log`), and playbooks live at `playbooks/<title>.md`.
+Execution modes live at `mode/<name>-mode/SKILL.md`, directly callable actions live at `action/<name>/SKILL.md` (`setup`, `help`, `sharpen`, `reframe`, `grill`, `architect`, `analyze`, `how`, `why`, `teach`, `show-me`, `statechart`, `blast-radius`, `interrogate`, `benchmark-checklist`, `recall`, `reflect`, `correct`, `review`, `simplify`, `ui-audit`, `doc`, etc.), shared execution utilities live at `util/<name>/SKILL.md` (`arena`, `decision-log`), and playbooks live at `playbooks/<title>.md`.
 
 ## Dispatch: One-Shot Actions vs. Full Mode
 
 Only `action/` entries can be invoked directly as standalone commands (`mode/` and `util/` are internal helpers applied during a task, never called on their own):
 
-- **One-shot action (`/loegg <action>` — `setup`, `help`, `sharpen`, `grill`, `architect`, `analyze`, `how`, `why`, `teach`, `show-me`, `statechart`, `blast-radius`, `interrogate`, `benchmark-checklist`, `recall`, `reflect`, `correct`, `review`, `simplify`, `ui-audit`, `doc`)**: When invoked with an action name, read its mapped file below and execute it directly, loading only dependencies that action explicitly requests, not `mode/*/SKILL.md` or playbooks.
+- **One-shot action (`/loegg <action>` — `setup`, `help`, `sharpen`, `reframe`, `grill`, `architect`, `analyze`, `how`, `why`, `teach`, `show-me`, `statechart`, `blast-radius`, `interrogate`, `benchmark-checklist`, `recall`, `reflect`, `correct`, `review`, `simplify`, `ui-audit`, `doc`)**: When invoked with an action name, read its mapped file below and execute it directly, loading only dependencies that action explicitly requests, not `mode/*/SKILL.md` or playbooks.
   - `setup` -> `action/setup/SKILL.md` (configure general-purpose subagents: `@<role>` routing in OMP and `opus`/`sonnet`/`haiku` subagents in Claude Code).
   - `help` -> `action/help/SKILL.md` (explain loegg usage, recommend workflows, or draft prompts).
   - `sharpen` -> `action/sharpen/SKILL.md` (rewrite a prompt deeper, not bigger, and return it without doing the task).
+  - `reframe` -> `action/reframe/SKILL.md` (teach the expert words for what the user is building, then rewrite their description with them).
   - `grill` -> `action/grill/SKILL.md` (stress-test a plan or resolve ambiguous requirements in frontier rounds).
   - `architect` -> `action/architect/SKILL.md` (sketch caller usage, types, signatures, and module boundaries before coding, comparing shapes via `arena`).
   - `analyze` -> `action/analyze/SKILL.md` (send the same bug-hunt or analysis question to multiple read-only subagents in parallel and have the main agent fact-check and synthesize the answer).
@@ -24,7 +25,7 @@ Only `action/` entries can be invoked directly as standalone commands (`mode/` a
   - `teach` -> `action/teach/SKILL.md` (explain how and why a subsystem or change works).
   - `show-me` (`show`) -> `action/show-me/SKILL.md` (visualize code, flows, or changes; choose between inline views and Archify).
   - `archify` -> `action/archify/SKILL.md` (create a source-grounded, verified diagram artifact with the Archify bundled in `action/archify/vendor/`).
-  - `statechart` -> `action/statechart/SKILL.md` (explicit only; check a TLA+ model with pstack and show its statechart and rule-violation paths).
+  - `statechart` -> `action/statechart/SKILL.md` (explicit only; check a TLA+ model with the pstack checker bundled in `action/statechart/vendor/` and show its statechart and rule-violation paths).
   - `blast-radius` -> `action/blast-radius/SKILL.md` (trace downstream impact).
   - `interrogate` -> `action/interrogate/SKILL.md` (adversarial review).
   - `benchmark-checklist` (`benchmark`) -> `action/benchmark-checklist/SKILL.md` (vet performance measurements).
@@ -48,6 +49,7 @@ Remaining triggers during a task:
 - A skill, playbook, or check in this repo is broken or contradicts itself mid-task -> fix it as a separate change (or report it in Direct Mode when the fix is out of scope). Do not block on it and do not silently work around it.
 
 - The user asks to sharpen or deepen a prompt before sending it ("프롬프트 다듬어줘", "이 요청 더 깊게 만들어줘", `sharpen`) -> read `action/sharpen/SKILL.md`. In Direct Mode, a vague request that needs a deep result (research, comparison, performance, debugging) gets one line in your first message naming what `/loegg sharpen` would add; do not run it. In Agent Mode, never run or suggest `sharpen` on your own judgment.
+- The user asks what experts call what they are building or wants their description in the field's terms ("이거 업계에서 뭐라고 불러?", "전문 용어로 다시 써줘", `reframe`) -> read `action/reframe/SKILL.md`. Never run or suggest it on your own judgment.
 - Underspecified requirements or high-leverage open design decisions before building -> read `action/grill/SKILL.md`.
 - Designing or reshaping module boundaries, core types, or public signatures where jumping straight to code risks locking in the wrong shape ("이거 아키텍처/구조 설계해봐", "타입/인터페이스부터 잡아줘", `architect`) -> read `action/architect/SKILL.md`.
 - Questions about how code works, runtime/control flow, or where code belongs ("이건 어떻게 동작해?", "코드 흐름이 어떻게 돼?", "어디에 넣어야 해?", `how`) -> read `action/how/SKILL.md`.
