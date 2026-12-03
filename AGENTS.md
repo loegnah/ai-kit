@@ -12,6 +12,10 @@
 - When complete a task, run lint and format (`bun run check`).
   If there are any errors, fix them.
 
+## Docs
+
+- Before searching docs/, read docs/INDEX.md and open only the docs its rows point to.
+
 ## When adding or removing skills
 
 Skills are organized into entrypoint runners and orchestrators under `skills/`:
