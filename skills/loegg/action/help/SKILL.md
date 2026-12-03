@@ -41,7 +41,8 @@ Can be invoked one-shot via `/loegg <action>` or triggered during a workflow:
 - **`simplify`** (`simplify/SKILL.md`): Simplify recently changed code without behavior change; `refactorer` subagent by default, main agent with `fast` (`/loegg simplify [fast] [scope]`).
 - **`ui-audit`** (`ui-audit/SKILL.md`): Read-only UI, accessibility, state-completeness, and AI-slop audit of pages, components, or live URLs (`/loegg ui-audit [target]`).
 - **Review models**: Configure `review runners` with `/loegg setup` independently of other roles. Ordinary review stays in the main agent; deep review uses configured models or harness role defaults when unavailable or restricted.
-- **`doc`** (`doc/SKILL.md`): Distill reusable session knowledge into `docs/design/`, `docs/rule/`, `docs/guide/`, `docs/note/`, `docs/story/`, or `docs/GLOSSARY.md` (`/loegg doc [category]`; also accepts `docs`).
+- **`doc`** (`doc/SKILL.md`): Distill reusable session knowledge into `docs/design/`, `docs/rule/`, `docs/guide/`, `docs/note/`, `docs/story/`, or `docs/GLOSSARY.md` (`/loegg doc [category]`; also accepts `docs`). Keeps `docs/INDEX.md`, the one index a reader opens instead of searching `docs/`.
+- **`doc-doctor`** (`doc-doctor/SKILL.md`): Diagnose an existing docs layout against the `doc` taxonomy (misplaced docs, folders outside it, missing `docs/INDEX.md`), propose a migration table, and apply it with every reference rewritten after approval (`/loegg doc-doctor [path]`; also accepts `docs-doctor`).
 
 ## Execution Utilities (`util/`)
 

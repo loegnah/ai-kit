@@ -10,6 +10,6 @@ Answer from the record, not the code: read the commits and PR discussions that i
 
 Build the anchor first: file paths and line ranges, key symbols, the last few commits touching the target (`git log --oneline -20 -- <file>`, `git blame -L <start>,<end> <file>`), and the PR bodies behind substantive commits (`gh pr view <number> --json title,body,comments,reviews`). If the target is vague, make your best guess from conversation context, state it briefly, and proceed.
 
-If the record is thin, extend to the connected issue tracker, docs, chat, and observability MCPs — one pass each, no fan-out. A wide multi-source sweep belongs to `/loegg recall`, not here.
+If the record is thin, extend to the connected issue tracker, docs (start from `docs/INDEX.md` when it exists), chat, and observability MCPs — one pass each, no fan-out. A wide multi-source sweep belongs to `/loegg recall`, not here.
 
 Keep the confidence separation: what the record says, what you can reasonably infer, what you don't know. If the question is a precursor to changing the code, convert the lineage into Preserve / Change / Avoid / Risk constraints for the plan.

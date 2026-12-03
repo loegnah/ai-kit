@@ -6,13 +6,13 @@ disable-model-invocation: true
 
 # Loegg
 
-Execution modes live at `mode/<name>-mode/SKILL.md`, directly callable actions live at `action/<name>/SKILL.md` (`setup`, `help`, `sharpen`, `reframe`, `grill`, `architect`, `analyze`, `how`, `why`, `teach`, `show-me`, `statechart`, `blast-radius`, `interrogate`, `benchmark-checklist`, `recall`, `reflect`, `correct`, `review`, `simplify`, `ui-audit`, `doc`, etc.), shared execution utilities live at `util/<name>/SKILL.md` (`arena`, `decision-log`), and playbooks live at `playbooks/<title>.md`.
+Execution modes live at `mode/<name>-mode/SKILL.md`, directly callable actions live at `action/<name>/SKILL.md` (`setup`, `help`, `sharpen`, `reframe`, `grill`, `architect`, `analyze`, `how`, `why`, `teach`, `show-me`, `archify`, `statechart`, `blast-radius`, `interrogate`, `benchmark-checklist`, `recall`, `reflect`, `correct`, `review`, `simplify`, `ui-audit`, `doc`, `doc-doctor`, etc.), shared execution utilities live at `util/<name>/SKILL.md` (`arena`, `decision-log`), and playbooks live at `playbooks/<title>.md`.
 
 ## Dispatch: One-Shot Actions vs. Full Mode
 
 Only `action/` entries can be invoked directly as standalone commands (`mode/` and `util/` are internal helpers applied during a task, never called on their own):
 
-- **One-shot action (`/loegg <action>` — `setup`, `help`, `sharpen`, `reframe`, `grill`, `architect`, `analyze`, `how`, `why`, `teach`, `show-me`, `statechart`, `blast-radius`, `interrogate`, `benchmark-checklist`, `recall`, `reflect`, `correct`, `review`, `simplify`, `ui-audit`, `doc`)**: When invoked with an action name, read its mapped file below and execute it directly, loading only dependencies that action explicitly requests, not `mode/*/SKILL.md` or playbooks.
+- **One-shot action (`/loegg <action>` — `setup`, `help`, `sharpen`, `reframe`, `grill`, `architect`, `analyze`, `how`, `why`, `teach`, `show-me`, `archify`, `statechart`, `blast-radius`, `interrogate`, `benchmark-checklist`, `recall`, `reflect`, `correct`, `review`, `simplify`, `ui-audit`, `doc`, `doc-doctor`)**: When invoked with an action name, read its mapped file below and execute it directly, loading only dependencies that action explicitly requests, not `mode/*/SKILL.md` or playbooks.
   - `setup` -> `action/setup/SKILL.md` (configure general-purpose subagents: `@<role>` routing in OMP and `opus`/`sonnet`/`haiku` subagents in Claude Code).
   - `help` -> `action/help/SKILL.md` (explain loegg usage, recommend workflows, or draft prompts).
   - `sharpen` -> `action/sharpen/SKILL.md` (rewrite a prompt deeper, not bigger, and return it without doing the task).
@@ -35,7 +35,8 @@ Only `action/` entries can be invoked directly as standalone commands (`mode/` a
   - `review` -> `action/review/SKILL.md` (read-only review of current changes; use `review runners` through arena for deep review).
   - `simplify` -> `action/simplify/SKILL.md` (simplify recently changed code without behavior change; `refactorer` subagent by default, main agent with `fast`).
   - `ui-audit` -> `action/ui-audit/SKILL.md` (read-only UI, accessibility, state-completeness, and AI-slop audit of pages, components, or live URLs).
-  - `doc` (`docs`) -> `action/doc/SKILL.md` (distill reusable session knowledge into `docs/design/`, `docs/rule/`, `docs/guide/`, `docs/note/`, `docs/story/`, or `docs/GLOSSARY.md`).
+  - `doc` (`docs`) -> `action/doc/SKILL.md` (distill reusable session knowledge into `docs/design/`, `docs/rule/`, `docs/guide/`, `docs/note/`, `docs/story/`, or `docs/GLOSSARY.md`, and keep `docs/INDEX.md` current).
+  - `doc-doctor` (`docs-doctor`) -> `action/doc-doctor/SKILL.md` (diagnose an existing docs layout against the `doc` taxonomy and migrate it after approval).
 - **Full workflow (`/loegg <task>` or `/loegg agent <task>`)**: For general tasks, select an execution mode (`mode/`), apply any triggered utilities (`util/`), and follow the matched playbook below.
 
 ## Non-negotiables
@@ -71,6 +72,8 @@ Remaining triggers during a task:
 - Review feedback received -> verify each claim against the actual code, requirements, and verification evidence before applying requested fixes. Reject incorrect or scope-expanding suggestions with reasons; receiving feedback alone does not authorize edits or change the read-only `review` action.
 - Read-only audit of UI/frontend pages, components, or live URLs for AI-slop, accessibility, responsive layout, or missing UI states ("UI 점검해봐", "디자인/퍼블리싱 검수해봐", `ui-audit`) -> read `action/ui-audit/SKILL.md`.
 - Capture or update project documentation from session learnings (`doc`, `docs`) -> read `action/doc/SKILL.md`.
+- Looking up project docs during any task -> read `docs/INDEX.md` first when it exists and open only the docs its rows point to.
+- Restructuring existing docs into loegg's layout ("문서 구조 정리해줘", "docs를 loegg 형식으로 바꿔줘", `doc-doctor`) -> read `action/doc-doctor/SKILL.md`. When a task reads or writes `docs/` and finds it off the `doc` taxonomy (no `docs/INDEX.md`, folders outside the taxonomy, misplaced docs), suggest `/loegg doc-doctor` in one line; never move docs on your own judgment.
 - Other deep/multi-angle work or competing candidates (`arena`), triggered either by an explicit heavy/depth request ("다양한 관점/시각", "다각도로", "심층", "심화", "빡세게", "깊게", `arena`) or by the agent's own judgment that a high-stakes step needs multi-model verification -> read `util/arena/SKILL.md`.
 
 ## Principles
