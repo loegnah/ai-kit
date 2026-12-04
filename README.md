@@ -4,7 +4,7 @@ A skill kit for orchestrating and managing AI agent workflows.
 
 ## Skills
 
-- **loegg**: Agent style and workflow orchestrator (`setup`, `help`, `grill`, `analyze`, `review`, `ui-audit`, `doc`, `direct-mode`, `agent-mode`, `arena`)
+- **loegg**: Agent style and workflow orchestrator (`setup`, `help`, `grill`, `analyze`, `review`, `ui-audit`, `doc`, `skill`, `direct-mode`, `agent-mode`, `arena`)
 - **dev-lgnh**: Developer workflows (`refactor`, `skill-sync`, `eli5`, `meta-prompt`, `superpowers`, `mattpocock`, `pstack`, `hallmark`)
 - **git-lgnh**: Git automation and repository maintenance (`commit`, `commit-fast`, `branch`, `branch-name`, `conflict`, `rebase`)
 - **brain-lgnh**: Second brain knowledge capture and retrieval (`capture`, `capture-daily`, `capture-guide`, `query`, `upsert`)

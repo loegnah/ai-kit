@@ -31,6 +31,7 @@ Only `action/` entries can be invoked directly as standalone commands (`mode/` a
   - `benchmark-checklist` (`benchmark`) -> `action/benchmark-checklist/SKILL.md` (vet performance measurements).
   - `recall` -> `action/recall/SKILL.md` (reconstruct recent working context, or pick up a specific prior session's in-flight work).
   - `reflect` -> `action/reflect/SKILL.md` (derive skill improvements from the session).
+  - `skill` -> `action/skill/SKILL.md` (create, capture from the session, or update a project workflow skill following Agent Skills conventions; checks existing skills first).
   - `correct` -> `action/correct/SKILL.md` (find mistakes agents keep repeating in the target repo and make each one impossible through architecture, types, lint, or tests).
   - `review` -> `action/review/SKILL.md` (read-only review of current changes; use `review runners` through arena for deep review).
   - `simplify` -> `action/simplify/SKILL.md` (simplify recently changed code without behavior change; `refactorer` subagent by default, main agent with `fast`).
@@ -65,6 +66,7 @@ Remaining triggers during a task:
 - Long, autonomous, multi-phase, or unattended work the user will review later ("끝까지 알아서 해", "자고 올게", Agent Mode) -> keep a decision trail via `util/decision-log/SKILL.md`.
 - Explicit pause, going offline, or imminent context compaction ("여기서 멈춰", "내일 이어서") -> follow `playbooks/pause-safely.md`.
 - Reflecting on the session to improve checks, skills, or rules ("이번 세션 회고해봐", "배운 거 스킬/규칙에 반영해봐", `reflect`) -> read `action/reflect/SKILL.md`.
+- Creating, capturing from the current session, or updating a project workflow skill ("이 워크플로우 스킬로 만들어줘", "방금 한 거 스킬로 만들어줘", "기존 스킬 업데이트해줘", `skill`) -> read `action/skill/SKILL.md`.
 - The user corrects a mistake agents already made before in this repo, or asks to stop a recurring mistake ("또 같은 실수야", "이 실수 다시 못 하게 해줘", `correct`) -> read `action/correct/SKILL.md`.
 - Root-cause bug investigation or complex codebase/architecture Q&A requiring multi-subagent parallel analysis (`analyze`) -> read `action/analyze/SKILL.md`.
 - Review current changes, including deep/multi-angle change review -> read `action/review/SKILL.md`, which selects `review runners` when arena is needed.

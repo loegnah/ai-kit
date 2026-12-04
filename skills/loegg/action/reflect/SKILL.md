@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Reflect
 
-Mine this conversation for durable learnings, then route them into skill edits.
+Mine this conversation for durable learnings, then route them into skill edits. To directly create, capture, or update an agreed workflow skill without running a session-mining audit, use `../skill/SKILL.md` (`skill`).
 
 Invoke when the user runs `/loegg reflect` or asks to reflect on the session. Skip when the conversation is trivial, off-topic, or already covered by an existing skill the parent followed correctly. One-offs are not learnings.
 
@@ -39,8 +39,8 @@ For an approved edit targeting repeated unwanted agent behavior, or an explicit 
 Follow each approved row's routing:
 
 - Trivial existing-skill edit (a one-line bullet, a tightened sentence, a stale fact corrected): the parent does it directly.
-- Substantive existing-skill edit (a new section, a new pattern table, more than ~10 lines): edit the target skill file directly following its existing layout.
+- Substantive existing-skill edit (a new section, a new pattern table, more than ~10 lines): update the target skill in place following the authoring and update rules in `../skill/SKILL.md`.
 - `tune description: <skill path>` (the skill exists but didn't trigger when it should have): update the skill's `description` frontmatter or trigger line so future runs match it.
-- `new skill: <kebab-name>`: create the new action or skill file following the repository's skill structure and register it in its parent `SKILL.md`.
+- `new skill: <kebab-name>`: create the new action or skill file following `../skill/SKILL.md` and register it per the repository's skill structure.
 
 If your environment ships a SKILL.md validator, run it on every touched skill before declaring done.

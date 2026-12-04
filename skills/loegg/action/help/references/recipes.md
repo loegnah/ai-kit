@@ -40,4 +40,5 @@ Swap in the real paths, symptoms, and done checks. Informal Korean or English bo
 - `/loegg agent <goal>. 완료 조건은 <checks>. 결정 로그 남기고 끝까지 진행해.` Read the reply's closing `⚠️ Needs your check` section (`⚠️ 확인 필요` in Korean) first; it holds the **Attention** flags.
 - `/loegg 여기서 멈춰. 내일 이어서 할 수 있게 정리해줘.` (pause safely), then later `/loegg recall 이어서 해줘`.
 - `/loegg reflect` to turn the session's lessons into skill edits. Approve only edits that change a future decision.
+- `/loegg skill 방금 작업한 절차 스킬로 만들어줘` (checks existing project skills first to update before creating; follows Agent Skills conventions without heavy eval harnesses).
 - `/loegg correct` when the same correction comes back. It fixes the repo, not the skills.

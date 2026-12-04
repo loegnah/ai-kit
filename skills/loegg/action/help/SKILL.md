@@ -36,6 +36,7 @@ Can be invoked one-shot via `/loegg <action>` or triggered during a workflow:
 - **`benchmark-checklist`** (`benchmark-checklist/SKILL.md`): Vet performance measurements (`/loegg benchmark-checklist`).
 - **`recall`** (`recall/SKILL.md`): Reconstruct recent working context, or pick up a specific prior session's in-flight work (`/loegg recall [topic]`).
 - **`reflect`** (`reflect/SKILL.md`): Review session learnings (`/loegg reflect`).
+- **`skill`** (`skill/SKILL.md`): Create, capture from the current session, or update a project workflow skill following Agent Skills conventions; checks existing skills first to update before creating (`/loegg skill [name or topic]`).
 - **`correct`** (`correct/SKILL.md`): Find mistakes agents keep repeating in this repo and make each one impossible through architecture, types, lint, or tests (`/loegg correct`).
 - **`review`** (`review/SKILL.md`): Review current staged, unstaged, and non-ignored new files without editing (`/loegg review`). For independent parallel reviews, use `/loegg review 깊게`; arena selects `review runners`, not `arena runners`. An explicit file or comparison range overrides the default scope.
 - **`simplify`** (`simplify/SKILL.md`): Simplify recently changed code without behavior change; `refactorer` subagent by default, main agent with `fast` (`/loegg simplify [fast] [scope]`).
