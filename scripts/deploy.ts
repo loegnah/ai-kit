@@ -7,8 +7,18 @@ import plugin from "../.claude-plugin/plugin.json";
 
 const repoRoot = join(import.meta.dir, "..");
 const installedSkillsDir = join(homedir(), ".agents/skills");
-const claudeAgentsDir = join(homedir(), ".claude/agents");
-const claudeAgentTemplatesDir = join(repoRoot, "skills/loegg/action/setup/agents/claude");
+const agentTargets = [
+  {
+    label: "claude-agent",
+    sourceDir: join(repoRoot, "skills/loegg/action/setup/agents/claude"),
+    targetDir: join(homedir(), ".claude/agents"),
+  },
+  {
+    label: "antigravity-agent",
+    sourceDir: join(repoRoot, "skills/loegg/action/setup/agents/antigravity"),
+    targetDir: join(homedir(), ".gemini/config/agents"),
+  },
+];
 
 for (const skillPath of plugin.skills) {
   const skillName = basename(skillPath);
@@ -18,10 +28,10 @@ for (const skillPath of plugin.skills) {
   console.log(`skill  ${skillName} -> ${target}`);
 }
 
-await $`mkdir -p ${claudeAgentsDir}`;
-for (const templateName of await Array.fromAsync(
-  new Bun.Glob("*.md").scan(claudeAgentTemplatesDir),
-)) {
-  await $`cp ${join(claudeAgentTemplatesDir, templateName)} ${claudeAgentsDir}/`;
-  console.log(`agent  ${templateName} -> ${claudeAgentsDir}`);
+for (const { label, sourceDir, targetDir } of agentTargets) {
+  await $`mkdir -p ${targetDir}`;
+  for (const templateName of await Array.fromAsync(new Bun.Glob("*.md").scan(sourceDir))) {
+    await $`cp ${join(sourceDir, templateName)} ${targetDir}/`;
+    console.log(`${label}  ${templateName} -> ${targetDir}`);
+  }
 }

@@ -1,28 +1,35 @@
 ---
 name: loegg-setup
-description: "Configure general-purpose subagents and role mappings for OMP (`@<role>` routing) and Claude Code (`opus`/`sonnet`/`haiku` subagents) used across ordinary sessions and loegg workflows. Invoked via `/loegg setup`."
+description: "Configure general-purpose subagents and role mappings for OMP (`@<role>` routing), Claude Code (`opus`/`sonnet`/`haiku` subagents), and Antigravity (`~/.gemini/config/agents/*.md` subagents) used across ordinary sessions and loegg workflows. Invoked via `/loegg setup`."
 disable-model-invocation: true
 ---
 
 # Setup Loegg
 
-Configure general-purpose specialist subagents for **OMP** and **Claude Code** so both everyday work and **loegg** multi-agent workflows (`arena`, `analyze`, `review`, `ui-audit`, `interrogate`, `architect`, `how`, `why`, `recall`, `reflect`, `feature`) dispatch subagents by **agent name**, never by passing raw `provider/model:effort` strings at call time.
+Configure general-purpose specialist subagents for **OMP**, **Claude Code**, and **Antigravity** so both everyday work and **loegg** multi-agent workflows (`arena`, `analyze`, `review`, `ui-audit`, `interrogate`, `architect`, `how`, `why`, `recall`, `reflect`, `feature`) dispatch subagents by **agent name**, never by passing raw `provider/model:effort` strings at call time.
 
-> **Repository boundary rule**: Inside a repository whose `AGENTS.md` forbids touching paths outside the repo root, do not modify `~/.omp/`, `~/.claude/`, or `~/.agents/` without explicit user approval.
+> **Repository boundary rule**: Inside a repository whose `AGENTS.md` forbids touching paths outside the repo root, do not modify `~/.omp/`, `~/.claude/`, `~/.gemini/`, or `~/.agents/` without explicit user approval.
 
 ## Core Design
 
-- **No `~/.agents/loegg/models.md` or per-call `model` strings**: Neither OMP (with `task.perCallModel: off` by default) nor Claude Code (`Agent` tool accepts aliases only and runs on a single provider) supports passing `provider/model:effort` identifiers at spawn time. If legacy `~/.agents/loegg/models.md` or `~/.claude/rules/loegg` exists, remove it after confirming with the user.
-- **Shared general-purpose specialist roster**: Both harnesses expose the same 10 general-purpose agent names (`architect`, `builder`, `debugger`, `analyst`, `refactorer`, `implementer`, `reviewer`, `security-reviewer`, `supervisor`, `scout`) without `loegg-` prefixes so they work identically in ordinary coding sessions and inside `/loegg`.
+- **No `~/.agents/loegg/models.md` or per-call `model` strings**: None of OMP (with `task.perCallModel: off` by default), Claude Code (`Agent` tool accepts aliases only and runs on a single provider), or Antigravity (`invoke_subagent` selects named subagents and tier aliases `inherit`/`flash`/`flash_lite`/`pro`) supports passing arbitrary `provider/model:effort` identifiers at spawn time. If legacy `~/.agents/loegg/models.md` or `~/.claude/rules/loegg` exists, remove it after confirming with the user.
+- **Shared general-purpose specialist roster**: All three harnesses expose the same 10 general-purpose agent names (`architect`, `builder`, `debugger`, `analyst`, `refactorer`, `implementer`, `reviewer`, `security-reviewer`, `supervisor`, `scout`) without `loegg-` prefixes so they work identically in ordinary coding sessions and inside `/loegg`.
 - **Harness-native model binding**:
   - **OMP**: Canonical role-based templates live in `agents/omp/*.md` and install into `~/.omp/agent/agents/*.md` (plus bundled overrides under `task.agentModelOverrides` in `~/.omp/agent/config.yml`). Every agent binds exclusively to **`@<role>`** aliases in `config.yml` (`modelRoles`), never concrete model names; multi-model roles in `config.yml` handle pool/random selection at the OMP layer.
-  - **Claude Code**: Canonical subagent templates live in `agents/claude/*.md` and install or customize into `~/.claude/agents/*.md` using official frontmatter (`model: opus | sonnet | haiku`, `effort: low | medium | high | xhigh | max`). Because both template folders live inside `action/setup/agents/`, `npx skills add` ships them together with **loegg**.
+  - **Claude Code**: Canonical subagent templates live in `agents/claude/*.md` and install or customize into `~/.claude/agents/*.md` using official frontmatter (`model: opus | sonnet | haiku`, `effort: low | medium | high | xhigh | max`).
+  - **Antigravity**: Canonical subagent templates live in `agents/antigravity/*.md` and install or customize into `~/.gemini/config/agents/*.md` using Antigravity custom-agent frontmatter (`subagent: true`, `mainAgent: false`, `model: inherit | flash | flash_lite | pro`, explicit `tools`, `commandExecutionPolicy: sandbox`). Because all three template folders live inside `action/setup/agents/`, `npx skills add` ships them together with **loegg**.
 
 ---
 
 ## Step 1. Detect Target Harness
 
-Identify which harness to configure from the current session's subagent tool (`task` with `tasks[]` -> **OMP**; `Agent` with `subagent_type` -> **Claude Code**), or ask via the structured-question tool whether to set up **OMP**, **Claude Code**, or **Both**.
+Identify which harness to configure from the current session's subagent tool:
+
+- `task` with `tasks[]` -> **OMP**
+- `Agent` with `subagent_type` -> **Claude Code**
+- `invoke_subagent` (`TypeName`) / `define_subagent` -> **Antigravity**
+
+Or ask via the structured-question tool whether to set up **OMP**, **Claude Code**, **Antigravity**, or **All**.
 
 ---
 
@@ -98,20 +105,66 @@ Claude Code subagents are general-purpose Markdown files following the Claude Co
 
 ---
 
+## Step 2C. Antigravity Setup (`~/.gemini/config/agents/*.md`)
+
+Antigravity custom subagents are Markdown files with YAML frontmatter discovered from `~/.gemini/config/agents/<name>.md` (or `<name>/agent.md`) globally and `.agents/agents/<name>.md` per workspace. Canonical templates live in `agents/antigravity/*.md` and install into `~/.gemini/config/agents/*.md`.
+
+### 1. Subagent frontmatter rules (Antigravity spec)
+
+- **`name`**: General-purpose lowercase identifier matching the shared 10-agent roster. Never prefix with `loegg-`.
+- **`subagent` / `mainAgent`**: Set `subagent: true` so `invoke_subagent(TypeName: "<name>", ...)` can launch it, and `mainAgent: false` by default so `/agents` primary-agent selection stays uncluttered (flip to `true` only if the user explicitly wants to switch to that specialist as a primary session agent).
+- **`model`**: Tier alias among `pro`, `inherit`, `flash`, or `flash_lite`. Antigravity custom agents do **not** have an `effort` frontmatter field (session reasoning effort is controlled via `/effort`).
+- **`commandExecutionPolicy`**: Set `sandbox` by default so shell commands inherit sandbox boundaries.
+- **Explicit `tools` allowlist (critical)**:
+  - Antigravity does **not** support `disallowedTools`, and omitting `tools` drops `write_file`, `edit_file`, and `run_command` from custom agents. Always declare `tools` explicitly.
+  - **Read-only specialists** (`analyst`, `reviewer`, `security-reviewer`, `supervisor`, `scout`): `tools: [read_file, run_command, send_message, search_web]` — blocks `write_file` and `edit_file` structurally.
+  - **Write-capable specialists** (`architect`, `builder`, `debugger`, `refactorer`, `implementer`): `tools: [read_file, edit_file, write_file, run_command, send_message, search_web]`.
+  - **Do not list MCP or task-management tools** (`call_mcp_tool`, `list_resources`, `read_resource`, `manage_task`) in `tools`: Antigravity attaches them automatically, and placing unknown or misspelled component names in `tools` fails executor construction or hangs the subagent.
+
+### 2. Recommended Antigravity defaults
+
+| Agent               | Mode          | Default `model` | `mainAgent` | Role                                                       |
+| :------------------ | :------------ | :-------------- | :---------- | :--------------------------------------------------------- |
+| `architect`         | Write-capable | `pro`           | `false`     | System architecture, module boundaries, design trade-offs  |
+| `debugger`          | Write-capable | `pro`           | `false`     | Root-cause debugging, repros, runtime/test failures        |
+| `reviewer`          | Read-only     | `pro`           | `false`     | Code review for bugs, regressions, and broken callers      |
+| `security-reviewer` | Read-only     | `pro`           | `false`     | Security boundaries, data-loss hazards, strict logic audit |
+| `builder`           | Write-capable | `inherit`       | `false`     | End-to-end feature, API, and UI implementation             |
+| `refactorer`        | Write-capable | `inherit`       | `false`     | Multi-file structural refactoring and dead-code removal    |
+| `analyst`           | Read-only     | `inherit`       | `false`     | Parallel codebase, log, spec, and MCP context synthesis    |
+| `supervisor`        | Read-only     | `inherit`       | `false`     | Requirement and acceptance-criteria verification           |
+| `implementer`       | Write-capable | `flash`         | `false`     | Fast parallel worker for bounded, non-overlapping slices   |
+| `scout`             | Read-only     | `flash`         | `false`     | Fast codebase file/symbol discovery                        |
+
+### 3. Configure and write `~/.gemini/config/agents/*.md`
+
+1. Inspect existing `~/.gemini/config/agents/*.md` and `~/.gemini/config/agents/*/agent.md` if present, and read the canonical templates from `agents/antigravity/*.md`. Flag duplicate `<name>.md` + `<name>/agent.md` definitions or unknown tool names in `tools`.
+2. Ask the user via the structured-question tool whether to install/update `~/.gemini/config/agents/*.md` from `agents/antigravity/*.md` with the defaults above, change `mainAgent` or `commandExecutionPolicy`, or customize `model` (`pro` / `inherit` / `flash` / `flash_lite`) for specific agents.
+3. Write the confirmed `~/.gemini/config/agents/<name>.md` files after user approval, preserving each template's `name`, verified `tools` allowlist, and prompt body while applying the chosen options.
+4. Note that newly written global agents appear in `Available subagents` on the next Antigravity session (or verify primary agents with `agy agents` when `mainAgent: true`).
+
+---
+
 ## Step 3. Workflow-to-Agent Roster (`loegg` Dispatch Defaults)
 
-Both OMP (`task` with `agent`, omitting `model`) and Claude Code (`Agent` with `subagent_type`, omitting `model`) map **loegg** workflows onto the same general-purpose specialist names:
+All three harnesses map **loegg** workflows onto the same general-purpose specialist names—omit per-call model overrides so each subagent runs with its configured binding:
 
-| Workflow Slot                                     | Used By                                                  | Default Specialist Agents                                                                                             |
-| :------------------------------------------------ | :------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
-| `arena runners` (Design / Review / Investigation) | `util/arena`, `action/architect`                         | `architect`, `security-reviewer`, `refactorer` (use `debugger` in place of `refactorer` for bug root-cause arenas)    |
-| `arena runners` (Build)                           | `util/arena` (Build mode)                                | `builder`, `refactorer`, `architect`                                                                                  |
-| `arena cross-judge`                               | `util/arena` Phase 3, `util/decision-log`                | `security-reviewer` or `supervisor` (in Claude Code, skip cross-family requirement or disclose single-provider scope) |
-| `analyze runners`                                 | `action/analyze`, `action/how`, `action/recall`          | `debugger`, `analyst`, `scout`                                                                                        |
-| `review runners`                                  | `action/review`, `action/ui-audit`, `action/interrogate` | `reviewer`, `security-reviewer`, `supervisor`                                                                         |
-| `parallel workers`                                | `playbooks/feature.md`, parallel implementation          | `implementer` (bounded slices), `builder` (complex slices)                                                            |
+- **OMP**: `task` with `agent`, omitting `model`.
+- **Claude Code**: `Agent` with `subagent_type`, omitting `model`.
+- **Antigravity**: `invoke_subagent` with `TypeName` and a descriptive `Role`, omitting `Model`. Use `Workspace: "branch"` (or `"share"`) when concurrent workers or build/interrogate runners need isolated working trees, and `Workspace: "inherit"` for read-only analysis or review.
 
-If the user asks to customize which specialist agent names run specific workflow slots, save **agent names only** (never model identifiers) to `~/.agents/loegg/omp.md` (for OMP) or `~/.agents/loegg/claude.md` (for Claude Code):
+| Workflow Slot                                     | Used By                                                  | Default Specialist Agents                                                                                                           |
+| :------------------------------------------------ | :------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------- |
+| `arena runners` (Design / Review / Investigation) | `util/arena`, `action/architect`                         | `architect`, `security-reviewer`, `refactorer` (use `debugger` in place of `refactorer` for bug root-cause arenas)                  |
+| `arena runners` (Build)                           | `util/arena` (Build mode)                                | `builder`, `refactorer`, `architect`                                                                                                |
+| `arena cross-judge`                               | `util/arena` Phase 3, `util/decision-log`                | `security-reviewer` or `supervisor` (in single-vendor harnesses like Claude Code or Antigravity, disclose single-family limitation) |
+| `analyze runners`                                 | `action/analyze`, `action/how`, `action/recall`          | `debugger`, `analyst`, `scout`                                                                                                      |
+| `review runners`                                  | `action/review`, `action/ui-audit`, `action/interrogate` | `reviewer`, `security-reviewer`, `supervisor`                                                                                       |
+| `parallel workers`                                | `playbooks/feature.md`, parallel implementation          | `implementer` (bounded slices), `builder` (complex slices)                                                                          |
+
+If a workflow runs in a session where the specialist roster is not installed yet, fall back to the harness's built-in subagents (`scout`/`reviewer`/`task` in OMP, `Explore`/`general-purpose` in Claude Code, `research`/`self` or session-local `define_subagent` in Antigravity) and note that `/loegg setup` has not been run.
+
+If the user asks to customize which specialist agent names run specific workflow slots, save **agent names only** (never model identifiers) to `~/.agents/loegg/omp.md` (OMP), `~/.agents/loegg/claude.md` (Claude Code), or `~/.agents/loegg/antigravity.md` (Antigravity):
 
 ```markdown
 # loegg workflow agent overrides (agent names only; omit `model` at spawn time)
@@ -124,4 +177,4 @@ review runners: reviewer, security-reviewer, supervisor
 parallel workers: implementer
 ```
 
-If the user accepts the default workflow roster above, no `~/.agents/loegg/*.md` file needs to be created. Confirm the active harness, verified specialist agents, and their `@<role>` (OMP) or `model`/`effort` (Claude Code) bindings to the user.
+If the user accepts the default workflow roster above, no `~/.agents/loegg/*.md` file needs to be created. Confirm the active harness, verified specialist agents, and their `@<role>` (OMP), `model`/`effort` (Claude Code), or `model`/`tools` (Antigravity) bindings to the user.

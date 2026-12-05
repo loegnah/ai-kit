@@ -28,7 +28,7 @@ Skip Phase A only when the work is genuinely greenfield with no surrounding syst
 
 Run `../../util/arena/SKILL.md` (`arena`) with the design-sketch task and the Phase A grounding artifacts. Pass `references/runner-prompt.md` as each runner's prompt.
 
-Use the `arena runners` role from `~/.agents/loegg/models.md` (configured via `../setup/SKILL.md`), following the runner selection and harness fallback rules in `../../util/arena/SKILL.md` Phase 1.
+Use the `arena runners` slot from `../setup/SKILL.md` (or any agent-name override in `~/.agents/loegg/{omp,claude,antigravity}.md`), following the runner selection and harness fallback rules in `../../util/arena/SKILL.md` Phase 1.
 
 Design it twice. Require at least two structurally distinct candidates before synthesis, even when the first looks sufficient. This is the **Exhaust the Design Space** principle in `../../SKILL.md` made concrete: whole-shape alternatives, not point fixes inside one shape.
 

@@ -12,10 +12,10 @@ Read-only action: do **not** modify files.
 
 ## Step 2. Fan Out Identical Question
 
-Spawn 2+ read-only subagents concurrently in a single tool call (using `analyze runners` from `~/.agents/loegg/models.md` configured via `action/setup/SKILL.md`, or `scout1` / `scout2` when the harness manages models per agent role):
+Spawn 2+ read-only subagents concurrently in a single tool call using the `analyze runners` slot from `../setup/SKILL.md` (default `debugger`, `analyst`, `scout`, or any agent-name override in `~/.agents/loegg/{omp,claude,antigravity}.md`). Fall back to the harness's built-in read-only subagents (`scout`/`reviewer` in OMP, `Explore` in Claude Code, `research` in Antigravity) when the specialist roster is not installed:
 
 - Give every subagent the **exact same question and seed context**.
-- For explicit models, pass each complete configured identifier (`provider/model:effort`, or the harness's verified syntax) unchanged, including its provider prefix. Keep `inherit-parent` / `auto` as omitted `model` parameters; also omit `model` when the harness forbids explicit selection. Different providers for the same model do not provide model-family diversity.
+- Dispatch by **agent name only** and omit per-call `model` parameters so each harness resolves its configured role/tier binding. Disclose single-family limits when running in a single-vendor harness (Claude Code, Antigravity).
 - Require each subagent to investigate independently and return:
   1. **Direct answer / root-cause hypothesis** with exact `file:line` citations and runtime/code mechanism.
   2. **Ruled-out alternatives** (what else it checked and why that was not the cause).

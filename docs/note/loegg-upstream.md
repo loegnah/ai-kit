@@ -53,7 +53,6 @@
 
 - catalog를 동기화해도 loegg 사본은 바뀌지 않는다. `vendor/` 갱신은 별도 작업으로 한다. 2026-12-03 기준 `action/statechart/vendor/`와 `skills/dev-lgnh/catalog/pstack/statechart/`는 포맷 차이만 있다.
 - 지침 이식 표의 출처는 각 파일을 처음 추가한 커밋과 catalog 원본의 문구 겹침으로 판정했다. 정도 열은 추정이다.
-- pstack `setup-pstack` 방식의 `~/.agents/loegg/models.md` 참조가 `util/arena`, `util/decision-log`, `action/analyze`, `action/review`, `action/interrogate`, `action/architect`, `action/recall`, `playbooks/feature.md`에 남아 있다. `action/setup/SKILL.md`는 이 파일을 쓰지 않는다고 적고 있다.
 
 ## References
 

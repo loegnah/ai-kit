@@ -18,7 +18,7 @@ Answer questions about **loegg** and draft prompts the user can copy and send.
 
 Can be invoked one-shot via `/loegg <action>` or triggered during a workflow:
 
-- **`setup`** (`../setup/SKILL.md`): Configure general-purpose specialist subagents from `setup/agents/{omp,claude}/*.md`—`@<role>` routing in OMP (`~/.omp/agent/`) and `opus`/`sonnet`/`haiku` + `effort` subagents in Claude Code (`~/.claude/agents/`) (`/loegg setup`).
+- **`setup`** (`../setup/SKILL.md`): Configure general-purpose specialist subagents from `setup/agents/{omp,claude,antigravity}/*.md`—`@<role>` routing in OMP (`~/.omp/agent/`), `opus`/`sonnet`/`haiku` + `effort` subagents in Claude Code (`~/.claude/agents/`), and `pro`/`inherit`/`flash` subagents in Antigravity (`~/.gemini/config/agents/`) (`/loegg setup`).
 - **`help`** (`help/SKILL.md`): Explain loegg usage and suggest prompts (`/loegg help`).
 - **`sharpen`** (`sharpen/SKILL.md`): Rewrite a prompt deeper, not bigger (professional's extras, raw material, methods, outside check) and return it without doing the task (`/loegg sharpen <prompt>`).
 - **`reframe`** (`reframe/SKILL.md`): Teach the expert words for what the user is building, with terms borrowed from neighboring fields and every cited source checked, then rewrite their description with them (`/loegg reframe <description>`).
@@ -41,7 +41,7 @@ Can be invoked one-shot via `/loegg <action>` or triggered during a workflow:
 - **`review`** (`review/SKILL.md`): Review current staged, unstaged, and non-ignored new files without editing (`/loegg review`). For independent parallel reviews, use `/loegg review 깊게`; arena selects `review runners`, not `arena runners`. An explicit file or comparison range overrides the default scope.
 - **`simplify`** (`simplify/SKILL.md`): Simplify recently changed code without behavior change; `refactorer` subagent by default, main agent with `fast` (`/loegg simplify [fast] [scope]`).
 - **`ui-audit`** (`ui-audit/SKILL.md`): Read-only UI, accessibility, state-completeness, and AI-slop audit of pages, components, or live URLs (`/loegg ui-audit [target]`).
-- **Review models**: Configure `review runners` with `/loegg setup` independently of other roles. Ordinary review stays in the main agent; deep review uses configured models or harness role defaults when unavailable or restricted.
+- **Review runners**: Customize `review runners` in `~/.agents/loegg/{omp,claude,antigravity}.md` via `/loegg setup` if you want different specialist agents than the default (`reviewer`, `security-reviewer`, `supervisor`). Ordinary review stays in the main agent; deep review uses the roster or harness built-in subagents when uninstalled.
 - **`doc`** (`doc/SKILL.md`): Distill reusable session knowledge into `docs/design/`, `docs/rule/`, `docs/guide/`, `docs/note/`, `docs/story/`, or `docs/GLOSSARY.md` (`/loegg doc [category]`; also accepts `docs`). Keeps `docs/INDEX.md`, the one index a reader opens instead of searching `docs/`.
 - **`doc-doctor`** (`doc-doctor/SKILL.md`): Diagnose an existing docs layout against the `doc` taxonomy (misplaced docs, folders outside it, missing `docs/INDEX.md`), propose a migration table, and apply it with every reference rewritten after approval (`/loegg doc-doctor [path]`; also accepts `docs-doctor`).
 

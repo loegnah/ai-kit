@@ -22,7 +22,7 @@ Outside the directory:
 
 - `docs/note/loegg-upstream.md`: the only full list of what loegg took from outside.
 - `AGENTS.md` (`## Scope & Boundaries`): the self-containment rule this skill enforces.
-- `scripts/deploy.ts` copies `skills/loegg/` to `~/.agents/skills/loegg` (excluding `.claude`) and `action/setup/agents/claude/*.md` to `~/.claude/agents/`. A running session loads that deployed copy, so repo edits take effect only after the user runs `bun run deploy`. Never run it yourself unless asked, and verify against the repo files, not the loaded skill text.
+- `scripts/deploy.ts` copies `skills/loegg/` to `~/.agents/skills/loegg` (excluding `.claude`), `action/setup/agents/claude/*.md` to `~/.claude/agents/`, and `action/setup/agents/antigravity/*.md` to `~/.gemini/config/agents/`. A running session loads that deployed copy, so repo edits take effect only after the user runs `bun run deploy`. Never run it yourself unless asked, and verify against the repo files, not the loaded skill text.
 
 ## 2. Hold the invariants
 
@@ -34,7 +34,7 @@ Outside the directory:
 - **Keep each sub-file's frontmatter form.** Files ported from pstack carry `name: loegg-<name>`, `disable-model-invocation: true`, and a description ending in "Invoked via `/loegg <name>`"; loegg-native files have none. Give a new action the frontmatter form only when it mirrors a ported sibling.
 - **Prefer one file per action.** Add `references/` only for bulky material read at a named step. Most references were folded back into their `SKILL.md` once already (`91e0927`).
 - **NEVER instruct writes outside the target repo, or external messages, without confirmation.** Ported text often assumes it may write to the home directory or file tickets; rewrite those steps to ask first.
-- **Sweep every reference when you rename or remove anything.** Grep the old name and path across the whole repo before deleting: `scripts/deploy.ts` hard-codes `skills/loegg/action/setup/agents/claude`, `skills-lock.json` hard-codes the archify vendor path, and this skill's `references/porting.md` names loegg paths.
+- **Sweep every reference when you rename or remove anything.** Grep the old name and path across the whole repo before deleting: `scripts/deploy.ts` hard-codes `skills/loegg/action/setup/agents/{claude,antigravity}`, `skills-lock.json` hard-codes the archify vendor path, and this skill's `references/porting.md` names loegg paths.
 
 ## 3. Make the change
 
@@ -58,7 +58,7 @@ Find your change type and do every step. Read [`references/history.md`](referenc
 
    - **Explicit only, but users have a recognizable phrasing**: add the trigger and end it with "Never run or suggest it on your own judgment." (as `reframe` does).
    - **Explicit only, no natural phrasing**: add no trigger and write "explicit only" in the dispatch line (as `statechart` does).
-4. If the action spawns subagents, pick their role from the Workflow-to-Agent Roster in `action/setup/SKILL.md` and name that slot in the action. Reuse an existing slot; add a new slot or a new template under `action/setup/agents/{omp,claude}/` only when no role fits, and note that deploy copies the Claude templates to `~/.claude/agents/`.
+4. If the action spawns subagents, pick their role from the Workflow-to-Agent Roster in `action/setup/SKILL.md` and name that slot in the action. Reuse an existing slot; add a new slot or a new template under `action/setup/agents/{omp,claude,antigravity}/` only when no role fits, and note that deploy copies the Claude templates to `~/.claude/agents/` and the Antigravity templates to `~/.gemini/config/agents/`.
 5. In `action/help/SKILL.md`, add a Directly Callable Actions entry. Add a prompt to `action/help/references/recipes.md` when users need an example.
 6. Add a row to `docs/note/loegg-upstream.md` (section 4).
 7. Update `README.md`'s loegg line only if the action belongs in that short headline list.
