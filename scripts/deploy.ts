@@ -7,7 +7,7 @@ import plugin from "../.claude-plugin/plugin.json";
 
 const repoRoot = join(import.meta.dir, "..");
 const installedSkillsDir = join(homedir(), ".agents/skills");
-const agentTargets = [
+export const agentTargets = [
   {
     label: "claude-agent",
     sourceDir: join(repoRoot, "skills/loegg/action/setup/agents/claude"),
@@ -20,18 +20,23 @@ const agentTargets = [
   },
 ];
 
-for (const skillPath of plugin.skills) {
-  const skillName = basename(skillPath);
-  const source = join(repoRoot, skillPath);
-  const target = join(installedSkillsDir, skillName);
-  await $`rsync -a --delete --exclude .claude --exclude .DS_Store ${source}/ ${target}/`;
-  console.log(`skill  ${skillName} -> ${target}`);
-}
+export const skillTargets = plugin.skills.map((skillPath) => ({
+  skillName: basename(skillPath),
+  source: join(repoRoot, skillPath),
+  target: join(installedSkillsDir, basename(skillPath)),
+}));
 
-for (const { label, sourceDir, targetDir } of agentTargets) {
-  await $`mkdir -p ${targetDir}`;
-  for (const templateName of await Array.fromAsync(new Bun.Glob("*.md").scan(sourceDir))) {
-    await $`cp ${join(sourceDir, templateName)} ${targetDir}/`;
-    console.log(`${label}  ${templateName} -> ${targetDir}`);
+if (import.meta.main) {
+  for (const { skillName, source, target } of skillTargets) {
+    await $`rsync -a --delete --exclude .claude --exclude .DS_Store ${source}/ ${target}/`;
+    console.log(`skill  ${skillName} -> ${target}`);
+  }
+
+  for (const { label, sourceDir, targetDir } of agentTargets) {
+    await $`mkdir -p ${targetDir}`;
+    for (const templateName of await Array.fromAsync(new Bun.Glob("*.md").scan(sourceDir))) {
+      await $`cp ${join(sourceDir, templateName)} ${targetDir}/`;
+      console.log(`${label}  ${templateName} -> ${targetDir}`);
+    }
   }
 }
