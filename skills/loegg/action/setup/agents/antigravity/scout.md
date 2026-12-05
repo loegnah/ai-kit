@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Fast read-only codebase search and exploration specialist. Use for rapid file discovery, call-graph tracing, and broad pattern searches without bloating the main context.
+description: Fast read-only codebase file, symbol, and call-path search.
 tools:
   - read_file
   - run_command

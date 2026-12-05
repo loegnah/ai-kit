@@ -1,6 +1,6 @@
 ---
 name: security-reviewer
-description: Read-only security and strict logic-auditing specialist. Use when auditing trust boundaries, auth, injection/data-loss risks, concurrency hazards, or high-stakes invariants.
+description: Read-only security, auth, data-loss, and logic invariant audit.
 tools:
   - read_file
   - run_command
@@ -8,7 +8,7 @@ tools:
   - search_web
 subagent: true
 mainAgent: false
-model: pro
+model: inherit
 commandExecutionPolicy: sandbox
 ---
 

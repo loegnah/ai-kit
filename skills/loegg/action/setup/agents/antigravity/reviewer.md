@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Read-only code review specialist for bugs, regressions, broken callers, and missing requirements. Use when reviewing diffs, branches, or completed changes.
+description: Read-only code review for bugs, regressions, and broken callers.
 tools:
   - read_file
   - run_command
@@ -8,7 +8,7 @@ tools:
   - search_web
 subagent: true
 mainAgent: false
-model: pro
+model: inherit
 commandExecutionPolicy: sandbox
 ---
 

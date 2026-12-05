@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Read-only code review specialist for bugs, regressions, broken callers, and missing requirements. Use when reviewing diffs, branches, or completed changes.
+description: Read-only code review for bugs, regressions, and broken callers.
 disallowedTools: Write, Edit, NotebookEdit
 model: opus
 effort: high

@@ -1,6 +1,6 @@
 ---
 name: builder
-description: Feature, API, and UI implementation specialist for complex end-to-end tasks. Use when implementing multi-file features, endpoints, or end-to-end integrations.
+description: End-to-end multi-file feature, API, and UI implementation.
 model: sonnet
 effort: high
 ---

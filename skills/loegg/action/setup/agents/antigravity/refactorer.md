@@ -1,6 +1,6 @@
 ---
 name: refactorer
-description: Multi-file structural refactoring, dead-code removal, and optimization specialist. Use when reshaping modules, migrating internal APIs, or simplifying complex code.
+description: Multi-file refactoring, API migration, and dead-code removal.
 tools:
   - read_file
   - edit_file

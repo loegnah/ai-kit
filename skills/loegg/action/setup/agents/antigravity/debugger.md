@@ -1,6 +1,6 @@
 ---
 name: debugger
-description: Root-cause debugging and runtime/infrastructure failure specialist. Use when investigating bugs, test failures, race conditions, or unexpected behavior.
+description: Root-cause debugging for bugs, test failures, and runtime issues.
 tools:
   - read_file
   - edit_file
@@ -10,7 +10,7 @@ tools:
   - search_web
 subagent: true
 mainAgent: false
-model: pro
+model: inherit
 commandExecutionPolicy: sandbox
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: analyst
-description: Parallel read-only codebase, log, specification, and data-flow analysis specialist. Spawn across independent modules, logs, docs, or hypotheses; never used for file edits.
+description: Read-only codebase, log, spec, and data-flow analysis.
 disallowedTools: Write, Edit, NotebookEdit
 model: sonnet
 effort: high

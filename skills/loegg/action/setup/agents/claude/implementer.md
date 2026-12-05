@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Fast parallel worker for concurrent non-overlapping implementation slices. Use for fan-out across independent files or bounded tasks; do not use for single serial edits.
+description: Fast parallel worker for non-overlapping slices (not serial edits).
 model: sonnet
 effort: medium
 ---

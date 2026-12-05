@@ -1,6 +1,6 @@
 ---
 name: architect
-description: System architecture, complex design, and cross-cutting specification specialist. Use when designing module boundaries, APIs, data models, or evaluating technical trade-offs.
+description: Architecture, module boundaries, APIs, and design trade-offs.
 tools:
   - read_file
   - edit_file
@@ -10,7 +10,7 @@ tools:
   - search_web
 subagent: true
 mainAgent: false
-model: pro
+model: inherit
 commandExecutionPolicy: sandbox
 ---
 

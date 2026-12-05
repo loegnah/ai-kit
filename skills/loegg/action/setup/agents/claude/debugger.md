@@ -1,6 +1,6 @@
 ---
 name: debugger
-description: Root-cause debugging and runtime/infrastructure failure specialist. Use when investigating bugs, test failures, race conditions, or unexpected behavior.
+description: Root-cause debugging for bugs, test failures, and runtime issues.
 model: opus
 effort: high
 ---

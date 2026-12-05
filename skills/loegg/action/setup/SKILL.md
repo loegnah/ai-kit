@@ -113,7 +113,7 @@ Antigravity custom subagents are Markdown files with YAML frontmatter discovered
 
 - **`name`**: General-purpose lowercase identifier matching the shared 10-agent roster. Never prefix with `loegg-`.
 - **`subagent` / `mainAgent`**: Set `subagent: true` so `invoke_subagent(TypeName: "<name>", ...)` can launch it, and `mainAgent: false` by default so `/agents` primary-agent selection stays uncluttered (flip to `true` only if the user explicitly wants to switch to that specialist as a primary session agent).
-- **`model`**: Tier alias among `pro`, `inherit`, `flash`, or `flash_lite`. Antigravity custom agents do **not** have an `effort` frontmatter field (session reasoning effort is controlled via `/effort`).
+- **`model`**: Tier alias among `inherit`, `flash`, `flash_lite`, or `pro`. Concrete model IDs from `agy models` are rejected by the agent loader, and any `effort` frontmatter field is silently ignored (reasoning effort is controlled per session via `/effort` or `--effort`). In runtime, `pro` resolves to `gemini-4-hydrogen-tiered-xhigh` (`flash` -> `gemini-4-hydrogen-tiered-high`, `flash_lite` -> `gemini-3.5-flash-lite`), which is a lower model family than top-tier parent sessions (e.g., Gemini 4 Neon, Carbon, or Claude Opus). Default high-judgment specialists to `inherit` so they keep the parent session's model and effort; use `pro` only when the parent session runs on a lighter model, and use separate parent sessions (or an external orchestrator) when distinct concrete models or efforts are needed.
 - **`commandExecutionPolicy`**: Set `sandbox` by default so shell commands inherit sandbox boundaries.
 - **Explicit `tools` allowlist (critical)**:
   - Antigravity does **not** support `disallowedTools`, and omitting `tools` drops `write_file`, `edit_file`, and `run_command` from custom agents. Always declare `tools` explicitly.
@@ -125,10 +125,10 @@ Antigravity custom subagents are Markdown files with YAML frontmatter discovered
 
 | Agent               | Mode          | Default `model` | `mainAgent` | Role                                                       |
 | :------------------ | :------------ | :-------------- | :---------- | :--------------------------------------------------------- |
-| `architect`         | Write-capable | `pro`           | `false`     | System architecture, module boundaries, design trade-offs  |
-| `debugger`          | Write-capable | `pro`           | `false`     | Root-cause debugging, repros, runtime/test failures        |
-| `reviewer`          | Read-only     | `pro`           | `false`     | Code review for bugs, regressions, and broken callers      |
-| `security-reviewer` | Read-only     | `pro`           | `false`     | Security boundaries, data-loss hazards, strict logic audit |
+| `architect`         | Write-capable | `inherit`       | `false`     | System architecture, module boundaries, design trade-offs  |
+| `debugger`          | Write-capable | `inherit`       | `false`     | Root-cause debugging, repros, runtime/test failures        |
+| `reviewer`          | Read-only     | `inherit`       | `false`     | Code review for bugs, regressions, and broken callers      |
+| `security-reviewer` | Read-only     | `inherit`       | `false`     | Security boundaries, data-loss hazards, strict logic audit |
 | `builder`           | Write-capable | `inherit`       | `false`     | End-to-end feature, API, and UI implementation             |
 | `refactorer`        | Write-capable | `inherit`       | `false`     | Multi-file structural refactoring and dead-code removal    |
 | `analyst`           | Read-only     | `inherit`       | `false`     | Parallel codebase, log, spec, and MCP context synthesis    |
@@ -139,7 +139,7 @@ Antigravity custom subagents are Markdown files with YAML frontmatter discovered
 ### 3. Configure and write `~/.gemini/config/agents/*.md`
 
 1. Inspect existing `~/.gemini/config/agents/*.md` and `~/.gemini/config/agents/*/agent.md` if present, and read the canonical templates from `agents/antigravity/*.md`. Flag duplicate `<name>.md` + `<name>/agent.md` definitions or unknown tool names in `tools`.
-2. Ask the user via the structured-question tool whether to install/update `~/.gemini/config/agents/*.md` from `agents/antigravity/*.md` with the defaults above, change `mainAgent` or `commandExecutionPolicy`, or customize `model` (`pro` / `inherit` / `flash` / `flash_lite`) for specific agents.
+2. Ask the user via the structured-question tool whether to install/update `~/.gemini/config/agents/*.md` from `agents/antigravity/*.md` with the defaults above, change `mainAgent` or `commandExecutionPolicy`, or customize `model` (`inherit` / `flash` / `flash_lite` / `pro`) for specific agents.
 3. Write the confirmed `~/.gemini/config/agents/<name>.md` files after user approval, preserving each template's `name`, verified `tools` allowlist, and prompt body while applying the chosen options.
 4. Note that newly written global agents appear in `Available subagents` on the next Antigravity session (or verify primary agents with `agy agents` when `mainAgent: true`).
 

@@ -1,6 +1,6 @@
 ---
 name: supervisor
-description: Read-only verification specialist. Inspects completed work against original user requirements and acceptance criteria to verify compliance, regressions, and scope creep.
+description: Read-only verification of completed work against requirements.
 disallowedTools: Write, Edit, NotebookEdit
 model: sonnet
 effort: high

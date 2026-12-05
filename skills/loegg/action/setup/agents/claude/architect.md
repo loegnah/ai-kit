@@ -1,6 +1,6 @@
 ---
 name: architect
-description: System architecture, complex design, and cross-cutting specification specialist. Use when designing module boundaries, APIs, data models, or evaluating technical trade-offs.
+description: Architecture, module boundaries, APIs, and design trade-offs.
 model: opus
 effort: high
 ---
