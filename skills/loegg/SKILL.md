@@ -36,7 +36,7 @@ Only `action/` entries can be invoked directly as standalone commands (`mode/` a
   - `reflect` -> `action/reflect/SKILL.md` (derive skill improvements from the session).
   - `skill` -> `action/skill/SKILL.md` (create, capture from the session, or update a project workflow skill following Agent Skills conventions; checks existing skills first).
   - `correct` -> `action/correct/SKILL.md` (find mistakes agents keep repeating in the target repo and make each one impossible through architecture, types, lint, or tests).
-  - `review` -> `action/review/SKILL.md` (read-only review of current changes; use `review runners` through arena for deep review).
+  - `review` -> `action/review/SKILL.md` (read-only review of current changes; self-review by default; for large, ambiguous, or high-risk work the agent picks its own number of independent reviewers, one per review angle).
   - `simplify` -> `action/simplify/SKILL.md` (simplify recently changed code without behavior change; `refactorer` subagent by default, main agent with `fast`).
   - `ui-audit` -> `action/ui-audit/SKILL.md` (read-only UI, accessibility, state-completeness, and AI-slop audit of pages, components, or live URLs).
   - `doc` (`docs`) -> `action/doc/SKILL.md` (distill reusable session knowledge into `docs/design/`, `docs/rule/`, `docs/guide/`, `docs/note/`, `docs/story/`, or `docs/GLOSSARY.md`, and keep `docs/INDEX.md` current).
@@ -74,7 +74,7 @@ Remaining triggers during a task:
 - Creating, capturing from the current session, or updating a project workflow skill ("이 워크플로우 스킬로 만들어줘", "방금 한 거 스킬로 만들어줘", "기존 스킬 업데이트해줘", `skill`) -> read `action/skill/SKILL.md`.
 - The user corrects a mistake agents already made before in this repo, or asks to stop a recurring mistake ("또 같은 실수야", "이 실수 다시 못 하게 해줘", `correct`) -> read `action/correct/SKILL.md`.
 - Root-cause bug investigation or complex codebase/architecture Q&A requiring multi-subagent parallel analysis (`analyze`) -> read `action/analyze/SKILL.md`.
-- Review current changes, including deep/multi-angle change review -> read `action/review/SKILL.md`, which selects `review runners` when arena is needed.
+- Review current changes, including deep/multi-angle change review -> read `action/review/SKILL.md`, which brings in independent reviewers chosen per review angle when a third party is warranted.
 - Simplify recently changed code without changing behavior ("코드 단순화해줘", "방금 바꾼 코드 정리해줘", `simplify`) -> read `action/simplify/SKILL.md`.
 - Review feedback received -> verify each claim against the actual code, requirements, and verification evidence before applying requested fixes. Reject incorrect or scope-expanding suggestions with reasons; receiving feedback alone does not authorize edits or change the read-only `review` action.
 - Read-only audit of UI/frontend pages, components, or live URLs for AI-slop, accessibility, responsive layout, or missing UI states ("UI 점검해봐", "디자인/퍼블리싱 검수해봐", `ui-audit`) -> read `action/ui-audit/SKILL.md`.
@@ -156,6 +156,8 @@ Routine steps (including plain `"검토해봐"`) run directly in the main agent 
 
 1. **Explicit depth/intensity signal from the user**: The user asks for multi-angle or deep work ("다양한 관점/시각", "다각도로", "심층", "심화", "빡세게", "깊게", or `arena`).
 2. **Agent's own judgment**: Even without those keywords, the agent judges that the current step faces a high-stakes architectural fork, subtle failure mode, or costly lock-in risk where a single perspective is not enough.
+
+Change review is the exception: it chooses its own reviewers per angle, so follow `action/review/SKILL.md` Step 3 instead of escalating to `arena`, unless the user names `arena`.
 
 ## Final Workflow Step: Review
 
