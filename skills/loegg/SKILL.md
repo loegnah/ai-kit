@@ -14,6 +14,7 @@ Only `action/` entries can be invoked directly as standalone commands (`mode/` a
 
 - **One-shot action (`/loegg <action>`, one of the dispatch lines below)**: When invoked with an action name, read its mapped file below and execute it directly, loading only dependencies that action explicitly requests, not `mode/*/SKILL.md` or playbooks.
   - `setup` -> `action/setup/SKILL.md` (configure general-purpose subagents: `@<role>` routing in OMP, `opus`/`sonnet`/`haiku` subagents in Claude Code, and `~/.gemini/config/agents/*.md` subagents in Antigravity).
+  - `repo-setup` -> `action/repo-setup/SKILL.md` (bring the current repository to loegg's baseline: `.loegg/` and common entries in `.gitignore`).
   - `help` -> `action/help/SKILL.md` (explain loegg usage, recommend workflows, or draft prompts).
   - `sharpen` -> `action/sharpen/SKILL.md` (rewrite a prompt deeper, not bigger, and return it without doing the task).
   - `reframe` -> `action/reframe/SKILL.md` (teach the expert words for what the user is building, then rewrite their description with them).
@@ -30,6 +31,7 @@ Only `action/` entries can be invoked directly as standalone commands (`mode/` a
   - `interrogate` -> `action/interrogate/SKILL.md` (adversarial review).
   - `benchmark-checklist` (`benchmark`) -> `action/benchmark-checklist/SKILL.md` (vet performance measurements).
   - `recall` -> `action/recall/SKILL.md` (reconstruct recent working context, or pick up a specific prior session's in-flight work).
+  - `memo` -> `action/memo/SKILL.md` (keep disposable, uncommitted notes and work logs for the current worktree in `.loegg/memo/`).
   - `reflect` -> `action/reflect/SKILL.md` (derive skill improvements from the session).
   - `skill` -> `action/skill/SKILL.md` (create, capture from the session, or update a project workflow skill following Agent Skills conventions; checks existing skills first).
   - `correct` -> `action/correct/SKILL.md` (find mistakes agents keep repeating in the target repo and make each one impossible through architecture, types, lint, or tests).
@@ -63,6 +65,8 @@ Remaining triggers during a task:
 - Adversarial stress-testing of a change or design ("적대적으로 검증해봐", "이 설계/코드 깨봐", "허점 찾아봐", `interrogate`) -> read `action/interrogate/SKILL.md`.
 - Running a benchmark or reporting/vetting a performance number (`benchmark`, `benchmark-checklist`) -> read `action/benchmark-checklist/SKILL.md`.
 - Resuming work or asking where things stand ("어디까지 했지?", "최근 작업 맥락 복구해줘", "이전 세션 이어서 해줘", `recall`) -> read `action/recall/SKILL.md`.
+- Saving a disposable note or work log for this worktree ("메모해둬", "작업 로그 남겨줘", `memo`) -> read `action/memo/SKILL.md`.
+- Setting up the current repository for loegg ("저장소 세팅해줘", ".gitignore 세팅해줘", `repo-setup`) -> read `action/repo-setup/SKILL.md`. Never run the whole action on your own judgment.
 - Long, autonomous, multi-phase, or unattended work the user will review later ("끝까지 알아서 해", "자고 올게", Agent Mode) -> keep a decision trail via `util/decision-log/SKILL.md`.
 - Explicit pause, going offline, or imminent context compaction ("여기서 멈춰", "내일 이어서") -> follow `playbooks/pause-safely.md`.
 - Reflecting on the session to improve checks, skills, or rules ("이번 세션 회고해봐", "배운 거 스킬/규칙에 반영해봐", `reflect`) -> read `action/reflect/SKILL.md`.

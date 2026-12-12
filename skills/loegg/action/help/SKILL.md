@@ -19,6 +19,7 @@ Answer questions about **loegg** and draft prompts the user can copy and send.
 Can be invoked one-shot via `/loegg <action>` or triggered during a workflow:
 
 - **`setup`** (`../setup/SKILL.md`): Configure general-purpose specialist subagents from `setup/agents/{omp,claude,antigravity}/*.md`—`@<role>` routing in OMP (`~/.omp/agent/`), `opus`/`sonnet`/`haiku` + `effort` subagents in Claude Code (`~/.claude/agents/`), and `pro`/`inherit`/`flash` subagents in Antigravity (`~/.gemini/config/agents/`) (`/loegg setup`).
+- **`repo-setup`** (`repo-setup/SKILL.md`): Bring the current repository to loegg's baseline: append `.loegg/` and the detected stack's common entries to `.gitignore`, never rewriting existing lines (`/loegg repo-setup`).
 - **`help`** (`help/SKILL.md`): Explain loegg usage and suggest prompts (`/loegg help`).
 - **`sharpen`** (`sharpen/SKILL.md`): Rewrite a prompt deeper, not bigger (professional's extras, raw material, methods, outside check) and return it without doing the task (`/loegg sharpen <prompt>`).
 - **`reframe`** (`reframe/SKILL.md`): Teach the expert words for what the user is building, with terms borrowed from neighboring fields and every cited source checked, then rewrite their description with them (`/loegg reframe <description>`).
@@ -35,6 +36,7 @@ Can be invoked one-shot via `/loegg <action>` or triggered during a workflow:
 - **`interrogate`** (`interrogate/SKILL.md`): Adversarial review (`/loegg interrogate [target]`).
 - **`benchmark-checklist`** (`benchmark-checklist/SKILL.md`): Vet performance measurements (`/loegg benchmark-checklist`).
 - **`recall`** (`recall/SKILL.md`): Reconstruct recent working context, or pick up a specific prior session's in-flight work (`/loegg recall [topic]`).
+- **`memo`** (`memo/SKILL.md`): Keep disposable, uncommitted notes and work logs for the current worktree in `.loegg/memo/` (`/loegg memo [text]`, `list`, `show <name>`, `delete <name>`).
 - **`reflect`** (`reflect/SKILL.md`): Review session learnings (`/loegg reflect`).
 - **`skill`** (`skill/SKILL.md`): Create, capture from the current session, or update a project workflow skill following Agent Skills conventions; checks existing skills first to update before creating (`/loegg skill [name or topic]`).
 - **`correct`** (`correct/SKILL.md`): Find mistakes agents keep repeating in this repo and make each one impossible through architecture, types, lint, or tests (`/loegg correct`).

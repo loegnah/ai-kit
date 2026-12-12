@@ -2,7 +2,7 @@
 
 ## Context / Situation
 
-`skills/loegg/`는 다른 스킬을 읽거나 실행하지 않는다(`AGENTS.md`의 LOEGG SELF-CONTAINMENT). 외부 기능은 loegg 파일로 옮겨 쓴다. 스크립트·데이터는 액션 옆 `vendor/`에 복사하고 출처·버전을 그 액션의 `SKILL.md`에 적는다. 지침만 옮긴 파일에는 출처 기록이 없어서 이 노트가 전체 목록을 맡는다. 2026-12-05에 확인했다.
+`skills/loegg/`는 다른 스킬을 읽거나 실행하지 않는다(`AGENTS.md`의 LOEGG SELF-CONTAINMENT). 외부 기능은 loegg 파일로 옮겨 쓴다. 스크립트·데이터는 액션 옆 `vendor/`에 복사하고 출처·버전을 그 액션의 `SKILL.md`에 적는다. 지침만 옮긴 파일에는 출처 기록이 없어서 이 노트가 전체 목록을 맡는다. 2026-12-12에 확인했다.
 
 ## Key Tip
 
@@ -47,7 +47,7 @@
 
 ### 자체 작성
 
-`action/analyze`, `action/archify/SKILL.md`, `action/doc/SKILL.md`, `action/doc-doctor`, `action/help`, `action/review`, `action/setup`(`agents/` 포함), `action/show-me`, `action/simplify`(`dev-lgnh`의 자체 `simplify`에서 옮김), `action/statechart/SKILL.md`, `mode/`, `references/report-headings.md`, `SKILL.md`의 `Autonomy`, `Execution Mode & Subagents`, `Writing the reply`.
+`action/analyze`, `action/archify/SKILL.md`, `action/doc/SKILL.md`, `action/doc-doctor`, `action/help`, `action/memo`, `action/repo-setup`, `action/review`, `action/setup`(`agents/` 포함), `action/show-me`, `action/simplify`(`dev-lgnh`의 자체 `simplify`에서 옮김), `action/statechart/SKILL.md`, `mode/`, `references/report-headings.md`, `SKILL.md`의 `Autonomy`, `Execution Mode & Subagents`, `Writing the reply`.
 
 ## Gotchas / Caveats
 
