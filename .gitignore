@@ -15,3 +15,10 @@ node_modules/
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+
+# loegg worktree-local scratch (memo); never committed
+.loegg/
+
+# env local overrides (never committed)
+.env.local
+.env.*.local
