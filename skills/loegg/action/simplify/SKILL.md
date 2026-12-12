@@ -19,7 +19,7 @@ This action edits code. `../review/SKILL.md` (`review`) stays read-only, and `..
 
 ## Execution
 
-- **Delegated (default)**: Spawn one `refactorer` subagent (role from `../setup/SKILL.md`; a general-purpose subagent when the role is not registered). Its fresh view catches complexity the author of the change reads past, and the main context stays clean (**Guard the Context Window**). Brief it per `### Subagent Rules` in `../../SKILL.md`: the restated goal, the intent of the recent change, the target files, the behavior to preserve, and the absolute path of this file so it follows `## Rules`. Review its diff yourself before reporting.
+- **Delegated (default)**: Spawn one `refactorer` subagent (role from `../global-setup/SKILL.md`; a general-purpose subagent when the role is not registered). Its fresh view catches complexity the author of the change reads past, and the main context stays clean (**Guard the Context Window**). Brief it per `### Subagent Rules` in `../../SKILL.md`: the restated goal, the intent of the recent change, the target files, the behavior to preserve, and the absolute path of this file so it follows `## Rules`. Review its diff yourself before reporting.
 - **`fast`** (`/loegg simplify fast [scope]`): Read the target files and their diff, then edit them directly in the main agent.
 
 ## Rules

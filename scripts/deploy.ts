@@ -10,12 +10,12 @@ const installedSkillsDir = join(homedir(), ".agents/skills");
 export const agentTargets = [
   {
     label: "claude-agent",
-    sourceDir: join(repoRoot, "skills/loegg/action/setup/agents/claude"),
+    sourceDir: join(repoRoot, "skills/loegg/action/global-setup/agents/claude"),
     targetDir: join(homedir(), ".claude/agents"),
   },
   {
     label: "antigravity-agent",
-    sourceDir: join(repoRoot, "skills/loegg/action/setup/agents/antigravity"),
+    sourceDir: join(repoRoot, "skills/loegg/action/global-setup/agents/antigravity"),
     targetDir: join(homedir(), ".gemini/config/agents"),
   },
 ];

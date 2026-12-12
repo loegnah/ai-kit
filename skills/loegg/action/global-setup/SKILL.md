@@ -1,10 +1,10 @@
 ---
-name: loegg-setup
-description: "Configure general-purpose subagents and role mappings for OMP (`@<role>` routing), Claude Code (`opus`/`sonnet`/`haiku` subagents), and Antigravity (`~/.gemini/config/agents/*.md` subagents) used across ordinary sessions and loegg workflows. Invoked via `/loegg setup`."
+name: loegg-global-setup
+description: "Configure general-purpose subagents and role mappings for OMP (`@<role>` routing), Claude Code (`opus`/`sonnet`/`haiku` subagents), and Antigravity (`~/.gemini/config/agents/*.md` subagents) used across ordinary sessions and loegg workflows. Invoked via `/loegg global-setup`."
 disable-model-invocation: true
 ---
 
-# Setup Loegg
+# Global Setup
 
 Configure general-purpose specialist subagents for **OMP**, **Claude Code**, and **Antigravity** so both everyday work and **loegg** multi-agent workflows (`arena`, `analyze`, `review`, `ui-audit`, `interrogate`, `architect`, `how`, `why`, `recall`, `reflect`, `feature`) dispatch subagents by **agent name**, never by passing raw `provider/model:effort` strings at call time.
 
@@ -17,7 +17,7 @@ Configure general-purpose specialist subagents for **OMP**, **Claude Code**, and
 - **Harness-native model binding**:
   - **OMP**: Canonical role-based templates live in `agents/omp/*.md` and install into `~/.omp/agent/agents/*.md` (plus bundled overrides under `task.agentModelOverrides` in `~/.omp/agent/config.yml`). Every agent binds exclusively to **`@<role>`** aliases in `config.yml` (`modelRoles`), never concrete model names; multi-model roles in `config.yml` handle pool/random selection at the OMP layer.
   - **Claude Code**: Canonical subagent templates live in `agents/claude/*.md` and install or customize into `~/.claude/agents/*.md` using official frontmatter (`model: opus | sonnet | haiku`, `effort: low | medium | high | xhigh | max`).
-  - **Antigravity**: Canonical subagent templates live in `agents/antigravity/*.md` and install or customize into `~/.gemini/config/agents/*.md` using Antigravity custom-agent frontmatter (`subagent: true`, `mainAgent: false`, `model: inherit | flash | flash_lite | pro`, explicit `tools`, `commandExecutionPolicy: sandbox`). Because all three template folders live inside `action/setup/agents/`, `npx skills add` ships them together with **loegg**.
+  - **Antigravity**: Canonical subagent templates live in `agents/antigravity/*.md` and install or customize into `~/.gemini/config/agents/*.md` using Antigravity custom-agent frontmatter (`subagent: true`, `mainAgent: false`, `model: inherit | flash | flash_lite | pro`, explicit `tools`, `commandExecutionPolicy: sandbox`). Because all three template folders live inside `action/global-setup/agents/`, `npx skills add` ships them together with **loegg**.
 
 ---
 
@@ -162,7 +162,7 @@ All three harnesses map **loegg** workflows onto the same general-purpose specia
 | `review runners`                                  | `action/review`, `action/ui-audit`, `action/interrogate` | `reviewer`, `security-reviewer`, `supervisor`                                                                                       |
 | `parallel workers`                                | `playbooks/feature.md`, parallel implementation          | `implementer` (bounded slices), `builder` (complex slices)                                                                          |
 
-If a workflow runs in a session where the specialist roster is not installed yet, fall back to the harness's built-in subagents (`scout`/`reviewer`/`task` in OMP, `Explore`/`general-purpose` in Claude Code, `research`/`self` or session-local `define_subagent` in Antigravity) and note that `/loegg setup` has not been run.
+If a workflow runs in a session where the specialist roster is not installed yet, fall back to the harness's built-in subagents (`scout`/`reviewer`/`task` in OMP, `Explore`/`general-purpose` in Claude Code, `research`/`self` or session-local `define_subagent` in Antigravity) and note that `/loegg global-setup` has not been run.
 
 If the user asks to customize which specialist agent names run specific workflow slots, save **agent names only** (never model identifiers) to `~/.agents/loegg/omp.md` (OMP), `~/.agents/loegg/claude.md` (Claude Code), or `~/.agents/loegg/antigravity.md` (Antigravity):
 

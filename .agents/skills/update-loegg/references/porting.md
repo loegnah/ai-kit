@@ -13,7 +13,7 @@
 
 | Source concept                                                                 | loegg equivalent                                                                                      |
 | :----------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- |
-| pstack `poteto-mode` (entry point, subagent rules)                             | `SKILL.md` `## Execution Mode & Subagents`, `action/setup/SKILL.md`                                   |
+| pstack `poteto-mode` (entry point, subagent rules)                             | `SKILL.md` `## Execution Mode & Subagents`, `action/global-setup/SKILL.md`                            |
 | pstack `principle-<name>` leaf skills                                          | The entry of that name in `SKILL.md` `## Principles`                                                  |
 | pstack `encode-lessons-in-structure`                                           | `**Encode Lessons in Structure**` in `## Principles`; `action/correct/SKILL.md` for a repo-wide pass  |
 | pstack `unslop` (reply prose)                                                  | `SKILL.md` `## Writing the reply`                                                                     |
@@ -22,12 +22,12 @@
 | pstack `arena` phases                                                          | `util/arena/SKILL.md` Phase 1-5                                                                       |
 | pstack `show-me-your-work` (decision log, `log.sh`)                            | `util/decision-log/SKILL.md`                                                                          |
 | pstack `session-pickup` playbook                                               | `action/recall/SKILL.md` `## Session pickup`                                                          |
-| pstack `setup-pstack` / `pstack-models` model IDs, `~/.agents/loegg/models.md` | Harness agent roles per `action/setup/SKILL.md`; no per-call model strings                            |
+| pstack `setup-pstack` / `pstack-models` model IDs, `~/.agents/loegg/models.md` | Harness agent roles per `action/global-setup/SKILL.md`; no per-call model strings                     |
 | Cursor `Task` subagent spawns                                                  | The harness's subagent tool, following `## Subagent Rules`                                            |
 | Image or diagram generation tools                                              | `action/show-me/SKILL.md` (inline views or Archify)                                                   |
 | `docs/story/*/STORY.md`                                                        | `INTENT.md` / `PLAN.md` / `REVIEW.md` per `action/doc/SKILL.md`                                       |
 
-`~/.agents/loegg/models.md` is legacy: `action/setup/SKILL.md` says not to use it, but `util/arena`, `util/decision-log`, and several actions still name it. Do not copy new references to it; map them to harness roles.
+`~/.agents/loegg/models.md` is legacy: `action/global-setup/SKILL.md` says not to use it, but `util/arena`, `util/decision-log`, and several actions still name it. Do not copy new references to it; map them to harness roles.
 
 ## Port code (vendor/)
 

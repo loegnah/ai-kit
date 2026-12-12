@@ -13,8 +13,9 @@ Execution modes live at `mode/<name>-mode/SKILL.md`, directly callable actions l
 Only `action/` entries can be invoked directly as standalone commands (`mode/` and `util/` are internal helpers applied during a task, never called on their own):
 
 - **One-shot action (`/loegg <action>`, one of the dispatch lines below)**: When invoked with an action name, read its mapped file below and execute it directly, loading only dependencies that action explicitly requests, not `mode/*/SKILL.md` or playbooks.
-  - `setup` -> `action/setup/SKILL.md` (configure general-purpose subagents: `@<role>` routing in OMP, `opus`/`sonnet`/`haiku` subagents in Claude Code, and `~/.gemini/config/agents/*.md` subagents in Antigravity).
-  - `repo-setup` -> `action/repo-setup/SKILL.md` (bring the current repository to loegg's baseline: `.loegg/` and common entries in `.gitignore`).
+  - `global-setup` -> `action/global-setup/SKILL.md` (machine-wide, under `~/`: configure general-purpose subagents: `@<role>` routing in OMP, `opus`/`sonnet`/`haiku` subagents in Claude Code, and `~/.gemini/config/agents/*.md` subagents in Antigravity).
+  - `repo-setup` -> `action/repo-setup/SKILL.md` (current repository only: bring it to loegg's baseline: `.loegg/` and common entries in `.gitignore`).
+  - Bare `setup` is not an action. Ask with the structured-question tool whether the user means `global-setup` (this machine, every repository) or `repo-setup` (this repository only), then run the chosen one. Never guess.
   - `help` -> `action/help/SKILL.md` (explain loegg usage, recommend workflows, or draft prompts).
   - `sharpen` -> `action/sharpen/SKILL.md` (rewrite a prompt deeper, not bigger, and return it without doing the task).
   - `reframe` -> `action/reframe/SKILL.md` (teach the expert words for what the user is building, then rewrite their description with them).
