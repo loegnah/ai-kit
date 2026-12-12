@@ -8,7 +8,7 @@
     "check": "oxlint --fix && oxfmt && tsc --noEmit",
     "deploy": "bun scripts/deploy.ts && bun run command:deploy",
     "command:deploy": "mkdir -p ~/.agents/commands && cp commands/qwe.md ~/.agents/commands/",
-    "deploy:commit": "bun scripts/deploy-commit.ts"
+    "deploy:commit": "bun run deploy && bun scripts/deploy-commit.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",
