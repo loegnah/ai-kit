@@ -23,26 +23,26 @@ Write the document in the user's language (default Korean if the conversation is
 
 When no equivalent path exists, route by content nature into these targets under `docs/`:
 
-| Target Path        | Type        | Criterion ("One-Line Rule")                | What Belongs Here                                                                                                                                                                                                                                                                                      |
-| :----------------- | :---------- | :----------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `docs/design/`     | Directory   | **"How it is structured & why"**           | System/module architecture, data & state flow, schemas, component boundaries, design rationale / ADRs.                                                                                                                                                                                                 |
-| `docs/rule/`       | Directory   | **"What MUST or NEVER be done"**           | Coding conventions, strict invariants, Do / Don't constraints, naming/pattern enforcement rules.                                                                                                                                                                                                       |
-| `docs/guide/`      | Directory   | **"How to set up, run, or do it"**         | Step-by-step how-to guides, local/dev setup, deployment/migration procedures, operational workflows.                                                                                                                                                                                                   |
-| `docs/note/`       | Directory   | **"What we learned & watch outs"**         | Timeless tips, troubleshooting conclusions, gotchas/caveats/pitfalls, investigation findings. Conclusion only; kept current.                                                                                                                                                                           |
-| `docs/story/`      | Directory   | **"What we planned, tried & how it went"** | One folder per effort (`<title>/`, or `YYMMDD-<title>/` when pinned to a date): `INTENT.md` for the problem and options weighed while the work is still under discussion, `PLAN.md` for the plan and its progress, and `REVIEW.md` for the result, insights, and watch-outs once the work is finished. |
-| `docs/GLOSSARY.md` | Single File | **"What domain terms & symbols mean"**     | Ubiquitous language, domain terms, abbreviations, business-term <-> code-symbol mappings, disambiguations.                                                                                                                                                                                             |
+| Target Path        | Type        | Criterion ("One-Line Rule")                | What Belongs Here                                                                                                                                                                                                                                                                                   |
+| :----------------- | :---------- | :----------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docs/design/`     | Directory   | **"How it is structured & why"**           | System/module architecture, data & state flow, schemas, component boundaries, design rationale / ADRs.                                                                                                                                                                                              |
+| `docs/rule/`       | Directory   | **"What MUST or NEVER be done"**           | Coding conventions, strict invariants, Do / Don't constraints, naming/pattern enforcement rules.                                                                                                                                                                                                    |
+| `docs/guide/`      | Directory   | **"How to set up, run, or do it"**         | Step-by-step how-to guides, local/dev setup, deployment/migration procedures, operational workflows.                                                                                                                                                                                                |
+| `docs/note/`       | Directory   | **"What we learned & watch outs"**         | Timeless tips, troubleshooting conclusions, gotchas/caveats/pitfalls, investigation findings. Conclusion only; kept current.                                                                                                                                                                        |
+| `docs/story/`      | Directory   | **"What we planned, tried & how it went"** | One folder per effort (`YYMMDD-<title>/`, where `YYMMDD` is the start date): `INTENT.md` for the problem and options weighed while the work is still under discussion, `PLAN.md` for the plan and its progress, and `REVIEW.md` for the result, insights, and watch-outs once the work is finished. |
+| `docs/GLOSSARY.md` | Single File | **"What domain terms & symbols mean"**     | Ubiquitous language, domain terms, abbreviations, business-term <-> code-symbol mappings, disambiguations.                                                                                                                                                                                          |
 
 ### 3. Update vs. Create
 
 - **Directory Targets (`design`, `rule`, `guide`, `note`)**: If an existing file in the target folder already covers the same topic, update/append to that file rather than creating a duplicate; otherwise create `<target-dir>/<kebab-case-slug>.md` (or match the directory's existing filename style).
-- **Story Target (`docs/story/`)**: One folder per effort, not per day. Before creating one, read the `## Story` section of `docs/INDEX.md` (list `docs/story/` when it is absent) and reuse the folder whose goal matches the current work, whatever its date prefix; work toward a different goal gets a new folder that links the earlier story. Name a new folder `<title>/` (short kebab-case, Korean allowed) by default, or `YYMMDD-<title>/` when the work is pinned to one date (an incident, a single experiment run) or the user asks; take `YYMMDD` from the environment (`date +%y%m%d`), never guessed. `<story-dir>` below means either form. A folder holds one file per stage: `INTENT.md` (options under review), `PLAN.md` (plan and progress), and `REVIEW.md` (closing review with insights). Write one only when the user asks or a playbook calls for it (`../../playbooks/multi-phase-plan.md`, `../../playbooks/pause-safely.md`). When the user asks to save the work to a story, pick the file by the work's state:
+- **Story Target (`docs/story/`)**: One folder per effort, not per day. Before creating one, read the `## Story` section of `docs/INDEX.md` (list `docs/story/` when it is absent) and reuse the folder whose goal matches the current work, regardless of its start-date prefix—never rename the folder or split it by day when resuming later; work toward a different goal gets a new folder that links the earlier story. Always name a new folder `YYMMDD-<title>/` (short kebab-case, Korean allowed), where `YYMMDD` is the effort's start date taken from the environment (`date +%y%m%d`), never guessed. A folder holds one file per stage: `INTENT.md` (options under review), `PLAN.md` (plan and progress), and `REVIEW.md` (closing review with insights). Write one only when the user asks or a playbook calls for it (`../../playbooks/multi-phase-plan.md`, `../../playbooks/pause-safely.md`). When the user asks to save the work to a story, pick the file by the work's state:
   - **Nothing in the deliverable (code, docs, config) has changed yet**: write or update `INTENT.md` (template in E). Prototype runs during discussion are evidence under `Options weighed`, not progress. Once `PLAN.md` exists, `INTENT.md` is frozen (see `../../playbooks/multi-phase-plan.md` step 5).
   - **Work is under way**: update `PLAN.md` per `../../playbooks/multi-phase-plan.md` (checkboxes, phase `Notes`, `Paused` section). With no `PLAN.md`, say the work is unfinished and ask whether to write a `PLAN.md` now or wait to write `REVIEW.md`.
   - **Work is finished**: write `REVIEW.md` (template in E). It is the story's closing write-up, unrelated to the `review` action's report.
 
   A folder that already has a legacy `STORY.md` keeps using it in place of `REVIEW.md`.
 
-- **Docs Index (`docs/INDEX.md`)**: One index for every doc under `docs/` (or `INDEX.md` at the root of the docs path the project uses), so a reader opens it instead of searching. Whenever you create, move, or delete a doc, change its topic, or change a story's `Goal`, `Status`, or `Updated`, upsert its row in the same edit (create the file if absent). On every run, also compare the rows with the files on disk: add missing rows and drop rows whose file is gone. Give each doc file one row and each story folder one row; story sibling files and supporting files (Archify's `diagrams/`) get none. Template in G.
+- **Docs Index (`docs/INDEX.md`)**: One index for every doc under `docs/` (or `INDEX.md` at the root of the docs path the project uses), so a reader opens it instead of searching. Whenever you create, move, or delete a doc, change its topic, or create/update any story file (`INTENT.md`, `PLAN.md`, `REVIEW.md`, or legacy `STORY.md`), upsert its row in the same edit (create the file if absent): for a story, keep `Started` fixed to the folder's `YYMMDD` start date and set `Updated` to today's date (`date +%Y-%m-%d`, never guessed). On every run, also compare the rows with the files on disk: add missing rows and drop rows whose file is gone. Give each doc file one row and each story folder one row; story sibling files and supporting files (Archify's `diagrams/`) get none. Template in G.
   - If the project already keeps its own docs index (a `docs/README.md` table of contents, a docs-site nav), maintain that one and do not add `docs/INDEX.md`.
   - Merge a legacy `docs/story/INDEX.md` into the `## Story` section and delete it in the same edit.
   - When you first create `docs/INDEX.md` and the project's agent instructions (`AGENTS.md`, `CLAUDE.md`) do not mention it, propose adding this line to them and write it only after the user agrees: `Before searching docs/, read docs/INDEX.md and open only the docs its rows point to.`
@@ -95,7 +95,7 @@ Record the launch command and readiness condition, required environment variable
 
 `PLAN.md` uses the template in `../../playbooks/multi-phase-plan.md`.
 
-`docs/story/<story-dir>/INTENT.md` (edited in place during discussion; holds only why and what was weighed, never the plan's goal or phases):
+`docs/story/YYMMDD-<title>/INTENT.md` (edited in place during discussion; holds only why and what was weighed, never the plan's goal or phases):
 
 ```markdown
 # <Title>
@@ -112,7 +112,7 @@ Record the launch command and readiness condition, required environment variable
 - <Question> — what would settle it.
 ```
 
-`docs/story/<story-dir>/REVIEW.md` (written once the work is finished; draws insights and watch-outs, never repeats the phase-by-phase record in `PLAN.md`):
+`docs/story/YYMMDD-<title>/REVIEW.md` (written once the work is finished; draws insights and watch-outs, never repeats the phase-by-phase record in `PLAN.md`):
 
 ```markdown
 # <Title>
@@ -174,9 +174,9 @@ Read this file first when looking for project docs. A doc not listed here does n
 
 ## Story
 
-| Story                                 | Goal        | Status                                           | Updated    |
-| :------------------------------------ | :---------- | :----------------------------------------------- | :--------- |
-| [`<story-dir>`](./story/<story-dir>/) | 1-line goal | Exploring \| In Progress \| Done \| Partial \| … | YYYY-MM-DD |
+| Story                                       | Goal        | Status                                           | Started    | Updated    |
+| :------------------------------------------ | :---------- | :----------------------------------------------- | :--------- | :--------- |
+| [`YYMMDD-<title>`](./story/YYMMDD-<title>/) | 1-line goal | Exploring \| In Progress \| Done \| Partial \| … | YYYY-MM-DD | YYYY-MM-DD |
 
 ## Glossary
 
@@ -185,7 +185,7 @@ Read this file first when looking for project docs. A doc not listed here does n
 
 - `Rule`, `Guide`, and `Note` use the `Design` columns. Name each section after the folder it lists (`Architecture` when the project uses `docs/architecture/`), keep only sections that have rows, and write the cells in the docs' language.
 - Write `Read when` as the situation a reader is in, not a restatement of the title. It is the only text a reader uses to decide whether to open the doc.
-- Sort `Design` to `Note` rows by name and `Story` rows by `Updated`, newest first. `Exploring` marks a story folder with only `INTENT.md`, `In Progress` one with `PLAN.md` and no `REVIEW.md`, and the rest copy `REVIEW.md`'s `Status`.
+- Sort `Design` to `Note` rows by name and `Story` rows by `Updated`, newest first. `Started` is the story's start date (`YYYY-MM-DD`, matching the folder's `YYMMDD-` prefix and never changed when continuing later); `Updated` is the date of the latest progress (`YYYY-MM-DD`, updated whenever the story changes). `Exploring` marks a story folder with only `INTENT.md`, `In Progress` one with `PLAN.md` and no `REVIEW.md`, and the rest copy `REVIEW.md`'s `Status`.
 
 ## Execution Steps
 
