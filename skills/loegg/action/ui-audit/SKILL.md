@@ -21,7 +21,7 @@ Read-only action: do **not** edit project files, stage changes, install packages
 
 ## Step 2. Run Mechanical Static Pass
 
-Use the bundled Hallmark static checker at [`vendor/sloplint.mjs`](./vendor/sloplint.mjs) next to this file (upstream Hallmark 2.0.0 `scripts/sloplint.mjs` with its `photos.json` data file, copied unmodified; zero dependencies, Node 18+).
+Use the bundled Hallmark static checker at [`vendor/sloplint.mjs`](./vendor/sloplint.mjs) next to this file (upstream Hallmark 2.0.0 @ `ffed480` `scripts/sloplint.mjs` with its `photos.json` data file, copied unmodified; zero dependencies, Node 18+).
 
 - When local UI files are in scope, run:
   ```bash

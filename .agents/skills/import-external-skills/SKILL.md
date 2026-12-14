@@ -1,11 +1,13 @@
 ---
 name: import-external-skills
-description: "외부 저장소나 패키지의 스킬을 설치하거나 최신 버전으로 업데이트하여 카탈로그 디렉토리(예: skills/<runner>/catalog/<name>)로 동기화합니다. '외부 스킬 설치', '외부 스킬 추가', '외부 스킬 업데이트', '스킬 최신화', '스킬 카탈로그로 이동', 'update external skills' 등의 요청 시 사용합니다."
+description: "외부 저장소나 패키지의 스킬을 설치하거나 최신 버전으로 업데이트하여 카탈로그 디렉토리(예: skills/<runner>/catalog/<name>)로 동기화합니다. '외부 스킬 설치', '외부 스킬 추가', '외부 스킬 업데이트', '스킬 최신화', '스킬 카탈로그로 이동', 'update external skills' 등의 요청 시 사용합니다. loegg의 외부 원본(`.upstream/`)을 받거나 비교할 때는 쓰지 않고 update-loegg를 쓴다."
 ---
 
 # Import External Skills
 
 외부 저장소(GitHub, 패키지 등)의 스킬을 `npx skills add`로 설치하거나 기존 설치된 외부 스킬을 최신 버전으로 업데이트한 후, 원하는 러너의 카탈로그 디렉토리(예: `skills/<runner>/catalog/<name>`)로 이동하고 `skills-lock.json`의 `skillPath`를 자동으로 동기화합니다.
+
+이 스킬은 `*-lgnh` 러너의 catalog만 다룬다. loegg는 catalog를 쓰지 않는다. loegg의 외부 원본은 저장소 루트의 `.upstream/`(gitignore)에 git clone으로 받고, 버전은 `.agents/skills/update-loegg/upstream.json`에 기록한다. 받기·비교는 `bun run .agents/skills/update-loegg/scripts/upstream.ts <fetch|status|log|diff>`로 한다(`update-loegg` 스킬 참고).
 
 ## 사용 예시
 

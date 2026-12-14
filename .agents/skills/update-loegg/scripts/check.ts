@@ -86,8 +86,8 @@ async function checkRegistration() {
       report(
         "registration",
         rootSkillPath,
-        `action "${action}" has no dispatch line`,
-        `Add a "${action} -> action/${action}/SKILL.md (...)" line under the one-shot action bullet.`,
+        `action "${action}" has no line in ## Actions`,
+        `Add a "- \`${action}\` -> \`action/${action}/SKILL.md\` (...)" line to the action list in ## Actions.`,
       );
     }
     const helpEntry = new RegExp("`(\\.\\./)?" + action + "/SKILL\\.md`");
@@ -107,7 +107,7 @@ async function checkRegistration() {
         "registration",
         rootSkillPath,
         `util "${util}" is never referenced`,
-        "Add a Non-negotiables trigger that reads it, or delete the util.",
+        "Reference it from a Non-negotiables trigger or the section that owns it, or delete the util.",
       );
     }
     if (!help.includes(`../../util/${util}/SKILL.md`)) {
@@ -252,15 +252,102 @@ async function checkUpstreamNote() {
   }
 }
 
+const principleName = /^- \*\*([^*]+?)\.\*\*/gm;
+
+async function checkPrinciples() {
+  const rootSkillPath = join(loeggRoot, "SKILL.md");
+  const fullPath = join(loeggRoot, "references/principles.md");
+  const section =
+    (await read(rootSkillPath)).split("\n## Principles\n")[1]?.split("\n## ")[0] ?? "";
+  const indexed = new Set([...section.matchAll(principleName)].map((match) => match[1]));
+  const full = new Set(
+    [...(await read(fullPath)).matchAll(principleName)].map((match) => match[1]),
+  );
+  for (const name of indexed) {
+    if (!full.has(name)) {
+      report(
+        "principles",
+        fullPath,
+        `"${name}" is in SKILL.md ## Principles but has no full rule`,
+        "Add its full entry under the same group.",
+      );
+    }
+  }
+  for (const name of full) {
+    if (!indexed.has(name)) {
+      report(
+        "principles",
+        rootSkillPath,
+        `"${name}" has a full rule but no entry in ## Principles`,
+        "Add its name and trigger, or delete the full rule.",
+      );
+    }
+  }
+}
+
+type Manifest = {
+  sources: Record<string, { baseline: { commit: string } | null }>;
+  vendors: { path: string; commit: string }[];
+};
+
+async function checkUpstreamManifest() {
+  const manifestPath = join(repoRoot, ".agents/skills/update-loegg/upstream.json");
+  const manifest: Manifest = await Bun.file(manifestPath).json();
+  const listed = new Set(manifest.vendors.map((vendor) => vendor.path));
+
+  for (const action of subdirectories("action")) {
+    const vendorPath = `skills/loegg/action/${action}/vendor`;
+    if (existsSync(join(repoRoot, vendorPath)) && !listed.has(vendorPath)) {
+      report(
+        "upstream-manifest",
+        manifestPath,
+        `"${vendorPath}" is not in vendors`,
+        "Add its source, commit, version, scope, and basis (references/porting.md, Port code).",
+      );
+    }
+  }
+  for (const { path } of manifest.vendors) {
+    if (!existsSync(join(repoRoot, path))) {
+      report(
+        "upstream-manifest",
+        manifestPath,
+        `vendors lists "${path}", which does not exist`,
+        "Remove the entry.",
+      );
+    }
+  }
+
+  if (!existsSync(upstreamNote)) return;
+  const note = await read(upstreamNote);
+  const commits = [
+    ...Object.entries(manifest.sources).map(
+      ([name, source]) => [`source "${name}" baseline`, source.baseline?.commit] as const,
+    ),
+    ...manifest.vendors.map((vendor) => [`vendor "${vendor.path}"`, vendor.commit] as const),
+  ];
+  for (const [label, commit] of commits) {
+    if (commit && !note.includes(commit.slice(0, 7))) {
+      report(
+        "upstream-manifest",
+        upstreamNote,
+        `${label} commit ${commit.slice(0, 7)} is not in the note`,
+        "Write the commit in the vendor table or baseline table so the note and upstream.json agree.",
+      );
+    }
+  }
+}
+
 await checkSelfContainment();
 await checkPortedLeftovers();
 await checkRegistration();
+await checkPrinciples();
 await checkPathReferences();
 await checkUpstreamNote();
+await checkUpstreamManifest();
 
 if (findingsByCheck.size === 0) {
   console.log(
-    "loegg check passed: self-containment, ported leftovers, registration, path references, upstream note.",
+    "loegg check passed: self-containment, ported leftovers, registration, principles, path references, upstream note, upstream manifest.",
   );
 } else {
   for (const [check, findings] of findingsByCheck) {

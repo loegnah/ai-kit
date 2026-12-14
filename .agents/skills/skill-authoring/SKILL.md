@@ -11,12 +11,13 @@ Adapted from the external article "Best Practices for Creating Agent Skills", ke
 
 Pick the home before writing anything:
 
-| What it is                              | Where it lives                                                                          | Register it in                                                                |
-| :-------------------------------------- | :-------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------- |
-| A workflow under an existing runner     | `skills/<runner>/catalog/<name>.md`, or `catalog/<group>/INDEX.md` for a vendored group | The runner's `SKILL.md` matcher table; `commands/qwe.md` if `/qwe` exposes it |
-| A loegg action, mode, util, or playbook | `skills/loegg/`                                                                         | Follow [`../update-loegg/SKILL.md`](../update-loegg/SKILL.md)                 |
-| A tool for maintaining this repo only   | `.agents/skills/<name>/SKILL.md` (`.claude/skills` links here)                          | Nothing; it is not deployed                                                   |
-| An upstream skill                       | Import with [`../import-external-skills/SKILL.md`](../import-external-skills/SKILL.md)  | `skills-lock.json`                                                            |
+| What it is                               | Where it lives                                                                                                                                           | Register it in                                                                |
+| :--------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------- |
+| A workflow under an existing runner      | `skills/<runner>/catalog/<name>.md`, or `catalog/<group>/INDEX.md` for a vendored group                                                                  | The runner's `SKILL.md` matcher table; `commands/qwe.md` if `/qwe` exposes it |
+| A loegg action, mode, util, or playbook  | `skills/loegg/`                                                                                                                                          | Follow [`../update-loegg/SKILL.md`](../update-loegg/SKILL.md)                 |
+| A tool for maintaining this repo only    | `.agents/skills/<name>/SKILL.md` (`.claude/skills` links here)                                                                                           | Nothing; it is not deployed                                                   |
+| An upstream skill for a `*-lgnh` catalog | Import with [`../import-external-skills/SKILL.md`](../import-external-skills/SKILL.md)                                                                   | `skills-lock.json`                                                            |
+| An upstream feature for loegg            | Fetch the original into `.upstream/` with `../update-loegg/scripts/upstream.ts`, then port it per [`../update-loegg/SKILL.md`](../update-loegg/SKILL.md) | `.agents/skills/update-loegg/upstream.json`                                   |
 
 `scripts/deploy.ts` copies only the runners listed in `.claude-plugin/plugin.json` to `~/.agents/skills/`. Do not run it unless the user asks: it writes outside the repo.
 
@@ -63,7 +64,7 @@ The agent sees only `name` and `description` before it decides to load a skill.
 
 ## 6. Compose skills
 
-A router skill dispatches to sub-files by keyword. This repo's runners (`skills/<runner>/SKILL.md` plus `catalog/`) and loegg's `## Dispatch` section follow this pattern. Map each keyword to exactly one file path and tell the agent to read that file directly.
+A router skill dispatches to sub-files by keyword. This repo's runners (`skills/<runner>/SKILL.md` plus `catalog/`) and loegg's `## Actions` section follow this pattern. Map each keyword to exactly one file path and tell the agent to read that file directly.
 
 ```markdown
 ## Build targets

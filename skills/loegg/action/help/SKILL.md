@@ -12,6 +12,7 @@ Answer questions about **loegg** and draft prompts the user can copy and send.
 - **Execution Modes (`mode/`)** — internal loop posture (not called directly as standalone skills):
   - **Direct Mode (Default)**: `../../mode/direct-mode/SKILL.md` — interactive mode where the user collaborates turn-by-turn with the agent.
   - **Agent Mode (Autonomous)**: `../../mode/agent-mode/SKILL.md` — autonomous mode where the agent resolves forks and drives the task to completion on its own (invoked via `/loegg agent <task>`).
+- **Principles and subagents**: `../../SKILL.md` names each principle and when it applies; `../../references/principles.md` holds the full rules. Every subagent reads `../../worker.md` first.
 - **Completion order**: File-changing workflows finish with implementation -> verification -> read-only review -> final report.
 
 ## Directly Callable Actions (`action/`)
@@ -24,7 +25,7 @@ Can be invoked one-shot via `/loegg <action>` or triggered during a workflow:
 - **`sharpen`** (`sharpen/SKILL.md`): Rewrite a prompt deeper, not bigger (professional's extras, raw material, methods, outside check) and return it without doing the task (`/loegg sharpen <prompt>`).
 - **`reframe`** (`reframe/SKILL.md`): Teach the expert words for what the user is building, with terms borrowed from neighboring fields and every cited source checked, then rewrite their description with them (`/loegg reframe <description>`).
 - **`grill`** (`grill/SKILL.md`): Stress-test plans and resolve open design decisions in frontier rounds before building (`/loegg grill`).
-- **`architect`** (`architect/SKILL.md`): Sketch caller usage, types, signatures, and module boundaries before writing implementation code, comparing candidate shapes via `arena` (`/loegg architect [target]`).
+- **`architect`** (`architect/SKILL.md`): Sketch caller usage, types, signatures, and module boundaries before writing implementation code, comparing two candidate shapes, via `arena` when the design is large or contested (`/loegg architect [target]`).
 - **`analyze`** (`analyze/SKILL.md`): Ask multiple read-only subagents the exact same bug-cause or codebase analysis question in parallel, then have the main agent fact-check and synthesize a single answer (`/loegg analyze <question>`).
 - **`how`** (`how/SKILL.md`): Explain how code or a subsystem works (`/loegg how <question>`).
 - **`why`** (`why/SKILL.md`): Investigate historical motivation and design rationale across git, PRs, issues, docs, and MCPs with strict confidence tiers (`/loegg why <question>`).

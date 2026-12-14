@@ -4,7 +4,7 @@ Create a source-grounded, reproducible diagram for design, review, or sharing. `
 
 ## Prepare
 
-1. Use the bundled Archify at [`vendor/`](./vendor/) next to this file (upstream `archify` 3.3.2, copied unmodified; `vendor/bin/archify.mjs` is the CLI). Read [`vendor/SKILL.md`](./vendor/SKILL.md) for type selection, authoring, and repair; this action sets the permissions and path rules. Never resolve Archify from `skill://archify`, `~/.agents`, `~/.claude`, or any other global or project install; never install or update it automatically. Refresh the bundle only on explicit request, by replacing `vendor/` with a fresh `npx -y skills@latest add https://archify.si --skill archify --agent codex --copy --yes` result from a scratch directory inside the repo, then updating `skills-lock.json`.
+1. Use the bundled Archify at [`vendor/`](./vendor/) next to this file (upstream `archify` 3.3.5 @ `9045d283`, copied unmodified; `vendor/bin/archify.mjs` is the CLI). Read [`vendor/SKILL.md`](./vendor/SKILL.md) for type selection, authoring, and repair; this action sets the permissions and path rules. Never resolve Archify from `skill://archify`, `~/.agents`, `~/.claude`, or any other global or project install; never install or update it automatically. Refresh the bundle only on explicit request.
 2. Reuse Node.js 18+ and Chrome/Chromium (`ARCHIFY_CHROME` can point to an installed executable). If a prerequisite is missing, or the requested scope is read-only, report the blocker. In an automatic invocation the caller can still give an inline explanation; do not call it an Archify result.
 
 ## Run and report

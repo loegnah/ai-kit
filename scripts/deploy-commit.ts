@@ -1,4 +1,3 @@
-import { homedir } from "node:os";
 import { join } from "node:path";
 
 import { $ } from "bun";
@@ -9,8 +8,6 @@ const repoRoot = join(import.meta.dir, "..");
 const deployedPaths = [
   ...skillTargets.map(({ target }) => target),
   ...agentTargets.map(({ targetDir }) => targetDir),
-  // Mirrors the `command:deploy` script in package.json.
-  join(homedir(), ".agents/commands"),
 ];
 
 const pathsByRepo = new Map<string, string[]>();

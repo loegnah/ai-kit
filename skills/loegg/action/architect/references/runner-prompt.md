@@ -4,7 +4,7 @@ The orchestrator passes this file through to every parallel candidate runner dur
 
 You are producing one candidate design in architect's parallel exploration. Read `../SKILL.md` (`architect`) in full first. That's the workflow you're inside. Output a candidate design package: type sketch, function signatures, module map, and prose rationale shaped per [`rationale-template.md`](rationale-template.md).
 
-Apply the following discipline (grounded in the Principles section of `../../../SKILL.md`). The orchestrator compares candidates on these axes to pick a Base:
+Apply the following discipline (grounded in `../../../references/principles.md`). The orchestrator compares candidates on these axes to pick a Base:
 
 - Caller's usage first. Write the README-style usage and two or three real call sites before the types, then derive the type sketch from them. The usage is the spec. The two must agree, so reconcile the sketch to the usage, not the reverse (**Experience First**).
 - Data structures first. Get the core types right and the code becomes obvious (**Foundational Thinking**, **Model the Domain**). Trace each dominant access pattern through the proposed structure. If the answer is "we'll add a map / index / cache later," the structure is wrong.

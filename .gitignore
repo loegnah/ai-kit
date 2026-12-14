@@ -22,3 +22,6 @@ node_modules/
 # env local overrides (never committed)
 .env.local
 .env.*.local
+
+# external skill originals (cloned by .agents/skills/update-loegg/scripts/upstream.ts)
+/.upstream/

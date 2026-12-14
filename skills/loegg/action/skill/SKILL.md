@@ -60,7 +60,7 @@ Follow the Agent Skills (`agentskills.io`) format and agent-writing rules:
 
 - **Imperative steps with explicit branches:** write ordered commands ("Read", "Run", "Check") and spell out every branch.
 - **Checkable completion criteria:** end steps (or the workflow) with an observable, exhaustive done condition so the agent cannot stop early.
-- **Information hierarchy:** keep only steps every run needs in `SKILL.md` (aim under ~150 lines; hard ceiling 500). Move branch-only details behind an explicit pointer ("Read `references/<file>.md` before step 3").
+- **Information hierarchy:** keep only steps every run needs in `SKILL.md` (aim under ~150 lines; hard ceiling 500 lines and 20,000 bytes, checked with `wc -c`, because after compaction Claude Code re-attaches an invoked skill cut at 20,000 characters). Move branch-only details behind an explicit pointer ("Read `references/<file>.md` before step 3").
 - **Templates over prose:** show required output shapes with fenced examples instead of describing them in paragraphs.
 - **Positive steering:** state the target behavior directly ("Write one-line summaries"). Keep prohibitions only for hard guardrails, paired with the positive target.
 - **Single source of truth & pruning:** state each rule once; remove no-op sentences the model already obeys by default; do not duplicate facts easily read from the environment (`package.json`, directory layout, `--help`), and instead record unwritten conventions, rationale, and gotchas.

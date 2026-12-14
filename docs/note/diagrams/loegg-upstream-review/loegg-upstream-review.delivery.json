@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7a600775-966e-418d-80b9-3cc270fab78a",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "/Users/hg/project/ai-kit/docs/note/diagrams/loegg-upstream-review/candidate.archify.md",
+  "output": "/Users/hg/project/ai-kit/docs/note/diagrams/loegg-upstream-review/loegg-upstream-review.html",
+  "specification": {
+    "sha256": "2b09d9072b12b7b0bb68d252f07730fbaf71d890c56fffddb5b6620ff7466b50",
+    "bytes": 7877
+  },
+  "artifact": {
+    "sha256": "95bb6ef0f88a29ab6c0dfc8c31083769bdbf91a0d2263f09c2b279f888cc2c6e",
+    "bytes": 680494
+  },
+  "explainer": {
+    "preparedSha256": "2b35b8e8cba7d7900faf933e021949f7d8391b8ea6842ff27f06b83cea2d2566",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "upstream-map",
+        "inline": true,
+        "sha256": "726283408534c7f36b6136ace9020d346e54a139782558b72b7e0f0e22daa38c",
+        "bytes": 2775
+      }
+    ]
+  }
+}

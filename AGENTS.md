@@ -2,9 +2,10 @@
 
 - **ABSOLUTE RULE: NEVER** touch, modify, create, or delete ANY files outside this repository directory (such as `~/.agents/`, user home directory, or any global paths) under ANY circumstances. All operations MUST strictly stay within the project root.
 - **SKILLS DEFINITION**: In this repository, `skill` or `skills` **EXCLUSIVELY** refers to the local `./skills/` directory inside this repository—**NEVER** external, home, or global skill directories.
-- **LOEGG SELF-CONTAINMENT**: `skills/loegg/` MUST work as a complete skill on its own. NEVER make any file under it read, run, link to, or require another skill: the `*-lgnh` runners, their `catalog/` (including vendored `pstack`, `hallmark`, `mattpocock`, `superpowers`), or any external or global skill. loegg may adopt features from other skills, but every adopted feature MUST live inside `skills/loegg/`.
+- **LOEGG SELF-CONTAINMENT**: `skills/loegg/` MUST work as a complete skill on its own. NEVER make any file under it read, run, link to, or require another skill: the `*-lgnh` runners, their `catalog/`, the external originals in `.upstream/`, or any external or global skill. loegg may adopt features from other skills, but every adopted feature MUST live inside `skills/loegg/`.
   - Port adopted instructions into loegg's own files. Copy any scripts, data, and license an adopted feature needs into a `vendor/` directory next to the action that uses it (e.g. `action/archify/vendor/`, `action/statechart/vendor/`), and record the upstream source and version in that action's `SKILL.md`.
-  - Syncing an upstream catalog under another runner does not update loegg's copies. Refresh a loegg `vendor/` copy as its own explicit step.
+  - External originals (`pstack`, `mattpocock`, `superpowers`, `hallmark`, `archify`, `im-not-ai`) are git clones in the gitignored `.upstream/` at the repo root, never under `skills/`. `bun run .agents/skills/update-loegg/scripts/upstream.ts fetch` downloads them. The original version loegg last reflected (per source and per `vendor/` copy) is recorded in `.agents/skills/update-loegg/upstream.json`.
+  - Updating `.upstream/` does not update loegg's copies. Refresh a loegg `vendor/` copy as its own explicit step.
   - Before finishing a loegg change, this must print nothing: `grep -rnE --exclude-dir=vendor -e '-lgnh|catalog/' skills/loegg`.
 
 ## Lint & Format
@@ -30,4 +31,3 @@ To add/modify skills:
 
 1. For `*-lgnh` runners: add/modify instruction files under `skills/<runner>/catalog/<skill-name>.md` (or `catalog/<name>/INDEX.md` for multi-skill catalogs) and register the mapping in `skills/<runner>/SKILL.md`.
 2. For `loegg`: add/modify files under `skills/loegg/action/`, `mode/`, `util/`, or `playbooks/` and register the dispatch rule in `skills/loegg/SKILL.md`.
-3. If the skill is exposed as a top-level `/qwe` command, update `commands/qwe.md`.

@@ -1,6 +1,6 @@
 ---
 name: loegg-architect
-description: "Sketch caller usage, types, function signatures, and module boundaries before writing implementation code, comparing candidate shapes via `arena` when the design space is open. Invoked via `/loegg architect` or triggered during a loegg workflow."
+description: "Sketch caller usage, types, function signatures, and module boundaries before writing implementation code, comparing two candidate shapes and escalating to `arena` only when the design is large or contested. Invoked via `/loegg architect` or triggered during a loegg workflow."
 disable-model-invocation: true
 ---
 
@@ -26,9 +26,7 @@ Skip Phase A only when the work is genuinely greenfield with no surrounding syst
 
 ## Phase B: Sketch
 
-Run `../../util/arena/SKILL.md` (`arena`) with the design-sketch task and the Phase A grounding artifacts. Pass `references/runner-prompt.md` as each runner's prompt.
-
-Use the `arena runners` slot from `../global-setup/SKILL.md` (or any agent-name override in `~/.agents/loegg/{omp,claude,antigravity}.md`), following the runner selection and harness fallback rules in `../../util/arena/SKILL.md` Phase 1.
+Sketch the candidates yourself by default. Escalate to `../../util/arena/SKILL.md` (`arena`) only when the design is large or contested, or when **Heavy Multi-Agent Escalation** in `../../SKILL.md` applies. When you escalate, pass the design-sketch task and the Phase A grounding artifacts, give each runner `references/runner-prompt.md` as its prompt, and use the `arena runners` slot from `../global-setup/SKILL.md` (or any agent-name override in `~/.agents/loegg/{omp,claude,antigravity}.md`), following the runner selection and harness fallback rules in `../../util/arena/SKILL.md` Phase 1.
 
 Design it twice. Require at least two structurally distinct candidates before synthesis, even when the first looks sufficient. This is the **Exhaust the Design Space** principle in `../../SKILL.md` made concrete: whole-shape alternatives, not point fixes inside one shape.
 
@@ -36,7 +34,7 @@ Screen every candidate against [`references/design-red-flags.md`](references/des
 
 Compare viable candidates on interface depth. Prefer the design that hides more complexity behind a smaller, simpler public surface. A rich interface can keep call chains short by concentrating capability instead of scattering it across layers.
 
-Arena returns one synthesized design package. Its synthesis decision fills the rationale's "Synthesis decision" section.
+Pick or merge the candidates into one synthesized design (arena returns this package when you escalated). Its synthesis decision fills the rationale's "Synthesis decision" section.
 
 ## Phase C: Agree
 
@@ -71,7 +69,7 @@ When you scrap:
 1. Re-trace what's been built in the code.
 2. Redesign as if the new constraints had been day-one assumptions, per **Redesign from First Principles**.
 3. Subtract before adding, per **Subtract Before You Add**. The new sketch should be smaller than the old one before it grows.
-4. Return to Phase B and re-run `arena`.
+4. Return to Phase B.
 
 ## Outputs
 

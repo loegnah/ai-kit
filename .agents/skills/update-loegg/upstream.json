@@ -1,0 +1,104 @@
+{
+  "$comment": "Original repositories loegg took from (cloned to the gitignored .upstream/<name>/ by scripts/upstream.ts) and the last original version loegg reflected. commit = full hash in the cloned repo. basis says how the value was established; null baseline = not recoverable from the repo.",
+  "sources": {
+    "pstack": {
+      "repo": "https://github.com/backnotprop/pstack",
+      "note": "Mirror of cursor/plugins/pstack; mirror commits carry the Cursor commit in the message ('Sync upstream cursor/plugins/pstack @ <sha> (<version>)').",
+      "version": {
+        "file": "plugin.json",
+        "pattern": "\"version\":\\s*\"([^\"]+)\""
+      },
+      "baseline": {
+        "commit": "a1940ee2ebf6759bf801878b114f895d40dd0e50",
+        "version": "0.15.51",
+        "basis": "2026-12-14 review: read every change since 23ef874 (since e44668c for the SKILL.md skeleton and util/arena, since a42c53d for reframe) under the skills loegg ports. Ported: teach and blast-radius stale why references (75cd8e6), Explain the Number stop rule (396c27e), poteto-mode/worker.md bar rule into Subagent Rules (427e37b), architect arena only for large or contested designs (75cd8e6). The rest was already in loegg or out of scope (model slugs, agents/openai.yaml, PR rules, tests). Playbooks with no loegg counterpart were not read."
+      }
+    },
+    "mattpocock": {
+      "repo": "https://github.com/mattpocock/skills",
+      "version": {
+        "file": "package.json",
+        "pattern": "\"version\":\\s*\"([^\"]+)\""
+      },
+      "baseline": {
+        "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+        "version": "1.3.2",
+        "basis": "2026-12-14 review: grilling and writing-for-agents read since 49dd158. Ported grilling 1fffdf0 (done means every fact looked up). writing-for-agents unchanged. Other skills have no loegg counterpart."
+      }
+    },
+    "superpowers": {
+      "repo": "https://github.com/obra/superpowers",
+      "version": {
+        "file": "package.json",
+        "pattern": "\"version\":\\s*\"([^\"]+)\""
+      },
+      "baseline": {
+        "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "version": "7.1.0",
+        "basis": "2026-12-14 review: release changes since bb92a77 read. Ported writing-skills 20,000-byte SKILL.md ceiling into action/skill and one question-filter line from brainstorming into action/grill rule 2. The rest is harness support or conflicts with loegg Autonomy."
+      }
+    },
+    "hallmark": {
+      "repo": "https://github.com/Nutlope/hallmark",
+      "version": {
+        "file": "skills/hallmark/SKILL.md",
+        "pattern": "^version:\\s*(\\S+)"
+      },
+      "baseline": {
+        "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+        "version": "2.0.0",
+        "basis": "2026-12-14 review: nothing under skills/hallmark changed since ffed480 (CI, contributing docs, site only)."
+      }
+    },
+    "archify": {
+      "repo": "https://github.com/tt-a1i/archify",
+      "version": {
+        "file": "archify/package.json",
+        "pattern": "\"version\":\\s*\"([^\"]+)\""
+      },
+      "baseline": {
+        "commit": "9045d28304f325409b5170198633bb653fc203b9",
+        "version": "3.3.5",
+        "basis": "Tag v3.3.5. vendor/ replaced with the archify.zip at this commit on 2026-12-14 (diff -r empty)."
+      }
+    },
+    "im-not-ai": {
+      "repo": "https://github.com/epoko77-ai/im-not-ai",
+      "version": {
+        "file": "plugin.json",
+        "pattern": "\"version\":\\s*\"([^\"]+)\""
+      },
+      "baseline": {
+        "commit": "06e8c3d63007343b04bc2640420b551dce3d27c0",
+        "version": "2.5.4",
+        "basis": "2026-12-14 review: read changes since f825a36^ (2026-11-05). Ported into action/doc/references/korean-writing.md: C-13 (new), corrected A-21, C-10, E-2, F-5, H-1/H-4 prescriptions, and six figurative-word groups from lexicon.json (INJ-03, WEB-107, WEB-076, WEB-018, X-16, X-14, L-05, L-02, L-01, L-17, ISS-001). Which version the older rules came from is unknown."
+      }
+    }
+  },
+  "vendors": [
+    {
+      "path": "skills/loegg/action/archify/vendor",
+      "source": "archify",
+      "commit": "9045d28304f325409b5170198633bb653fc203b9",
+      "version": "3.3.5",
+      "scope": ["archify.zip"],
+      "basis": "Verified identical (diff -r) to the archify.zip at tag v3.3.5."
+    },
+    {
+      "path": "skills/loegg/action/statechart/vendor",
+      "source": "pstack",
+      "commit": "a42c53ddc72aad44c5703dd61f7488027cb1e477",
+      "version": "0.15.50",
+      "scope": ["skills/statechart"],
+      "basis": "Verified: diff -r against skills/statechart at this commit lists only the dropped agents/ and scripts/test/ and the added LICENSE. Cursor commit eb55343."
+    },
+    {
+      "path": "skills/loegg/action/ui-audit/vendor",
+      "source": "hallmark",
+      "commit": "ffed480cc06a3fabef4254b8879c7a35e20837fb",
+      "version": "2.0.0",
+      "scope": ["skills/hallmark/scripts/sloplint.mjs", "skills/hallmark/scripts/photos.json"],
+      "basis": "Verified: cmp equal to both files at this commit."
+    }
+  ]
+}
