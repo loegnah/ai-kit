@@ -13,6 +13,7 @@ Answer questions about **loegg** and draft prompts the user can copy and send.
   - **Direct Mode (Default)**: `../../mode/direct-mode/SKILL.md` — interactive mode where the user collaborates turn-by-turn with the agent.
   - **Agent Mode (Autonomous)**: `../../mode/agent-mode/SKILL.md` — autonomous mode where the agent resolves forks and drives the task to completion on its own (invoked via `/loegg agent <task>`).
 - **Principles and subagents**: `../../SKILL.md` names each principle and when it applies; `../../references/principles.md` holds the full rules. Every subagent reads `../../worker.md` first.
+- **Orchestration**: Ask for "오케스트레이션" in a task and loegg follows the orchestration skill available in the session; when there is none, it asks how to proceed.
 - **Completion order**: File-changing workflows finish with implementation -> verification -> read-only review -> final report.
 
 ## Directly Callable Actions (`action/`)

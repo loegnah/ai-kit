@@ -124,6 +124,13 @@ Apply these rules to every subagent you spawn. The action or utility that spawns
 - **Own the result.** Review every subagent diff and verify its key claims against the code yourself. Write your own summary. Do not pass a subagent report through to the user unchanged.
 - **Fresh subagent by default.** Give a fix round, follow-up, or retry to a new subagent with consolidated scope: the original brief, every later directive, and the prior agent's report. Resume an existing subagent only when the work needs state that lives only in that agent (its checkout, uncommitted changes, or a running process). Chained resumes silently drop earlier directives.
 
+### Orchestration Requests
+
+When the user asks for orchestration ("오케스트레이션", "orchestrate"), adapt to what their environment offers. loegg does not depend on any particular orchestration skill.
+
+- If the session has a skill for orchestrating worker agents, follow it, matching by purpose rather than product name. The Subagent Rules above still apply to each brief and result.
+- If it has none, or the choice is unclear, ask the user how they want to run it, in Agent Mode too, and follow their answer.
+
 ### Heavy Multi-Agent Escalation
 
 Routine steps (including a plain "review this") run directly in the main agent to avoid unnecessary token spend. Escalate a step to heavy multi-agent execution in two cases:
