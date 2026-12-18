@@ -1,6 +1,6 @@
 # Capture Guide
 
-Extract reusable setup instructions, how-to guides, and operational workflows from the conversation into the second brain's raw directory (`~/note/brain/raw/`), excluding decisions, trial-and-error noise, and project-specific private data.
+Extract reusable setup instructions, how-to guides, and operational workflows from the conversation into the second brain's raw directory (`<brain>/raw/`), excluding decisions, trial-and-error noise, and project-specific private data.
 
 ## When to Use
 
@@ -10,7 +10,7 @@ Extract reusable setup instructions, how-to guides, and operational workflows fr
 ## Prohibitions
 
 - **NEVER** run `ingest` or `init` workflows.
-- Only record the source document in `~/note/brain/raw/`.
+- Only record the source document in `<brain>/raw/`.
 - **NEVER** write to `brain-hindsight` MCP (e.g., `retain`, `sync_retain`). Save as a file only.
 
 ## Extraction & Generalization Rules
@@ -32,13 +32,13 @@ Extract reusable setup instructions, how-to guides, and operational workflows fr
 
 ## Storage & Naming Conventions
 
-1. **Target Directory**: `~/note/brain/raw/`
+1. **Target Directory**: `<brain>/raw/`
 2. **File Name**:
    - Follow shared naming rules in `catalog/naming.md`.
    - Do NOT force `guide-` prefix, hyphenation, or English casing. Use natural titles (Korean, English, spaces, parentheses allowed).
    - Only exclude Obsidian prohibited characters (`* " \ / < > : | ? # ^`).
    - Extension must be `.md`.
-   - Example: `~/note/brain/raw/OMP 컨텍스트 격리 가이드.md`
+   - Example: `<brain>/raw/OMP 컨텍스트 격리 가이드.md`
 
 3. **Frontmatter**:
    - Must include `created` date and `type`:

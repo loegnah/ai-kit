@@ -1,6 +1,6 @@
 # Capture All
 
-Record newly discovered information, meeting notes, ideas, decisions, or raw knowledge from the conversation or user input into the second brain's raw directory (`~/note/brain/raw/`).
+Record newly discovered information, meeting notes, ideas, decisions, or raw knowledge from the conversation or user input into the second brain's raw directory (`<brain>/raw/`).
 
 ## When to Use
 
@@ -10,18 +10,18 @@ Record newly discovered information, meeting notes, ideas, decisions, or raw kno
 ## Prohibitions
 
 - **NEVER** run `ingest` or `init` workflows.
-- Only record the source document in `~/note/brain/raw/`.
+- Only record the source document in `<brain>/raw/`.
 - **NEVER** write to `brain-hindsight` MCP (e.g., `retain`, `sync_retain`). Save as a file only.
 
 ## Storage & Naming Conventions
 
-1. **Target Directory**: `~/note/brain/raw/`
+1. **Target Directory**: `<brain>/raw/`
 2. **File Name**:
    - Follow shared naming rules in `catalog/naming.md`.
    - Do NOT force hyphenation or no-spaces. Use natural language (Korean, English, spaces, parentheses allowed) reflecting the core content.
    - Only exclude Obsidian prohibited characters (`* " \ / < > : | ? # ^`).
    - Extension must be `.md`.
-   - Example: `~/note/brain/raw/React 19 마이그레이션 계획.md`
+   - Example: `<brain>/raw/React 19 마이그레이션 계획.md`
 
 3. **Frontmatter**:
    - Must include `created` date at the top:

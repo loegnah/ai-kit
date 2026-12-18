@@ -1,6 +1,7 @@
 ## Scope & Boundaries (!IMPORTANT / CRITICAL)
 
 - **ABSOLUTE RULE: NEVER** touch, modify, create, or delete ANY files outside this repository directory (such as `~/.agents/`, user home directory, or any global paths) under ANY circumstances. All operations MUST strictly stay within the project root.
+  - **Exception**: `~/loegnah/ai-kit/` holds ai-kit's per-machine data (for example `~/loegnah/ai-kit/brain-lgnh/config.json`). You may read, create, and modify files inside it.
 - **SKILLS DEFINITION**: In this repository, `skill` or `skills` **EXCLUSIVELY** refers to the local `./skills/` directory inside this repository—**NEVER** external, home, or global skill directories.
 - **LOEGG SELF-CONTAINMENT**: `skills/loegg/` MUST work as a complete skill on its own. NEVER make any file under it read, run, link to, or require another skill: the `*-lgnh` runners, their `catalog/`, the external originals in `.upstream/`, or any external or global skill. loegg may adopt features from other skills, but every adopted feature MUST live inside `skills/loegg/`.
   - Port adopted instructions into loegg's own files. Copy any scripts, data, and license an adopted feature needs into a `vendor/` directory next to the action that uses it (e.g. `action/archify/vendor/`, `action/statechart/vendor/`), and record the upstream source and version in that action's `SKILL.md`.

@@ -1,6 +1,6 @@
 # Query
 
-Search and answer questions using information stored in the second brain via `brain-hindsight` MCP when available, falling back to local file exploration (`~/note/brain`).
+Search and answer questions using information stored in the second brain via `brain-hindsight` MCP when available, falling back to local file exploration (`<brain>`).
 
 ## When to Use
 
@@ -24,10 +24,10 @@ Search and answer questions using information stored in the second brain via `br
    - Formulate the response based on the returned synthesis or memory units, noting relevant source documents.
 
 3. **Path B: Local File Search Mode (Fallback)**:
-   - **Catalog Check**: Read `~/note/brain/index.md` first to identify candidate pages by category.
+   - **Catalog Check**: Read `<brain>/index.md` first to identify candidate pages by category.
    - **Explore & Cross-Reference**:
      - Follow `[[wikilink]]` references in candidate pages to gather context.
-     - Grep in `~/note/brain/wiki/` or `~/note/brain/refs/` when needed to locate specific keywords.
+     - Grep in `<brain>/wiki/` or `<brain>/refs/` when needed to locate specific keywords.
 
 4. **Synthesize Answer**:
    - Compose a clear, structured response.
@@ -35,7 +35,7 @@ Search and answer questions using information stored in the second brain via `br
    - If information is conflicting, state it clearly.
    - If information is missing or insufficient, state that honestly—never speculate.
 5. **Suggest Saving (Optional)**:
-   - If the answer has lasting value (analysis, comparison, summary), ask user confirmation before saving to `~/note/brain/wiki/analyses/<title>.md`.
+   - If the answer has lasting value (analysis, comparison, summary), ask user confirmation before saving to `<brain>/wiki/analyses/<title>.md`.
    - When saved, frontmatter includes:
      ```yaml
      ---

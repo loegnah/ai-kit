@@ -1,6 +1,6 @@
 # Obsidian Note Naming Rules
 
-Shared naming rules for files and notes in the second brain (`~/note/brain/`).
+Shared naming rules for files and notes in the second brain (`<brain>/`).
 Obsidian runs on standard cross-platform filesystems, so note titles must remain valid across filesystems while preserving natural human expression without arbitrary style constraints.
 
 ## Core Principle: No Forced Formatting

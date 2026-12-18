@@ -6,7 +6,7 @@ disable-model-invocation: false
 
 # BRAIN-LGNH Skill Runner
 
-Execute second brain knowledge capture and query workflows (`~/note/brain`) when invoked with `/brain-lgnh <keyword>` or matching brain workflow intent.
+Execute second brain knowledge capture and query workflows (in `<brain>`, see below) when invoked with `/brain-lgnh <keyword>` or matching brain workflow intent.
 
 ## Rules
 
@@ -14,7 +14,16 @@ Execute second brain knowledge capture and query workflows (`~/note/brain`) when
 - Read the exact relative file path (`catalog/<filename>.md`) directly.
 - Strictly adhere to second brain constraints: NEVER run `ingest` or `init` workflows.
 - Note naming across all workflows MUST follow shared Obsidian rules in `catalog/naming.md`.
-- NEVER write to `brain-hindsight` MCP (`retain`, `sync_retain`, `update_*`, `create_*`, `delete_*`, `clear_*`) in any workflow. Persist notes only as files under `~/note/brain/`. Only `recall`/`reflect` reads in `catalog/query.md` are allowed.
+- NEVER write to `brain-hindsight` MCP (`retain`, `sync_retain`, `update_*`, `create_*`, `delete_*`, `clear_*`) in any workflow. Persist notes only as files under `<brain>/`. Only `recall`/`reflect` reads in `catalog/query.md` are allowed.
+
+## Brain Root (`<brain>`)
+
+Before any workflow, resolve `<brain>` once:
+
+1. Read `~/loegnah/ai-kit/brain-lgnh/config.json` and use its `brainRoot` value, expanding a leading `~`.
+2. If the file or `brainRoot` is missing, use the default `~/note/brain` and say so in one line of the reply.
+
+Every `<brain>/...` path in the catalog files resolves against this root. The layout under it (`raw/`, `daily/`, `wiki/`, `refs/`, `index.md`) is fixed.
 
 ## Workflow Dispatcher
 
@@ -30,9 +39,10 @@ Match the user's keyword or intent against the workflows below:
 
 ## Execution Procedure
 
-1. **Match Workflow**: Identify the catalog file from the table above.
-2. **Read Catalog Directly**: Read `catalog/<filename>.md` directly using relative path.
-3. **Execute Steps**: Follow the instructions in the catalog file sequentially.
+1. **Resolve Brain Root**: Resolve `<brain>` as described above.
+2. **Match Workflow**: Identify the catalog file from the table above.
+3. **Read Catalog Directly**: Read `catalog/<filename>.md` directly using relative path.
+4. **Execute Steps**: Follow the instructions in the catalog file sequentially.
 
 ## Fallback / No-Keyword Behavior
 
