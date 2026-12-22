@@ -63,7 +63,7 @@ Correct the log, not the story. Never edit or remove a row, even a wrong one. Ad
 
 ### Cross-model review of the trail
 
-Spawn one read-only subagent using the `arena cross-judge` or `review runners` slot from `../../action/global-setup/SKILL.md` (default `security-reviewer` or `reviewer`, or the matching override in `~/.agents/loegg/{omp,claude,antigravity}.md`), omitting per-call `model` parameters. In multi-provider setups, pick a reviewer role backed by a different model family from the parent; in single-vendor harnesses (Claude Code, Antigravity) or when no other-family role is configured, use the harness's reviewer role and disclose that self-family review is a diversity limit. It reads the trail and the transcript, and flags what the user should look at. It does not redo the work.
+Spawn one read-only subagent using the `arena cross-judge` or `review runners` slot from `../../action/global-setup/SKILL.md` (default `security-reviewer` or `reviewer`, or the matching override in `~/loegnah/ai-kit/loegg/config.json`), omitting per-call `model` parameters. In multi-provider setups, pick a reviewer role backed by a different model family from the parent; in single-vendor harnesses (Claude Code, Antigravity) or when no other-family role is configured, use the harness's reviewer role and disclose that self-family review is a diversity limit. It reads the trail and the transcript, and flags what the user should look at. It does not redo the work.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.

@@ -26,7 +26,7 @@ Skip Phase A only when the work is genuinely greenfield with no surrounding syst
 
 ## Phase B: Sketch
 
-Sketch the candidates yourself by default. Escalate to `../../util/arena/SKILL.md` (`arena`) only when the design is large or contested, or when **Heavy Multi-Agent Escalation** in `../../SKILL.md` applies. When you escalate, pass the design-sketch task and the Phase A grounding artifacts, give each runner `references/runner-prompt.md` as its prompt, and use the `arena runners` slot from `../global-setup/SKILL.md` (or any agent-name override in `~/.agents/loegg/{omp,claude,antigravity}.md`), following the runner selection and harness fallback rules in `../../util/arena/SKILL.md` Phase 1.
+Sketch the candidates yourself by default. Escalate to `../../util/arena/SKILL.md` (`arena`) only when the design is large or contested, or when **Heavy Multi-Agent Escalation** in `../../SKILL.md` applies. When you escalate, pass the design-sketch task and the Phase A grounding artifacts, give each runner `references/runner-prompt.md` as its prompt, and use the `arena runners` slot from `../global-setup/SKILL.md` (or any agent-name override in `~/loegnah/ai-kit/loegg/config.json`), following the runner selection and harness fallback rules in `../../util/arena/SKILL.md` Phase 1.
 
 Design it twice. Require at least two structurally distinct candidates before synthesis, even when the first looks sufficient. This is the **Exhaust the Design Space** principle in `../../SKILL.md` made concrete: whole-shape alternatives, not point fixes inside one shape.
 

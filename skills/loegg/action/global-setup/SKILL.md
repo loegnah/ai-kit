@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Configure general-purpose specialist subagents for **OMP**, **Claude Code**, and **Antigravity** so both everyday work and **loegg** multi-agent workflows (`arena`, `analyze`, `review`, `ui-audit`, `interrogate`, `architect`, `how`, `why`, `recall`, `reflect`, `feature`) dispatch subagents by **agent name**, never by passing raw `provider/model:effort` strings at call time.
 
-> **Repository boundary rule**: Inside a repository whose `AGENTS.md` forbids touching paths outside the repo root, do not modify `~/.omp/`, `~/.claude/`, `~/.gemini/`, or `~/.agents/` without explicit user approval.
+> **Repository boundary rule**: Inside a repository whose `AGENTS.md` forbids touching paths outside the repo root, do not modify `~/.omp/`, `~/.claude/`, `~/.gemini/`, `~/.agents/`, or `~/loegnah/ai-kit/` without explicit user approval, unless that `AGENTS.md` exempts the path.
 
 ## Core Design
 
@@ -164,17 +164,26 @@ All three harnesses map **loegg** workflows onto the same general-purpose specia
 
 If a workflow runs in a session where the specialist roster is not installed yet, fall back to the harness's built-in subagents (`scout`/`reviewer`/`task` in OMP, `Explore`/`general-purpose` in Claude Code, `research`/`self` or session-local `define_subagent` in Antigravity) and note that `/loegg global-setup` has not been run.
 
-If the user asks to customize which specialist agent names run specific workflow slots, save **agent names only** (never model identifiers) to `~/.agents/loegg/omp.md` (OMP), `~/.agents/loegg/claude.md` (Claude Code), or `~/.agents/loegg/antigravity.md` (Antigravity):
+## Step 4. Save the loegg Config
 
-```markdown
-# loegg workflow agent overrides (agent names only; omit `model` at spawn time)
+Always save `~/loegnah/ai-kit/loegg/config.json` when setup finishes, even when the user keeps every default. A harness listed under `harnesses` is one the user has set up; create the directory if it is missing.
 
-arena runners: architect, security-reviewer, refactorer
-arena build runners: builder, refactorer, architect
-arena cross-judge: security-reviewer
-analyze runners: debugger, analyst, scout
-review runners: reviewer, security-reviewer, supervisor
-parallel workers: implementer
+```json
+{
+  "harnesses": {
+    "claude": {},
+    "omp": {
+      "slots": {
+        "review runners": ["reviewer", "security-reviewer"]
+      }
+    }
+  }
+}
 ```
 
-If the user accepts the default workflow roster above, no `~/.agents/loegg/*.md` file needs to be created. Confirm the active harness, verified specialist agents, and their `@<role>` (OMP), `model`/`effort` (Claude Code), or `model`/`tools` (Antigravity) bindings to the user.
+- **Keys**: `omp`, `claude`, `antigravity`. Add only the harnesses configured in this run, and keep the existing entries of the others. Remove a harness only when the user asks.
+- **`slots`** (optional): workflow slots whose agents the user changed, as **agent names only** (never model identifiers). Slot names: `arena runners`, `arena build runners`, `arena cross-judge`, `analyze runners`, `review runners`, `parallel workers`. A slot that is not listed uses the default roster above.
+- **Reading it**: a workflow applies the `slots` of the harness it runs in. When the file or the entry is missing, use the default roster.
+- **Legacy files**: if `~/.agents/loegg/{omp,claude,antigravity}.md` exist, move their slot overrides into `slots`, then delete them after confirming with the user.
+
+Confirm the active harness, verified specialist agents, and their `@<role>` (OMP), `model`/`effort` (Claude Code), or `model`/`tools` (Antigravity) bindings to the user.
