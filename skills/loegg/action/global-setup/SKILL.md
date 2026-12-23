@@ -15,7 +15,9 @@ Set up this machine for loegg's two ways of delegating (`### Subagent or Session
 
 ## Step 1. Choose the Harnesses
 
-Check which CLIs are installed (`claude`, `omp`, `agy`) and read the existing config. Ask with the structured-question tool which harnesses loegg may use. loegg never opens a session on a harness the user did not choose, even when its CLI is installed.
+Do this before any other step. Check which CLIs are installed (`claude`, `omp`, `agy`) and read the existing config. Then ask one multi-select question with the structured-question tool: which harnesses does the user use on this machine? List all three, and mark the ones that are installed and the ones already in the config. Wait for the answer; never infer it from what is installed.
+
+The answer limits Steps 2 to 4: show models, save roles, and install subagents only for the chosen harnesses. Never create a home folder (`~/.claude/`, `~/.gemini/`, `~/.omp/`) for a harness the user did not choose. loegg never opens a session on a harness the user did not choose, even when its CLI is installed.
 
 ## Step 2. Set the Session Roles
 
@@ -78,7 +80,7 @@ Frontmatter rules when the user customizes a template:
 
 ## Step 5. Remove the Retired Subagents
 
-Earlier versions installed eight more subagents that are now session roles: `architect`, `builder`, `debugger`, `refactorer`, `implementer`, `reviewer`, `security-reviewer`, `supervisor`. Look for `<name>.md` in the three target folders above and for their `task.agentModelOverrides` entries in `~/.omp/agent/config.yml`. List what you find, flag any file the user appears to have customized, and delete only after the user confirms.
+Earlier versions installed eight more subagents that are now session roles: `architect`, `builder`, `debugger`, `refactorer`, `implementer`, `reviewer`, `security-reviewer`, `supervisor`. Look for `<name>.md` in each target folder above that exists, and for their `task.agentModelOverrides` entries in `~/.omp/agent/config.yml`. List what you find, flag any file the user appears to have customized, and delete only after the user confirms.
 
 ## Report
 
