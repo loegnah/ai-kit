@@ -6,7 +6,7 @@ This is the one playbook where the **Laziness Protocol**'s "smallest production 
 
 1. Scope the decision the prototype exists to make: which layout, which interaction, which density, or—for an empirical/technical fork—which behavior, timing, or library approach. If there is no open decision to settle, skip the prototype and route directly to `playbooks/feature.md`.
 2. Gather references when the design space is open. In Direct Mode, summarize the candidate directions and let the user pick or refine if needed; when the direction or fork is already clear (or in Agent Mode), proceed directly.
-3. Build throwaway in an isolated scratch directory (`/tmp/prototype-<slug>/`), separate from production source:
+3. Build throwaway in an isolated scratch directory (`.loegg/prototype/<slug>/` at the worktree root), separate from production source. Before the first write, apply Step 1 of `../action/repo-setup/SKILL.md` so git ignores it:
    - **Visual / UI decision**: vanilla HTML/CSS/JS, inline SVG (`../action/show-me/SKILL.md`), or the lightest standalone setup that renders the idea.
    - **Behavioral / timing / architecture decision**: the smallest standalone script that exercises the exact question.
    - Do not pollute production files, tests, or abstractions.

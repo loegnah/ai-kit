@@ -9,7 +9,7 @@ Use only on an explicit pause ("여기서 멈춰", "pause", "내일 이어서"),
 3. Write the resume note off-context: when and why you stopped, where (last checked box and what is half-done), what is verified, next steps, key files, and gotchas. Where it goes:
    - `docs/story/YYMMDD-<title>/PLAN.md` exists: write it as that file's `## Paused` section, replacing any earlier one. Check off every box that passed its gate first.
    - Only `INTENT.md` exists: update its `Direction` and `Open questions` instead.
-   - Neither exists: save it in the scratchpad or `$TMPDIR` as `<slug>-resume.md`.
+   - Neither exists: save it as `.loegg/resume/<slug>.md` at the worktree root. Before the first write, apply Step 1 of `../action/repo-setup/SKILL.md` so git ignores it.
 
    When the note updates `PLAN.md` or `INTENT.md`, also update that story row's `Updated` date in `docs/INDEX.md` (if present), leaving `Started` and the `YYMMDD-` folder prefix unchanged. If a decision log exists (`../util/decision-log/SKILL.md`), add a row for the pause and point at the log instead of duplicating it.
 

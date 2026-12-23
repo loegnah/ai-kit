@@ -95,7 +95,7 @@ Pick the **1–2 smallest views** that make the key point immediately clear:
 
 7. **Target Code**: Short verbatim snippet when exact syntax or ordering is the point.
 
-8. **Dense Layout / Geometry / UI Preview**: Inline SVG (` ```svg `) or self-contained HTML artifact when Mermaid or text trees cannot express spatial layout.
+8. **Dense Layout / Geometry / UI Preview**: Inline SVG (` ```svg `) or self-contained HTML artifact when Mermaid or text trees cannot express spatial layout. Save an HTML file as `.loegg/show-me/<slug>.html` at the worktree root. Before the first write, apply Step 1 of `../repo-setup/SKILL.md` so git ignores it.
 
 ## Execution Steps
 

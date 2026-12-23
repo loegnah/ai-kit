@@ -40,9 +40,9 @@ A run is one agent conversation, including its later turns and any summary of it
 
 ## Where it lives
 
-- Default: a working artifact, not committed. Use `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once, and keep it out of git.
-- Commit it only when the work is ambitious enough that a reviewer needs the trail to trust the result.
-- A playbook may name its own path (for example `hillclimb.md`); the format stays the same.
+- Default: `.loegg/audit/<task-slug>.tsv` from the root of the current worktree (`git rev-parse --show-toplevel`), one file per effort, never committed.
+- Before the first write, run `git check-ignore -q .loegg/audit/probe.tsv`. If it does not exit 0, apply Step 1 of `../../action/repo-setup/SKILL.md` (append `.loegg/` to `.gitignore`) and say so in the reply.
+- Commit it only when the work is ambitious enough that a reviewer needs the trail to trust the result. Copy it out of `.loegg/` to a tracked path first.
 
 ## Rules
 
@@ -74,4 +74,4 @@ Every reply for a run that produced a trail puts an **Attention** block in its c
 
 ## Reading the trail
 
-Read top to bottom, follow evidence pointers, spot-check. `column -s$'\t' -t decisions.tsv` renders it in a terminal; GitHub renders a committed TSV as a table.
+Read top to bottom, follow evidence pointers, spot-check. `column -s$'\t' -t .loegg/audit/<task-slug>.tsv` renders it in a terminal; GitHub renders a committed TSV as a table.

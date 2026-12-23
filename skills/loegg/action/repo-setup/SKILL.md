@@ -6,13 +6,27 @@ Work at the root of the current worktree (`git rev-parse --show-toplevel`). Stop
 
 ## Step 1. Ignore `.loegg/`
 
-`.loegg/` holds worktree-local scratch data that is never committed and may be deleted at any time (`../memo/SKILL.md` writes to `.loegg/memo/`).
+`.loegg/` at the worktree root holds every temporary file loegg keeps: never committed, and safe to delete at any time. Each writer owns one folder:
+
+| Folder                  | Writer                                                         |
+| :---------------------- | :------------------------------------------------------------- |
+| `.loegg/memo/`          | `../memo/SKILL.md`                                             |
+| `.loegg/audit/`         | `../../util/decision-log/SKILL.md`                             |
+| `.loegg/resume/`        | `../../playbooks/pause-safely.md`                              |
+| `.loegg/prototype/`     | `../../playbooks/prototype.md`                                 |
+| `.loegg/architect/`     | `../architect/SKILL.md`                                        |
+| `.loegg/statechart/`    | `../statechart/SKILL.md`                                       |
+| `.loegg/archify/`       | `../archify/SKILL.md`                                          |
+| `.loegg/show-me/`       | `../show-me/SKILL.md`                                          |
+| `.loegg/orchestration/` | session briefs and patches (`../../references/orchestration/`) |
+
+Every writer applies this step before its first write and names any `.gitignore` change in its reply. Outside a git repository, use `.loegg/` in the working directory and skip this step.
 
 1. If `git check-ignore -q .loegg/memo/probe.md` exits 0, an existing rule already covers it. Skip this step.
 2. Otherwise append to the root `.gitignore`, creating the file if needed:
 
    ```gitignore
-   # loegg worktree-local scratch (memo); never committed
+   # loegg worktree-local scratch; never committed
    .loegg/
    ```
 

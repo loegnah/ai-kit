@@ -11,7 +11,7 @@ Run the bundled TLA+ model checker and show the Mermaid statechart and rule-viol
 
 ## Run
 
-Resolve paths before running. Keep the spec, config, any generated view, per-run temp directory, and output inside the target repository; do not follow those paths outside it. Create the per-run temp directory and use a new or empty output directory. Always pass the resolved `TLA2TOOLS` and `JAVA` paths so the checker cannot enter its automatic install path. From the repository root on POSIX:
+Resolve paths before running. Leave a spec or config the user supplied where it is. Put everything this action creates (derived spec and config, generated view, per-run temp directory, output) in `.loegg/statechart/<slug>/` at the target repository's root, and do not follow those paths outside it. Before the first write, apply Step 1 of `../repo-setup/SKILL.md` so git ignores it. Create the per-run temp directory and use a new or empty output directory. Always pass the resolved `TLA2TOOLS` and `JAVA` paths so the checker cannot enter its automatic install path. From the repository root on POSIX:
 
 ```sh
 TLA2TOOLS="$jar" JAVA="$java" MISE_OFFLINE=true MISE_AUTO_INSTALL=false \

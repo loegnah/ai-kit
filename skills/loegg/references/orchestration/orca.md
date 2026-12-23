@@ -4,14 +4,14 @@ Read this when the session's orchestration skill is Orca's. That skill owns the 
 
 ## Start a session
 
-Write the brief to a file, starting with the `worker.md` and `references/roles/<role>.md` lines from `### Delegation Rules` in `../../SKILL.md`, then:
+Write the brief to `.loegg/orchestration/<task-slug>/brief-<role>.md` at your worktree root (one file per session), starting with the `worker.md` and `references/roles/<role>.md` lines from `### Delegation Rules` in `../../SKILL.md`, then the task. Apply Step 1 of `../../action/repo-setup/SKILL.md` before the first write so git ignores it. Pass absolute paths, because a worker in another worktree has its own `.loegg/`:
 
 ```sh
 orca orchestration worker-start --environment local --spec-file <brief> --task-title "<role>: <task>" --worktree current --agent <agent> --model <model> --effort <effort>
 ```
 
 - The user chose the models in `config.json`, so always pass `--model`, even where the Orca skill says to add it only when the user named one.
-- Use `--worktree current` for read-only roles and a single writer. Use `--worktree new-child --name <short-name>` for each concurrent writer. The new worktree starts without your uncommitted changes. When the task depends on them, save them first to a patch file outside the repository (`git diff --binary HEAD`, plus copies of the untracked files), and make the first step of the brief to apply it; do not write into a worker's worktree yourself.
+- Use `--worktree current` for read-only roles and a single writer. Use `--worktree new-child --name <short-name>` for each concurrent writer. The new worktree starts without your uncommitted changes. When the task depends on them, save them first to a patch file in the same `.loegg/orchestration/<task-slug>/` folder (`git diff --binary HEAD`, plus copies of the untracked files), and make the first step of the brief to apply it; do not write into a worker's worktree yourself.
 - Omit `--effort` when the config entry has none. Never pass `--effort` without `--model`, or either one with `--terminal`.
 
 | Config key    | `--agent`     | `--model`                                                                                                                                               |
