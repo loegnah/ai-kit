@@ -8,7 +8,7 @@ Swap in the real paths, symptoms, and done checks. Informal Korean or English bo
 - `/loegg reframe <만들려는 것 설명>` (expert terms and neighboring fields, then the description rewritten in them)
 - `/loegg how <subsystem>. 그다음 why로 최근에 왜 깨졌는지 찾아줘.`
 - `/loegg why <symptom>. 아는 것, 사용한 근거, 가설을 정리해줘. 코드는 아직 바꾸지 마.`
-- `/loegg analyze <bug or question> 다각도로` (independent read-only runners, main agent fact-checks)
+- `/loegg analyze <bug or question> 다각도로` (independent sessions on different models, main agent fact-checks)
 - `/loegg teach <change>. 왜 <other way>가 아니라 이렇게 했는지, 무엇을 트레이드오프했는지.`
 - `/loegg recall <topic> 최근 7일` or `/loegg recall 이전 세션 이어서 해줘. 끝난 건 다시 하지 마.`
 
@@ -18,7 +18,7 @@ Swap in the real paths, symptoms, and done checks. Informal Korean or English bo
 - Bug with a cheap test: `/loegg <bug>. 실패하는 테스트 먼저 쓰고 실패 이유 확인한 다음 고쳐줘.`
 - Feature: `/loegg <behavior> 추가해줘. <current output>은 그대로 유지돼야 해. 둘 다 검증해.`
 - Refactor: `/loegg <code>를 한 모듈로 모아줘. 동작 변화 없음. 현재 출력 먼저 기록하고 이후 동일함을 증명해.`
-- Simplify: `/loegg simplify` (recent changes, refactorer subagent) or `/loegg simplify fast <path>` (main agent).
+- Simplify: `/loegg simplify` (recent changes, refactorer session) or `/loegg simplify fast <path>` (main agent).
 - Perf: `/loegg <operation>이 <fixture>에서 <time> 걸려. 측정해서 원인 고치고 전후 수치 보여줘.`
 
 ## Design and plan

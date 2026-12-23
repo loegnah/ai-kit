@@ -8,7 +8,7 @@ tools:
   - search_web
 subagent: true
 mainAgent: false
-model: inherit
+model: flash
 commandExecutionPolicy: sandbox
 ---
 

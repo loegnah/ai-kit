@@ -56,8 +56,8 @@ Every retained finding must cite a concrete `file:line` (or route + DOM selector
 
 ## Step 4. Choose Audit Depth
 
-- **Default**: Run directly in the main agent without spawning subagents.
-- **Deep / multi-angle**: When the user asks for depth ("다각도로", "다양한 관점", "심층", "심화", "빡세게", "깊게", `arena`), run `../../util/arena/SKILL.md` in read-only Review mode using **`review runners`** (configured via `../global-setup/SKILL.md`). Verify every retained finding against the actual files or rendered surface in the main agent and deduplicate.
+- **Default**: Run directly in the main agent without delegating.
+- **Deep / multi-angle**: When the user asks for depth ("다각도로", "다양한 관점", "심층", "심화", "빡세게", "깊게", `arena`), run `../../util/arena/SKILL.md` in read-only Review mode with `reviewer` sessions. Verify every retained finding against the actual files or rendered surface in the main agent and deduplicate.
 
 ## Step 5. Deliver Report
 

@@ -12,24 +12,22 @@
 
 ### Concept mapping
 
-| Source concept                                                                 | loegg equivalent                                                                                                |
-| :----------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
-| pstack `poteto-mode` (entry point, subagent rules)                             | `SKILL.md` `## Execution Mode & Subagents`, `action/global-setup/SKILL.md`                                      |
-| pstack `poteto-mode/worker.md`                                                 | `worker.md`                                                                                                     |
-| pstack `principle-<name>` leaf skills                                          | The entry of that name in `references/principles.md` (trigger also in `SKILL.md` `## Principles`)               |
-| pstack `encode-lessons-in-structure`                                           | `**Encode Lessons in Structure**` in `references/principles.md`; `action/correct/SKILL.md` for a repo-wide pass |
-| pstack `unslop` (reply prose)                                                  | `SKILL.md` `## Writing the reply`                                                                               |
-| pstack `no-comments`                                                           | `SKILL.md` `## Comments`                                                                                        |
-| pstack `in-your-own-words`                                                     | Restate the goal directly (first Non-negotiables trigger); `action/grill/SKILL.md` for open decisions           |
-| pstack `arena` phases                                                          | `util/arena/SKILL.md` Phase 1-5                                                                                 |
-| pstack `show-me-your-work` (decision log, `log.sh`)                            | `util/decision-log/SKILL.md`                                                                                    |
-| pstack `session-pickup` playbook                                               | `action/recall/SKILL.md` `## Session pickup`                                                                    |
-| pstack `setup-pstack` / `pstack-models` model IDs, `~/.agents/loegg/models.md` | Harness agent roles per `action/global-setup/SKILL.md`; no per-call model strings                               |
-| Cursor `Task` subagent spawns                                                  | The harness's subagent tool, following `## Subagent Rules`                                                      |
-| Image or diagram generation tools                                              | `action/show-me/SKILL.md` (inline views or Archify)                                                             |
-| `docs/story/*/STORY.md`                                                        | `INTENT.md` / `PLAN.md` / `REVIEW.md` per `action/doc/SKILL.md`                                                 |
-
-`~/.agents/loegg/models.md` is legacy: `action/global-setup/SKILL.md` says not to use it, but `util/arena`, `util/decision-log`, and several actions still name it. Do not copy new references to it; map them to harness roles.
+| Source concept                                      | loegg equivalent                                                                                                |
+| :-------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
+| pstack `poteto-mode` (entry point, subagent rules)  | `SKILL.md` `## Execution Mode & Subagents`, `action/global-setup/SKILL.md`                                      |
+| pstack `poteto-mode/worker.md`                      | `worker.md`                                                                                                     |
+| pstack `principle-<name>` leaf skills               | The entry of that name in `references/principles.md` (trigger also in `SKILL.md` `## Principles`)               |
+| pstack `encode-lessons-in-structure`                | `**Encode Lessons in Structure**` in `references/principles.md`; `action/correct/SKILL.md` for a repo-wide pass |
+| pstack `unslop` (reply prose)                       | `SKILL.md` `## Writing the reply`                                                                               |
+| pstack `no-comments`                                | `SKILL.md` `## Comments`                                                                                        |
+| pstack `in-your-own-words`                          | Restate the goal directly (first Non-negotiables trigger); `action/grill/SKILL.md` for open decisions           |
+| pstack `arena` phases                               | `util/arena/SKILL.md` Phase 1-5                                                                                 |
+| pstack `show-me-your-work` (decision log, `log.sh`) | `util/decision-log/SKILL.md`                                                                                    |
+| pstack `session-pickup` playbook                    | `action/recall/SKILL.md` `## Session pickup`                                                                    |
+| pstack `setup-pstack` / `pstack-models` model IDs   | Per-role `model` and `effort` in `~/loegnah/ai-kit/loegg/config.json`, set by `action/global-setup/SKILL.md`    |
+| Cursor `Task` subagent spawns                       | A `scout` or `analyst` subagent, or a new session for any other role (`SKILL.md` `### Subagent or Session`)     |
+| Image or diagram generation tools                   | `action/show-me/SKILL.md` (inline views or Archify)                                                             |
+| `docs/story/*/STORY.md`                             | `INTENT.md` / `PLAN.md` / `REVIEW.md` per `action/doc/SKILL.md`                                                 |
 
 ## Port code (vendor/)
 

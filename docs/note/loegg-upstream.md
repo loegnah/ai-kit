@@ -66,7 +66,7 @@
 
 ### 자체 작성
 
-`action/analyze`, `action/archify/SKILL.md`, `action/doc/SKILL.md`, `action/doc-doctor`, `action/help`, `action/memo`, `action/repo-setup`, `action/review`, `action/global-setup`(`agents/` 포함), `action/show-me`, `action/simplify`(`dev-lgnh`의 자체 `simplify`에서 옮김), `action/statechart/SKILL.md`, `mode/`, `references/report-headings.md`, `SKILL.md`의 `Autonomy`, `Execution Mode & Subagents`, `Writing the reply`.
+`action/analyze`, `action/archify/SKILL.md`, `action/doc/SKILL.md`, `action/doc-doctor`, `action/help`, `action/memo`, `action/repo-setup`, `action/review`, `action/global-setup`(`agents/` 포함), `action/show-me`, `action/simplify`(`dev-lgnh`의 자체 `simplify`에서 옮김), `action/statechart/SKILL.md`, `mode/`, `references/report-headings.md`, `references/roles/`, `references/orchestration/`, `SKILL.md`의 `Autonomy`, `Execution Mode & Subagents`, `Writing the reply`.
 
 ## Gotchas / Caveats
 

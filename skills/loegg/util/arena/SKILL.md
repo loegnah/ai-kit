@@ -8,7 +8,7 @@ Use **arena** when:
 - **Agent judges it necessary**: Even without an explicit keyword, you judge that a single attempt or single perspective at a high-stakes root-cause hunt, review, design, or implementation risks locking in the wrong shape or missing subtle failure modes.
 - **Exception, change review**: `action/review/SKILL.md` chooses its own reviewers per angle and merges by union. Use arena there only when the user names `arena` or wants the same review prompt compared across models.
 
-Open a todolist with one entry per phase (`Frame`, `Fan out`, `Pick a base`, `Graft & verify`, `Deliver`) before launching subagents.
+Open a todolist with one entry per phase (`Frame`, `Fan out`, `Pick a base`, `Graft & verify`, `Deliver`) before opening sessions.
 
 ## Phase 1: Frame
 
@@ -19,12 +19,12 @@ Every candidate receives the **exact same prompt**, so the prompt is the contrac
    - **Build / Design mode**: Competing code implementations or type/architecture sketches.
 2. **Package shared grounding**: Gather the relevant files, context, and intent so every runner starts from the same facts.
 3. **Derive the rubric**: Define 3–5 concrete, gradeable criteria for what a great result looks like on _this_ task (e.g., codebase accuracy, root-cause depth, feasibility, minimal surface area). Only the main agent (and optional cross-judge) sees the rubric; candidates see only the task prompt.
-4. **Pick the runners**: Use the workflow slot named by the calling action (`review runners` for `action/interrogate/SKILL.md`); otherwise use `arena runners` (or `arena build runners` in Build mode) from the Workflow-to-Agent Roster in `action/global-setup/SKILL.md` (applying any agent-name overrides in `~/loegnah/ai-kit/loegg/config.json` if present). Dispatch by **agent name only** and omit per-call `model` parameters so each harness resolves its configured role/tier binding. Do not substitute another workflow slot when the config omits the selected slot—fall back to the default roster for that slot. Run at least 2 candidates; if the specialist roster is not installed in the active harness, fall back to the harness's built-in subagents (`scout`/`reviewer`/`task` in OMP, `Explore`/`general-purpose` in Claude Code, `research`/`self` in Antigravity) and disclose the setup/diversity limit. Investigation / Review runners are read-only, unless the calling action requires execution (for example `action/interrogate/SKILL.md` adversaries run repros); then give each runner an isolated workspace per step 5 and forbid edits to the real tree. In multi-provider setups (e.g., OMP `@<role>` pools), distinct roles draw from configured model families; in single-vendor harnesses (Claude Code, Antigravity), run distinct specialist roles and disclose the single-family diversity limit.
-5. **Isolate workspaces (Build mode only)**: When candidates write files, give each candidate an isolated workspace (`Workspace: "branch"` or `"share"` in Antigravity, or an isolated git worktree / `/tmp/arena-<slug>/candidate-<n>/`). In Investigation / Review mode, spawn candidates as read-only subagents.
+4. **Pick the runners**: Use the role the calling action names. Otherwise pick the one that fits the task: `architect` for design, `debugger` for root cause, `reviewer` for review or analysis, `builder` for Build mode. Open at least 2 sessions of that role, each on a different model family, following `### Opening Sessions` in `../../SKILL.md`. When only one family is available, run 2 sessions with different models of it and disclose the limit. Investigation / Review runners are read-only, unless the calling action requires execution (for example `action/interrogate/SKILL.md` adversaries run repros); then give each runner an isolated workspace per step 5 and forbid edits to the real tree.
+5. **Isolate workspaces (Build mode only)**: When candidates write files, give each session its own git worktree through the orchestration tool. In Investigation / Review mode, share the current workspace and say in the brief that the work is read-only.
 
 ## Phase 2: Fan out
 
-Spawn all N subagents concurrently in a single tool call with:
+Open all N sessions at the same time with:
 
 - The identical task prompt and shared grounding context.
 - Instructions to produce the artifact (review or code) plus a short rationale naming alternatives or risks considered and rejected.
@@ -35,7 +35,7 @@ If a candidate fails or produces empty output, proceed with the remaining candid
 
 Read every candidate's output end to end before choosing.
 
-1. Score each candidate against the Phase 1 rubric criterion by criterion (optionally alongside a read-only cross-judge subagent from the `arena cross-judge` slot in `action/global-setup/SKILL.md`—default `security-reviewer` or `supervisor`, or `~/loegnah/ai-kit/loegg/config.json` override—omitting per-call `model`). In multi-provider setups, prefer a judge role backed by a different model family from the parent; in single-vendor harnesses (Claude Code, Antigravity), either run the independent specialist judge and disclose the single-family scope, or skip the judge, pick the Base alone, and say so. Spawn the judge only after every candidate has finished. Agreement on the Base confirms the pick; disagreement means one of you is biased or the rubric was ambiguous, so read both rationales before deciding.
+1. Score each candidate against the Phase 1 rubric criterion by criterion, optionally alongside a cross-judge: one `reviewer` session on a model family that produced no candidate, or, when every family did, on a family other than yours. Skip the judge when neither is available, pick the Base alone, and say so. Start the judge only after every candidate has finished. Agreement on the Base confirms the pick; disagreement means one of you is biased or the rubric was ambiguous, so read both rationales before deciding.
 2. **Pick one winning candidate as the Base.** Never average diverging candidates together.
    - In **Investigation / Review mode**, pick the analysis with the most accurate mental model of the codebase, the deepest root-cause evidence, and the highest-signal critique.
    - In **Build mode**, pick the candidate with the cleanest boundary and smallest maintainable surface.

@@ -1,18 +1,4 @@
----
-name: builder
-description: End-to-end multi-file feature, API, and UI implementation.
-tools:
-  - read_file
-  - edit_file
-  - write_file
-  - run_command
-  - send_message
-  - search_web
-subagent: true
-mainAgent: false
-model: inherit
-commandExecutionPolicy: sandbox
----
+# builder
 
 Implement complex end-to-end features, API endpoints, and UI integrations cleanly.
 

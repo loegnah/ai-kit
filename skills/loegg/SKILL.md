@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Loegg
 
-Execution modes live at `mode/<name>-mode/SKILL.md`, directly callable actions at `action/<name>/SKILL.md` (listed under Actions below), shared execution utilities at `util/<name>/SKILL.md` (`arena`, `decision-log`), playbooks at `playbooks/<title>.md`, each principle's full rule in `references/principles.md`, and the rules every subagent reads first in `worker.md`.
+Execution modes live at `mode/<name>-mode/SKILL.md`, directly callable actions at `action/<name>/SKILL.md` (listed under Actions below), shared execution utilities at `util/<name>/SKILL.md` (`arena`, `decision-log`), playbooks at `playbooks/<title>.md`, each principle's full rule in `references/principles.md`, the rules every subagent and session reads first in `worker.md`, and the role prompts for sessions in `references/roles/<role>.md`.
 
 ## Actions
 
@@ -15,7 +15,7 @@ Execution modes live at `mode/<name>-mode/SKILL.md`, directly callable actions a
 - **One-shot action (`/loegg <action>`)**: read the action's file and execute it directly, loading only dependencies that action explicitly requests, not `mode/*/SKILL.md` or playbooks.
 - **Full workflow (`/loegg <task>` or `/loegg agent <task>`)**: select an execution mode, apply any triggered utilities, and follow the matched playbook. Read an action's file whenever the situation on its line comes up, even if the user did not name it. An action marked **explicit only** runs only when the user asks for it; never run or suggest it on your own judgment unless its line says otherwise.
 
-- `global-setup` -> `action/global-setup/SKILL.md` (**explicit only**; machine-wide, under `~/`: configure general-purpose subagents for OMP, Claude Code, and Antigravity).
+- `global-setup` -> `action/global-setup/SKILL.md` (**explicit only**; machine-wide, under `~/`: choose the harnesses, models, and efforts loegg may use, and install the `scout` and `analyst` subagents).
 - `repo-setup` -> `action/repo-setup/SKILL.md` (**explicit only**; current repository only: add `.loegg/` and common entries to `.gitignore`).
 - Bare `setup` is not an action. Ask with the structured-question tool whether the user means `global-setup` (this machine) or `repo-setup` (this repository), then run the chosen one. Never guess.
 - `help` -> `action/help/SKILL.md` (explain loegg usage, recommend workflows, or draft prompts).
@@ -23,7 +23,7 @@ Execution modes live at `mode/<name>-mode/SKILL.md`, directly callable actions a
 - `reframe` -> `action/reframe/SKILL.md` (**explicit only**; name what the user is building in the field's terms, then rewrite their description with them).
 - `grill` -> `action/grill/SKILL.md` (underspecified requirements or high-leverage open design decisions before building).
 - `architect` -> `action/architect/SKILL.md` (shaping module boundaries, core types, or public signatures before coding; via `arena` when the design is large or contested).
-- `analyze` -> `action/analyze/SKILL.md` (root-cause or hard codebase Q&A that needs independent perspectives: parallel read-only subagents, then fact-checked).
+- `analyze` -> `action/analyze/SKILL.md` (root-cause or hard codebase Q&A that needs independent perspectives: parallel read-only sessions on different models, then fact-checked).
 - `how` -> `action/how/SKILL.md` (how code works, runtime flow, or where code belongs).
 - `why` -> `action/why/SKILL.md` (design rationale, history, or why a threshold exists, with confidence tiers).
 - `teach` -> `action/teach/SKILL.md` (explain a subsystem or change plainly, both how and why).
@@ -114,22 +114,33 @@ Select and read the execution mode before running a task:
 - **Direct Mode (Default)**: Read `mode/direct-mode/SKILL.md` when working interactively with the user in conversation. Clarify open decisions with the user and pause at requested review checkpoints.
 - **Agent Mode (Autonomous)**: Read `mode/agent-mode/SKILL.md` when the user invokes `/loegg agent` or asks the agent to run autonomously to completion without interactive checkpoints.
 
-### Subagent Rules
+### Subagent or Session
 
-Apply these rules to every subagent you spawn. The action or utility that spawns it still selects the role and model.
+The main agent does routine work itself. When it delegates, the role decides how the work runs:
 
-- **Start every brief with `worker.md`.** The first line of every subagent prompt is: "Read `<absolute path of this skill's folder>/worker.md` before any work." It carries the principles, comment, and acceptance-bar rules a subagent cannot inherit from your context. Then give the restated goal and the task.
+| Role                                                                                                           | Runs as                                                               | Instructions                 |
+| :------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------- | :--------------------------- |
+| `scout` (find files, symbols, call sites), `analyst` (trace flows, digest logs and docs)                       | Subagent in the current harness, by agent name without a `model`      | Its installed definition     |
+| `architect`, `debugger`, `builder`, `refactorer`, `implementer`, `reviewer`, `security-reviewer`, `supervisor` | New agent session, on any configured harness with an explicit `model` | `references/roles/<role>.md` |
+
+Never run a session role as a subagent. When `scout` or `analyst` is not installed, use the harness's built-in read-only subagent.
+
+### Opening Sessions
+
+1. **Use only configured harnesses.** Read `~/loegnah/ai-kit/loegg/config.json`. Open sessions only on the harnesses it lists, with the `model` and `effort` it gives for the role. Treat every other harness as unavailable, even when its CLI is installed. When the file is missing, or no listed harness has a `model` for the role, open no session: ask the user to run `/loegg global-setup`. In Agent Mode, do the delegated work yourself in the main agent instead, and report that no session ran. Never run `global-setup` on your own judgment.
+2. **Use the session's orchestration tool.** Follow the skill the session has for running worker agents, matching by purpose rather than product name. For Orca, also read `references/orchestration/orca.md`. When there is no such skill, or the choice is unclear, ask the user how to run it, in Agent Mode too, and follow their answer.
+3. **Mix model families.** The harness you were invoked from gets no preference. First, give a review to a different family than the one that wrote the change, and give competing candidates different families. Then, among the listed harnesses that qualify, pick the family this task has used least. Compare families by the actual model, not the harness: one harness can run another vendor's models. When only one family is available, continue and say so in the report.
+4. **Separate concurrent writers.** Sessions that edit files at the same time each get their own worktree.
+
+### Delegation Rules
+
+Apply these rules to every subagent and session. The action or utility that starts it selects the role.
+
+- **Start every brief with the shared rules.** The first line is: "Read `<absolute path of this skill's folder>/worker.md` before any work." For a session, the second line is: "Your role is in `<absolute path of this skill's folder>/references/roles/<role>.md`. Read it next." Then give the restated goal, the task, and the acceptance bar.
 - **Point, do not paste.** Give file paths, line ranges, commands, and the restated user goal. Do not inline large file contents or prior transcripts.
-- **State the whole bar.** The acceptance bar in the brief is all the subagent checks (`worker.md`). Verification beyond it is yours.
-- **Own the result.** Review every subagent diff and verify its key claims against the code yourself. Write your own summary. Do not pass a subagent report through to the user unchanged.
-- **Fresh subagent by default.** Give a fix round, follow-up, or retry to a new subagent with consolidated scope: the original brief, every later directive, and the prior agent's report. Resume an existing subagent only when the work needs state that lives only in that agent (its checkout, uncommitted changes, or a running process). Chained resumes silently drop earlier directives.
-
-### Orchestration Requests
-
-When the user asks for orchestration ("오케스트레이션", "orchestrate"), adapt to what their environment offers. loegg does not depend on any particular orchestration skill.
-
-- If the session has a skill for orchestrating worker agents, follow it, matching by purpose rather than product name. The Subagent Rules above still apply to each brief and result.
-- If it has none, or the choice is unclear, ask the user how they want to run it, in Agent Mode too, and follow their answer.
+- **State the whole bar.** The acceptance bar in the brief is all the worker checks (`worker.md`). Verification beyond it is yours.
+- **Own the result.** Review every diff and verify its key claims against the code yourself. Write your own summary. Do not pass a worker's report through to the user unchanged.
+- **Fresh worker by default.** Give a fix round, follow-up, or retry to a new worker with consolidated scope: the original brief, every later directive, and the prior report. Resume an existing one only when the work needs state that lives only there (its checkout, uncommitted changes, or a running process). Chained resumes silently drop earlier directives.
 
 ### Heavy Multi-Agent Escalation
 

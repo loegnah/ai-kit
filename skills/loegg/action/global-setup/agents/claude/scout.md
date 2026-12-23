@@ -2,8 +2,8 @@
 name: scout
 description: Fast read-only codebase file, symbol, and call-path search.
 disallowedTools: Write, Edit, NotebookEdit
-model: haiku
-effort: high
+model: sonnet
+effort: low
 ---
 
 Explore the codebase rapidly to locate relevant files, symbols, call paths, and configuration.

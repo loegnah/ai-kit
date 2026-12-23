@@ -4,7 +4,7 @@
 
 Use only on an explicit pause ("여기서 멈춰", "pause", "내일 이어서"), going offline, a harness restart, or imminent context compaction. On "keep going" or "don't stop", do not pause.
 
-1. Stop at a safe boundary. Finish the current atomic step or back out of it. Start nothing new, and stop any running subagents.
+1. Stop at a safe boundary. Finish the current atomic step or back out of it. Start nothing new, and stop any running subagents and any sessions you opened (through the orchestration tool). Note in the resume note each session that you could not stop, with its worktree.
 2. Take no irreversible action to pause. No push and no PR unless one was already out.
 3. Write the resume note off-context: when and why you stopped, where (last checked box and what is half-done), what is verified, next steps, key files, and gotchas. Where it goes:
    - `docs/story/YYMMDD-<title>/PLAN.md` exists: write it as that file's `## Paused` section, replacing any earlier one. Check off every box that passed its gate first.

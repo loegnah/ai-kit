@@ -12,22 +12,22 @@ Answer questions about **loegg** and draft prompts the user can copy and send.
 - **Execution Modes (`mode/`)** — internal loop posture (not called directly as standalone skills):
   - **Direct Mode (Default)**: `../../mode/direct-mode/SKILL.md` — interactive mode where the user collaborates turn-by-turn with the agent.
   - **Agent Mode (Autonomous)**: `../../mode/agent-mode/SKILL.md` — autonomous mode where the agent resolves forks and drives the task to completion on its own (invoked via `/loegg agent <task>`).
-- **Principles and subagents**: `../../SKILL.md` names each principle and when it applies; `../../references/principles.md` holds the full rules. Every subagent reads `../../worker.md` first.
-- **Orchestration**: Ask for "오케스트레이션" in a task and loegg follows the orchestration skill available in the session; when there is none, it asks how to proceed.
+- **Principles and subagents**: `../../SKILL.md` names each principle and when it applies; `../../references/principles.md` holds the full rules. Every subagent and session reads `../../worker.md` first; role prompts for sessions are in `../../references/roles/`.
+- **Delegation**: `scout` and `analyst` run as subagents. Every other role runs in a new agent session on the harnesses chosen in `/loegg global-setup`, mixing model families. loegg follows the orchestration skill available in the session; when there is none, it asks how to proceed.
 - **Completion order**: File-changing workflows finish with implementation -> verification -> read-only review -> final report.
 
 ## Directly Callable Actions (`action/`)
 
 Can be invoked one-shot via `/loegg <action>` or triggered during a workflow:
 
-- **`global-setup`** (`../global-setup/SKILL.md`): Machine-wide setup. Configure general-purpose specialist subagents from `global-setup/agents/{omp,claude,antigravity}/*.md`—`@<role>` routing in OMP (`~/.omp/agent/`), `opus`/`sonnet`/`haiku` + `effort` subagents in Claude Code (`~/.claude/agents/`), and `pro`/`inherit`/`flash` subagents in Antigravity (`~/.gemini/config/agents/`) (`/loegg global-setup`).
+- **`global-setup`** (`../global-setup/SKILL.md`): Machine-wide setup. Choose the harnesses loegg may open sessions on and the model and effort per role, saved to `~/loegnah/ai-kit/loegg/config.json`, and install the `scout` and `analyst` subagents (`/loegg global-setup`).
 - **`repo-setup`** (`../repo-setup/SKILL.md`): Setup for the current repository only. Bring it to loegg's baseline: append `.loegg/` and the detected stack's common entries to `.gitignore`, never rewriting existing lines (`/loegg repo-setup`). A bare `/loegg setup` asks which of the two you mean.
 - **`help`** (`help/SKILL.md`): Explain loegg usage and suggest prompts (`/loegg help`).
 - **`sharpen`** (`sharpen/SKILL.md`): Rewrite a prompt deeper, not bigger (professional's extras, raw material, methods, outside check) and return it without doing the task (`/loegg sharpen <prompt>`).
 - **`reframe`** (`reframe/SKILL.md`): Teach the expert words for what the user is building, with terms borrowed from neighboring fields and every cited source checked, then rewrite their description with them (`/loegg reframe <description>`).
 - **`grill`** (`grill/SKILL.md`): Stress-test plans and resolve open design decisions in frontier rounds before building (`/loegg grill`).
 - **`architect`** (`architect/SKILL.md`): Sketch caller usage, types, signatures, and module boundaries before writing implementation code, comparing two candidate shapes, via `arena` when the design is large or contested (`/loegg architect [target]`).
-- **`analyze`** (`analyze/SKILL.md`): Ask multiple read-only subagents the exact same bug-cause or codebase analysis question in parallel, then have the main agent fact-check and synthesize a single answer (`/loegg analyze <question>`).
+- **`analyze`** (`analyze/SKILL.md`): Ask multiple read-only sessions on different model families the exact same bug-cause or codebase analysis question in parallel, then have the main agent fact-check and synthesize a single answer (`/loegg analyze <question>`).
 - **`how`** (`how/SKILL.md`): Explain how code or a subsystem works (`/loegg how <question>`).
 - **`why`** (`why/SKILL.md`): Investigate historical motivation and design rationale across git, PRs, issues, docs, and MCPs with strict confidence tiers (`/loegg why <question>`).
 - **`teach`** (`teach/SKILL.md`): Explain how and why a subsystem works (`/loegg teach <topic>`).
@@ -43,9 +43,8 @@ Can be invoked one-shot via `/loegg <action>` or triggered during a workflow:
 - **`skill`** (`skill/SKILL.md`): Create, capture from the current session, or update a project workflow skill following Agent Skills conventions; checks existing skills first to update before creating (`/loegg skill [name or topic]`).
 - **`correct`** (`correct/SKILL.md`): Find mistakes agents keep repeating in this repo and make each one impossible through architecture, types, lint, or tests (`/loegg correct`).
 - **`review`** (`review/SKILL.md`): Review current staged, unstaged, and non-ignored new files without editing (`/loegg review`). For independent reviews, use `/loegg review 깊게`; the agent picks how many reviewers and which angles each covers, then merges verified findings. An explicit file or comparison range overrides the default scope.
-- **`simplify`** (`simplify/SKILL.md`): Simplify recently changed code without behavior change; `refactorer` subagent by default, main agent with `fast` (`/loegg simplify [fast] [scope]`).
+- **`simplify`** (`simplify/SKILL.md`): Simplify recently changed code without behavior change; `refactorer` session by default, main agent with `fast` (`/loegg simplify [fast] [scope]`).
 - **`ui-audit`** (`ui-audit/SKILL.md`): Read-only UI, accessibility, state-completeness, and AI-slop audit of pages, components, or live URLs (`/loegg ui-audit [target]`).
-- **Review runners**: Customize `review runners` in `~/loegnah/ai-kit/loegg/config.json` via `/loegg global-setup` if you want different specialist agents than the default (`reviewer`, `security-reviewer`, `supervisor`). Ordinary review stays in the main agent; deep review uses the roster or harness built-in subagents when uninstalled.
 - **`doc`** (`doc/SKILL.md`): Distill reusable session knowledge into `docs/design/`, `docs/rule/`, `docs/guide/`, `docs/note/`, `docs/story/`, or `docs/GLOSSARY.md` (`/loegg doc [category]`; also accepts `docs`). Keeps `docs/INDEX.md`, the one index a reader opens instead of searching `docs/`.
 - **`doc-doctor`** (`doc-doctor/SKILL.md`): Diagnose an existing docs layout against the `doc` taxonomy (misplaced docs, folders outside it, missing `docs/INDEX.md`), propose a migration table, and apply it with every reference rewritten after approval (`/loegg doc-doctor [path]`; also accepts `docs-doctor`).
 

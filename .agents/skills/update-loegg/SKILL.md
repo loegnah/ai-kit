@@ -12,12 +12,12 @@ Edit `skills/loegg/` without breaking its dispatch, its self-containment, or its
 | Path                        | Role                                                                                                                                                                                 | Invoked                                          |
 | :-------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------- |
 | `SKILL.md`                  | Entry point: Actions, Non-negotiables, Principles (name and trigger only), Autonomy, Execution Mode & Subagents, Final Workflow Step: Review, Writing the reply, Comments, Playbooks | `/loegg`                                         |
-| `worker.md`                 | Rules every subagent reads first (principles pointer, acceptance bar, comments); keeps subagents from reading the whole `SKILL.md`                                                   | First line of every subagent brief               |
+| `worker.md`                 | Rules every subagent and session reads first (principles pointer, acceptance bar, comments); keeps subagents from reading the whole `SKILL.md`                                       | First line of every brief                        |
 | `action/<name>/SKILL.md`    | One-shot action; optional `references/`, `vendor/`, `agents/` next to it                                                                                                             | `/loegg <name>` or its situation in `## Actions` |
 | `mode/<name>-mode/SKILL.md` | Execution mode (`direct-mode`, `agent-mode`)                                                                                                                                         | Internal only                                    |
 | `util/<name>/SKILL.md`      | Shared utility (`arena`, `decision-log`); optional `scripts/`, `references/`                                                                                                         | Internal only                                    |
 | `playbooks/<title>.md`      | Full-task workflow, numbered steps copied verbatim into the todolist                                                                                                                 | Matched by `## Playbooks`                        |
-| `references/`               | Files the root `SKILL.md` reads (`principles.md`, `report-headings.md`)                                                                                                              | From `SKILL.md`                                  |
+| `references/`               | Files the root `SKILL.md` reads (`principles.md`, `report-headings.md`), session role prompts (`roles/`), and per-tool session notes (`orchestration/`)                              | From `SKILL.md`                                  |
 
 Outside the directory:
 
@@ -29,7 +29,7 @@ Outside the directory:
 
 ## 2. Hold the invariants
 
-- **MUST stay self-contained.** No file under `skills/loegg/` outside `vendor/` may tell the agent to read, run, or link to another runner (`*-lgnh`), its `catalog/`, or any external or global skill. Naming an upstream only as attribution ("upstream pstack `statechart` 0.15.50") is allowed. Port instructions into loegg files; copy scripts, data, and license into `action/<name>/vendor/`.
+- **MUST stay self-contained.** No file under `skills/loegg/` outside `vendor/` may tell the agent to read, run, or link to another runner (`*-lgnh`), its `catalog/`, or any external or global skill. Naming an upstream only as attribution ("upstream pstack `statechart` 0.15.50") is allowed. One exception: loegg may follow the session's own skill for running worker agents when one is present, and must ask the user when none is (`references/orchestration/`). Port instructions into loegg files; copy scripts, data, and license into `action/<name>/vendor/`.
 - **NEVER remove `## Autonomy`, `## Writing the reply`, or `## Comments` from `SKILL.md`, and never replace them with a pointer elsewhere.** The user decided that loegg defines these itself.
 - **MUST keep `disable-model-invocation: true` in the root `SKILL.md` frontmatter.** loegg runs only when invoked.
 - **Write instructions in English.** User-facing language rules live in `## Writing the reply` and `references/report-headings.md`; actions that write documents (`doc`) apply `action/doc/references/korean-writing.md`.
@@ -53,7 +53,7 @@ Find your change type and do every step. Read [`references/history.md`](referenc
    ```
 
 3. If the action must never start on the agent's own judgment, begin the parenthesis with `**explicit only**;` (as `reframe` and `statechart` do). Write any exception to that rule in the same line (as `sharpen` does).
-4. If the action spawns subagents, pick their role from the Workflow-to-Agent Roster in `action/global-setup/SKILL.md` and name that slot in the action. Reuse an existing slot; add a new slot or a new template under `action/global-setup/agents/{omp,claude,antigravity}/` only when no role fits, and note that deploy copies the Claude templates to `~/.claude/agents/` and the Antigravity templates to `~/.gemini/config/agents/`.
+4. If the action delegates, name a role from `### Subagent or Session` in `SKILL.md`: `scout` or `analyst` runs as a subagent, every other role as a new session. For a new session role, add `references/roles/<role>.md` and its default models in `action/global-setup/SKILL.md`. Do not add subagent templates for it.
 5. In `action/help/SKILL.md`, add a Directly Callable Actions entry. Add a prompt to `action/help/references/recipes.md` when users need an example.
 6. Add a row to `docs/note/loegg-upstream.md` (section 4).
 7. Update `README.md`'s loegg line only if the action belongs in that short headline list.
@@ -83,7 +83,7 @@ Find your change type and do every step. Read [`references/history.md`](referenc
 
 ### Rename or remove anything
 
-1. Grep the old name and path across the whole repo (`rg -n --hidden -g '!.git' -g '!node_modules' '<old>'`), including bare-word mentions in `action/help/references/recipes.md`, `README.md`, and the global-setup roster. The check script sees only path-shaped references.
+1. Grep the old name and path across the whole repo (`rg -n --hidden -g '!.git' -g '!node_modules' '<old>'`), including bare-word mentions in `action/help/references/recipes.md`, `README.md`, and the global-setup role table. The check script sees only path-shaped references.
 2. Delete or rewrite every hit in the same change. A removed playbook or concept that is still named elsewhere sends the agent to a file that no longer exists.
 3. Remove or move the row in the upstream note.
 
@@ -131,7 +131,7 @@ Find the source of an unrecorded file with `git log --diff-filter=A --follow --f
    - that the upstream note covers every action, util, playbook, and `vendor/`, and that every `vendor/` has a license and an upstream line;
    - that `upstream.json` lists every `vendor/`, and that the note names every baseline and vendor commit.
 
-   Fix each finding as its `fix:` line says, then rerun until it passes. It does not check bare-word mentions, frontmatter, or the global-setup roster; review those by hand.
+   Fix each finding as its `fix:` line says, then rerun until it passes. It does not check bare-word mentions, frontmatter, or the global-setup role table; review those by hand.
 
 2. Run `bun run check` and fix every error. It runs `oxlint --fix` and `oxfmt` over the whole repo, so run `git status` before and after and make sure it rewrote only what you expect. If oxfmt reports `Operation not permitted` under `.agents/skills/`, a sandbox blocks writes there; rerun outside it with the user's approval.
 3. Reread your diff once: remove phase comments, dead text, and duplicated rules. Then read `skills/loegg/action/review/SKILL.md` and review the change read-only.
