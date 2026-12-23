@@ -6,10 +6,11 @@ import { parseArgs, styleText } from "node:util";
 import { $ } from "bun";
 
 import plugin from "../.claude-plugin/plugin.json";
+import { commitTargets, type CommitOutcome } from "./deploy-commit";
 
 const repoRoot = join(import.meta.dir, "..");
 const installedSkillsDir = join(homedir(), ".agents/skills");
-export const agentTargets = [
+const agentTargets = [
   {
     label: "claude-agent",
     sourceDir: join(repoRoot, "skills/loegg/action/global-setup/agents/claude"),
@@ -24,7 +25,7 @@ export const agentTargets = [
   },
 ];
 
-export const skillTargets = plugin.skills.map((skillPath) => ({
+const skillTargets = plugin.skills.map((skillPath) => ({
   skillName: basename(skillPath),
   source: join(repoRoot, skillPath),
   target: join(installedSkillsDir, basename(skillPath)),
@@ -32,6 +33,9 @@ export const skillTargets = plugin.skills.map((skillPath) => ({
 
 type ChangeKind = "create" | "update" | "delete";
 type Change = { kind: ChangeKind; path: string };
+type DeployResult =
+  | { status: "checked"; label: string; target: string; changes: Change[] }
+  | { status: "skipped"; label: string; reason: string };
 
 const changeStyles = {
   create: { symbol: "+", color: "green" },
@@ -105,63 +109,133 @@ function printChanged(label: string, target: string, changes: Change[], isDryRun
   }
 }
 
-function printSummary(
-  changedCount: number,
-  unchangedCount: number,
-  skippedCount: number,
-  isDryRun: boolean,
-) {
+function printCommitLine(color: "green" | "blue" | "yellow" | "red", text: string, detail = "") {
+  console.log(`      ${styleText(color, `● ${text}`)}${detail && `  ${styleText("dim", detail)}`}`);
+}
+
+function printError(error: string) {
+  for (const line of error.split("\n")) console.log(`        ${styleText("red", line)}`);
+}
+
+function printCommit(outcome: CommitOutcome, hasChanges: boolean) {
+  switch (outcome.status) {
+    case "not-in-repo":
+      if (hasChanges) printCommitLine("yellow", "not committed: not in a git repo");
+      return;
+    case "clean":
+      if (hasChanges) printCommitLine("yellow", "not committed: git sees no changes");
+      return;
+    case "pending":
+      printCommitLine("blue", "to commit");
+      return;
+    case "failed":
+      printCommitLine("red", "commit failed");
+      printError(outcome.error);
+      return;
+    case "committed":
+      printCommitLine("green", `commit ${outcome.rev}`, outcome.message);
+      printPush(outcome.push);
+  }
+}
+
+function printPush(push: Extract<CommitOutcome, { status: "committed" }>["push"]) {
+  switch (push.status) {
+    case "pushed":
+      printCommitLine("green", `pushed → ${push.upstream}`);
+      return;
+    case "no-upstream":
+      printCommitLine("yellow", "not pushed: no upstream branch");
+      return;
+    case "failed":
+      printCommitLine("red", "push failed");
+      printError(push.error);
+  }
+}
+
+function printResult(result: DeployResult, commits: Map<string, CommitOutcome>, isDryRun: boolean) {
+  if (result.status === "skipped") {
+    printSkipped(result.label, result.reason);
+    return;
+  }
+  const { label, target, changes } = result;
+  const hasChanges = changes.length > 0;
+  if (hasChanges) printChanged(label, target, changes, isDryRun);
+  else printUnchanged(label);
+  const commit = commits.get(target);
+  if (commit) printCommit(commit, hasChanges);
+}
+
+function printSummary(results: DeployResult[], isDryRun: boolean) {
+  const checked = results.filter((result) => result.status === "checked");
+  const changedCount = checked.filter(({ changes }) => changes.length > 0).length;
+  const skippedCount = results.length - checked.length;
   const changedLabel = isDryRun ? "to deploy" : "deployed";
   const parts = [
     styleText(changedCount > 0 ? ["bold", "green"] : "dim", `${changedCount} ${changedLabel}`),
-    styleText("dim", `${unchangedCount} up to date`),
+    styleText("dim", `${checked.length - changedCount} up to date`),
     styleText(skippedCount > 0 ? "yellow" : "dim", `${skippedCount} skipped`),
   ];
   console.log(`\n${parts.join(styleText("dim", " · "))}`);
 }
 
-if (import.meta.main) {
-  const { values } = parseArgs({ options: { "dry-run": { type: "boolean", default: false } } });
-  const isDryRun = values["dry-run"];
-  let changedCount = 0;
-  let unchangedCount = 0;
-  let skippedCount = 0;
+async function deploySkill(
+  { skillName, source, target }: (typeof skillTargets)[number],
+  isDryRun: boolean,
+): Promise<DeployResult> {
+  const changes = await findSkillChanges(source, target);
+  if (changes.length > 0 && !isDryRun) await $`rsync ${rsyncFlags} ${source}/ ${target}/`;
+  return { status: "checked", label: skillName, target, changes };
+}
 
+async function deployAgents(
+  { label, sourceDir, toolHome, targetDir }: (typeof agentTargets)[number],
+  isDryRun: boolean,
+): Promise<DeployResult> {
+  if (!existsSync(toolHome)) {
+    const reason = `${shortenHome(toolHome)} not found, nothing deployed here`;
+    return { status: "skipped", label, reason };
+  }
+  const changes = await findAgentChanges(sourceDir, targetDir);
+  if (changes.length > 0 && !isDryRun) {
+    await $`mkdir -p ${targetDir}`;
+    for (const { path } of changes) await $`cp ${join(sourceDir, path)} ${targetDir}/`;
+  }
+  return { status: "checked", label, target: targetDir, changes };
+}
+
+function hasCommitFailure(outcome: CommitOutcome) {
+  if (outcome.status === "failed") return true;
+  return outcome.status === "committed" && outcome.push.status === "failed";
+}
+
+if (import.meta.main) {
+  const { values } = parseArgs({
+    options: {
+      "dry-run": { type: "boolean", default: false },
+      commit: { type: "boolean", default: false },
+    },
+  });
+  const isDryRun = values["dry-run"];
   if (isDryRun) console.log(styleText(["bold", "blue"], "DRY RUN: nothing will be written"));
 
+  const skillResults: DeployResult[] = [];
+  for (const target of skillTargets) skillResults.push(await deploySkill(target, isDryRun));
+  const agentResults: DeployResult[] = [];
+  for (const target of agentTargets) agentResults.push(await deployAgents(target, isDryRun));
+  const results = [...skillResults, ...agentResults];
+
+  const deployedTargets = results
+    .filter((result) => result.status === "checked")
+    .map(({ target, changes }) => ({ path: target, hasChanges: changes.length > 0 }));
+  const commits = values.commit
+    ? await commitTargets(deployedTargets, isDryRun)
+    : new Map<string, CommitOutcome>();
+
   printSection("Skills");
-  for (const { skillName, source, target } of skillTargets) {
-    const changes = await findSkillChanges(source, target);
-    if (changes.length === 0) {
-      unchangedCount++;
-      printUnchanged(skillName);
-      continue;
-    }
-    if (!isDryRun) await $`rsync ${rsyncFlags} ${source}/ ${target}/`;
-    changedCount++;
-    printChanged(skillName, target, changes, isDryRun);
-  }
-
+  for (const result of skillResults) printResult(result, commits, isDryRun);
   printSection("Subagents");
-  for (const { label, sourceDir, toolHome, targetDir } of agentTargets) {
-    if (!existsSync(toolHome)) {
-      skippedCount++;
-      printSkipped(label, `${shortenHome(toolHome)} not found, nothing deployed here`);
-      continue;
-    }
-    const changes = await findAgentChanges(sourceDir, targetDir);
-    if (changes.length === 0) {
-      unchangedCount++;
-      printUnchanged(label);
-      continue;
-    }
-    if (!isDryRun) {
-      await $`mkdir -p ${targetDir}`;
-      for (const { path } of changes) await $`cp ${join(sourceDir, path)} ${targetDir}/`;
-    }
-    changedCount++;
-    printChanged(label, targetDir, changes, isDryRun);
-  }
+  for (const result of agentResults) printResult(result, commits, isDryRun);
+  printSummary(results, isDryRun);
 
-  printSummary(changedCount, unchangedCount, skippedCount, isDryRun);
+  if ([...commits.values()].some(hasCommitFailure)) process.exitCode = 1;
 }

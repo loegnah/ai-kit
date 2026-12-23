@@ -9,7 +9,7 @@
     "check": "oxlint --fix && oxfmt && tsc --noEmit",
     "deploy": "bun scripts/deploy.ts",
     "deploy:dry-run": "bun run deploy --dry-run",
-    "deploy:commit": "bun run deploy && bun scripts/deploy-commit.ts"
+    "deploy:commit": "bun run deploy --commit"
   },
   "devDependencies": {
     "@types/bun": "latest",
