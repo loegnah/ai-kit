@@ -8,6 +8,7 @@
     "upstream": "bun .agents/skills/update-loegg/scripts/upstream.ts",
     "check": "oxlint --fix && oxfmt && tsc --noEmit",
     "deploy": "bun scripts/deploy.ts",
+    "deploy:dry-run": "bun run deploy --dry-run",
     "deploy:commit": "bun run deploy && bun scripts/deploy-commit.ts"
   },
   "devDependencies": {
