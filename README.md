@@ -29,5 +29,8 @@ This kit integrates and adapts skills from the following open-source projects:
 - **[Hallmark](https://github.com/nutlope/hallmark)** (`@nutlope`)
   - Anti-AI-slop web UI design system, 50 material themes, browser render/static linter (`sloplint`), and redesign/audit workflows
   - Adapted into `skills/loegg/` (`ui-audit`)
+- **[improve](https://github.com/shadcn/improve)** (`@shadcn`), **[Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin)** (`@EveryInc`), **[Bug Hunter](https://github.com/codexstar69/bug-hunter)** (`@codexstar69`)
+  - Read-only codebase advice, grounded ideation with adversarial filtering, and refutation-based bug review
+  - Adapted into `skills/loegg/` (`propose`)
 
 The `*-lgnh` runners do not keep copies of external skills. loegg's originals are git clones in the gitignored `.upstream/` (`bun run .agents/skills/update-loegg/scripts/upstream.ts fetch`), and the original versions it last took are pinned in [`.agents/skills/update-loegg/upstream.json`](./.agents/skills/update-loegg/upstream.json). Which loegg file came from which original: [`docs/note/loegg-upstream.md`](./docs/note/loegg-upstream.md).

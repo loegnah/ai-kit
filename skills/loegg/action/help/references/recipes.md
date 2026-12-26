@@ -23,6 +23,7 @@ Swap in the real paths, symptoms, and done checks. Informal Korean or English bo
 
 ## Design and plan
 
+- `/loegg propose` (asks which scopes: refactoring, improvements, bug fixes, new features), or name them: `/loegg propose fix improve <path>`. Then pick by ID in the same session: `B1 고쳐줘`.
 - `/loegg <feature> 몇 가지 방식으로 프로토타입 만들어서 비교해줘.`
 - `/loegg architect <feature>. 열린 질문은 프로토타입으로 답하고, 구현 전에 설계 먼저 보여줘.`
 - `/loegg grill <plan>` (resolve open decisions in rounds before building)

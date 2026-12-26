@@ -2,7 +2,7 @@
 
 ## Context / Situation
 
-`skills/loegg/`는 다른 스킬을 읽거나 실행하지 않는다(`AGENTS.md`의 LOEGG SELF-CONTAINMENT). 외부 기능은 loegg 파일로 옮겨 쓴다. 스크립트·데이터는 액션 옆 `vendor/`에 복사하고 출처·버전을 그 액션의 `SKILL.md`에 적는다. 지침만 옮긴 파일에는 출처 기록이 없어서 이 노트가 전체 목록을 맡는다. 2026-12-14에 확인했다.
+`skills/loegg/`는 다른 스킬을 읽거나 실행하지 않는다(`AGENTS.md`의 LOEGG SELF-CONTAINMENT). 외부 기능은 loegg 파일로 옮겨 쓴다. 스크립트·데이터는 액션 옆 `vendor/`에 복사하고 출처·버전을 그 액션의 `SKILL.md`에 적는다. 지침만 옮긴 파일에는 출처 기록이 없어서 이 노트가 전체 목록을 맡는다. 2026-12-14에 확인했고, 2026-12-26에 `action/propose`와 그 원본 3개를 추가했다.
 
 외부 원본은 저장소에 두지 않는다. `bun run .agents/skills/update-loegg/scripts/upstream.ts fetch`가 저장소 루트의 `.upstream/<이름>/`(gitignore)에 원본을 git clone으로 받는다. `.upstream/`은 git에 남지 않으므로, 원본별로 "loegg가 마지막으로 반영한 버전"을 `.agents/skills/update-loegg/upstream.json`에 기록한다. 이 값이 있으면 어느 PC에서 받아도 `upstream.ts status`와 `upstream.ts log|diff`로 그 뒤에 원본이 바뀐 부분을 볼 수 있다.
 
@@ -29,14 +29,17 @@
 
 지침 파일 자체에는 출처 버전이 없다. 2026-12-14에 원본마다 이전 기준 이후의 변경을 읽고 필요한 부분을 옮긴 뒤, 기준을 그날 받은 원본 HEAD로 옮겼다. 이전 기준과 그 근거(옛 `dev-lgnh` catalog 스냅샷 대조, 이식 시점별 예외)는 이 노트와 `upstream.json`의 git 기록에 있다.
 
-| 원본        | 기준 버전 | 기준 커밋 | 근거                                                                                                                                                                                     |
-| :---------- | :-------- | :-------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| pstack      | 0.15.51   | `a1940ee` | 이식 원본의 변경을 모두 읽었다. `teach`, `blast-radius`, Explain the Number, `poteto-mode/worker.md`의 기준 규칙, `architect`의 `arena` 조건을 옮겼다. 나머지는 이미 같거나 범위 밖이다. |
-| mattpocock  | 1.3.2     | `dc4eb4d` | `grilling`의 종료 조건(모든 사실 조회)만 옮겼다. `writing-for-agents`는 바뀐 것이 없다.                                                                                                  |
-| superpowers | 7.1.0     | `522986d` | `writing-skills`의 `SKILL.md` 20,000바이트 상한을 `action/skill`에 옮겼다. `brainstorming`의 질문 기준은 `grill` 규칙 2에 한 줄로 반영했다.                                              |
-| hallmark    | 2.0.0     | `04977e1` | `skills/` 아래 변경이 없다.                                                                                                                                                              |
-| archify     | 3.3.5     | `9045d28` | 태그 `v3.3.5`. `vendor/`를 이 버전의 `archify.zip`으로 바꿨다.                                                                                                                           |
-| im-not-ai   | 2.5.4     | `06e8c3d` | C-13을 새로 넣고 A-21·C-10·E-2·F-5·H-1·H-4 처방을 고쳤다. `lexicon.json`에서 어휘 6묶음을 골랐다. 2026-11-05 이전 변경은 읽지 않았다.                                                    |
+| 원본                 | 기준 버전 | 기준 커밋 | 근거                                                                                                                                                                                     |
+| :------------------- | :-------- | :-------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| pstack               | 0.15.51   | `a1940ee` | 이식 원본의 변경을 모두 읽었다. `teach`, `blast-radius`, Explain the Number, `poteto-mode/worker.md`의 기준 규칙, `architect`의 `arena` 조건을 옮겼다. 나머지는 이미 같거나 범위 밖이다. |
+| mattpocock           | 1.3.2     | `dc4eb4d` | `grilling`의 종료 조건(모든 사실 조회)만 옮겼다. `writing-for-agents`는 바뀐 것이 없다.                                                                                                  |
+| superpowers          | 7.1.0     | `522986d` | `writing-skills`의 `SKILL.md` 20,000바이트 상한을 `action/skill`에 옮겼다. `brainstorming`의 질문 기준은 `grill` 규칙 2에 한 줄로 반영했다.                                              |
+| hallmark             | 2.0.0     | `04977e1` | `skills/` 아래 변경이 없다.                                                                                                                                                              |
+| archify              | 3.3.5     | `9045d28` | 태그 `v3.3.5`. `vendor/`를 이 버전의 `archify.zip`으로 바꿨다.                                                                                                                           |
+| im-not-ai            | 2.5.4     | `06e8c3d` | C-13을 새로 넣고 A-21·C-10·E-2·F-5·H-1·H-4 처방을 고쳤다. `lexicon.json`에서 어휘 6묶음을 골랐다. 2026-11-05 이전 변경은 읽지 않았다.                                                    |
+| shadcn-improve       | 1.0.0     | `cac56e1` | 2026-12-26에 `action/propose`로 옮겼다. `improve`의 `SKILL.md`와 `audit-playbook.md` 일부만 읽었다.                                                                                      |
+| compound-engineering | 3.42.0    | `87177b0` | 2026-12-26에 `action/propose`로 옮겼다. `ce-ideate`의 `SKILL.md`와 참조 문서 2개 일부만 읽었다.                                                                                          |
+| bug-hunter           | 3.2.1     | `b412f98` | 2026-12-26에 `action/propose`로 옮겼다. `skeptic`과 `hunter`·`referee` 일부만 읽었다.                                                                                                    |
 
 | loegg 경로                                                                                                                                                 | 출처                                                                                                                                                                                                                 | 정도                   |
 | :--------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------- |
@@ -61,6 +64,7 @@
 | `playbooks/` 나머지 9개 (`bug-fix`, `feature`, `hillclimb`, `investigation`, `multi-phase-plan`, `pause-safely`, `perf-issue`, `prototype`, `refactoring`) | pstack `poteto-mode/playbooks/`                                                                                                                                                                                      | 이식                   |
 | `action/grill/`                                                                                                                                            | `mattpocock/skills` `grilling`                                                                                                                                                                                       | 이식                   |
 | `action/skill/`                                                                                                                                            | `mattpocock/skills` `writing-for-agents`, `backnotprop/pstack` `automate-me`, Claude Code·Cursor `/skillify` 패턴, `agentskills.io`·`openai/skills` `$skill-creator`, `obra/superpowers` `writing-skills`(크기 상한) | 재구성                 |
+| `action/propose/`                                                                                                                                          | `shadcn/improve` `improve`, `EveryInc/compound-engineering-plugin` `ce-ideate`, `codexstar69/bug-hunter` `hunter`·`skeptic`                                                                                          | 재구성                 |
 | `action/ui-audit/SKILL.md`                                                                                                                                 | `Nutlope/hallmark` 감사 절차                                                                                                                                                                                         | 축약                   |
 | `action/doc/references/korean-writing.md` (어휘 표 포함)                                                                                                   | [Im Not AI](https://github.com/epoko77-ai/im-not-ai) `humanize-korean`, `lexicon.json`                                                                                                                               | 신규 문서용으로 재구성 |
 

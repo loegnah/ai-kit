@@ -21,6 +21,7 @@ Execution modes live at `mode/<name>-mode/SKILL.md`, directly callable actions a
 - `help` -> `action/help/SKILL.md` (explain loegg usage, recommend workflows, or draft prompts).
 - `sharpen` -> `action/sharpen/SKILL.md` (**explicit only**; rewrite a prompt deeper, not bigger, without doing the task. Exception: in Direct Mode, a vague request that needs a deep result gets one line in your first message naming what `/loegg sharpen` would add).
 - `reframe` -> `action/reframe/SKILL.md` (**explicit only**; name what the user is building in the field's terms, then rewrite their description with them).
+- `propose` -> `action/propose/SKILL.md` (**explicit only**, by name or in plain words such as "what should this project do next"; study a project read-only and propose refactoring, improvements, bug fixes, or new features, limited to the scopes the user selects).
 - `grill` -> `action/grill/SKILL.md` (underspecified requirements or high-leverage open design decisions before building).
 - `architect` -> `action/architect/SKILL.md` (shaping module boundaries, core types, or public signatures before coding; via `arena` when the design is large or contested).
 - `analyze` -> `action/analyze/SKILL.md` (root-cause or hard codebase Q&A that needs independent perspectives: parallel read-only sessions on different models, then fact-checked).

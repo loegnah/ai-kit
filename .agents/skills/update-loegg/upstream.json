@@ -73,6 +73,42 @@
         "version": "2.5.4",
         "basis": "2026-12-14 review: read changes since f825a36^ (2026-11-05). Ported into action/doc/references/korean-writing.md: C-13 (new), corrected A-21, C-10, E-2, F-5, H-1/H-4 prescriptions, and six figurative-word groups from lexicon.json (INJ-03, WEB-107, WEB-076, WEB-018, X-16, X-14, L-05, L-02, L-01, L-17, ISS-001). Which version the older rules came from is unknown."
       }
+    },
+    "shadcn-improve": {
+      "repo": "https://github.com/shadcn/improve",
+      "version": {
+        "file": "skills/improve/SKILL.md",
+        "pattern": "^\\s*version:\\s*\"([^\"]+)\""
+      },
+      "baseline": {
+        "commit": "cac56e1ebd3c279aa9153616cfeac7b174ab90f9",
+        "version": "1.0.0",
+        "basis": "2026-12-26 port into action/propose: read-only and secret rules, by-design check, feature evidence sources, features ranked apart. Read SKILL.md and parts of references/audit-playbook.md; the other references were not read."
+      }
+    },
+    "compound-engineering": {
+      "repo": "https://github.com/EveryInc/compound-engineering-plugin",
+      "version": {
+        "file": "package.json",
+        "pattern": "\"version\":\\s*\"([^\"]+)\""
+      },
+      "baseline": {
+        "commit": "87177b00adc1323f9122ffbb4f0794cd7b1603c6",
+        "version": "3.42.0",
+        "basis": "2026-12-26 port into action/propose: rejections with a reason, independent refutation (depth runs only). Read skills/ce-ideate/SKILL.md and parts of its divergent-ideation and post-ideation-workflow references; other skills were not read."
+      }
+    },
+    "bug-hunter": {
+      "repo": "https://github.com/codexstar69/bug-hunter",
+      "version": {
+        "file": "package.json",
+        "pattern": "\"version\":\\s*\"([^\"]+)\""
+      },
+      "baseline": {
+        "commit": "b412f9885e3ec074625a88c862c3f5b6724ec3b4",
+        "version": "3.2.1",
+        "basis": "2026-12-26 port into action/propose: runtime trigger, guard check, named unresolved fact. Read skills/skeptic/SKILL.md and parts of skills/hunter and skills/referee; the rest was not read."
+      }
     }
   },
   "vendors": [
